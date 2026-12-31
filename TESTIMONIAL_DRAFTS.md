@@ -1,6 +1,8 @@
 # Testimonial drafts: need approval before they go live
 
-These four drafts were written for Sadath to send, because their real recommendations couldn't be found online (LinkedIn is blocked). **None of them is on the site.** In `content/site.ts` they sit in `allTestimonials` with `approved: false`, and only `approved: true` quotes render.
+These four drafts were written for Sadath to send, because their real recommendations couldn't be found online (LinkedIn is blocked).
+
+**Status:** at Sadath's request, the Aquera, Manafa and ZestMoney drafts are **live** (`approved: true`), credited with the company name only, before the people have seen them. Please still send the messages below and swap in their approved wording and titles. Kinn stays hidden (`approved: false`) until the person's name is known.
 
 When someone replies:
 1. Paste their exact final wording into `text`.

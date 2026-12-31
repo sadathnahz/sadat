@@ -89,9 +89,9 @@ export const sfx = {
 
 // ─── Ambience ────────────────────────────────────────────────────────────────
 
-const AMB_LEVEL = 0.04; // master level of the bed: quiet, well under the UI sounds
-const FADE_IN = 2.5; // seconds
-const FADE_OUT = 1.2;
+const AMB_LEVEL = 0.03; // master level of the bed: quiet, well under the UI sounds
+const FADE_IN = 4; // seconds
+const FADE_OUT = 1.8;
 
 type Ambience = { gain: GainNode; stop: (when: number) => void };
 let amb: Ambience | null = null;
@@ -149,12 +149,12 @@ function buildAmbience(c: AudioContext): Ambience {
   hush.loop = true;
   const hushLp = c.createBiquadFilter();
   hushLp.type = "lowpass";
-  hushLp.frequency.value = 520;
+  hushLp.frequency.value = 400;
   hushLp.Q.value = 0.3;
   const hushGain = c.createGain();
   hushGain.gain.value = 0.7;
   hush.connect(hushLp).connect(hushGain).connect(out);
-  sources.push(hush, lfo(c, hushGain.gain, 0.045, 0.22), lfo(c, hushLp.frequency, 0.03, 140));
+  sources.push(hush, lfo(c, hushGain.gain, 0.03, 0.15), lfo(c, hushLp.frequency, 0.02, 90));
 
   // 2) Wind: airy noise through a gently sweeping band-pass, faded in and out by its own swell.
   const wind = c.createBufferSource();
@@ -162,12 +162,12 @@ function buildAmbience(c: AudioContext): Ambience {
   wind.loop = true;
   const bp = c.createBiquadFilter();
   bp.type = "bandpass";
-  bp.frequency.value = 700;
-  bp.Q.value = 1.6;
+  bp.frequency.value = 600;
+  bp.Q.value = 0.7;
   const windGain = c.createGain();
-  windGain.gain.value = 0.1;
+  windGain.gain.value = 0.06;
   wind.connect(bp).connect(windGain).connect(out);
-  sources.push(wind, lfo(c, bp.frequency, 0.07, 260), lfo(c, windGain.gain, 0.06, 0.07));
+  sources.push(wind, lfo(c, bp.frequency, 0.04, 160), lfo(c, windGain.gain, 0.035, 0.035));
 
   // 3) Air: a whisper of high, soft hiss for the "falling flakes" texture.
   const air = c.createBufferSource();
@@ -175,14 +175,14 @@ function buildAmbience(c: AudioContext): Ambience {
   air.loop = true;
   const hp = c.createBiquadFilter();
   hp.type = "highpass";
-  hp.frequency.value = 3800;
+  hp.frequency.value = 4200;
   const airLp = c.createBiquadFilter();
   airLp.type = "lowpass";
-  airLp.frequency.value = 7000;
+  airLp.frequency.value = 6000;
   const airGain = c.createGain();
-  airGain.gain.value = 0.025;
+  airGain.gain.value = 0.012;
   air.connect(hp).connect(airLp).connect(airGain).connect(out);
-  sources.push(air, lfo(c, airGain.gain, 0.11, 0.01));
+  sources.push(air, lfo(c, airGain.gain, 0.05, 0.005));
 
   const t = c.currentTime;
   sources.forEach((s) => s.start(t));

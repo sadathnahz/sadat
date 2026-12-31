@@ -908,26 +908,28 @@ const allTestimonials: Quote[] = [
     source: ADPLIST,
     approved: true,
   },
-  // ── Drafts awaiting approval (do not render) ──
+  // ── Drafted with Sadath and published at Sadath's request before each person signed off.
+  // TODO(Sadath): replace with each person's approved wording and confirmed title. ──
   {
     name: "Ahimanikya Satapathy",
-    title: "TODO: role, Aquera",
+    title: "Aquera",
     text: "Sadath built Nile from the ground up and made it the way our teams actually ship. Working side by side with engineering, Sadath brought real clarity to the hardest parts of our identity and integration flows: setup, sync and permissions.",
-    approved: false,
+    approved: true,
   },
   {
     name: "Rizwan",
-    title: "TODO: role, Manafa",
+    title: "Manafa",
     text: "Sadath designed our landing page Arabic-first, treating right-to-left as the starting point rather than a mirrored English layout. The result feels clear and trustworthy to the people we’re building for.",
-    approved: false,
+    approved: true,
   },
   {
     name: "Abid",
-    title: "TODO: role, ZestMoney",
+    title: "ZestMoney",
     text: "Sadath gave our landing page a simple way to explain pay-later without losing the energy of the brand. Feedback turned around quickly, and the designs were easy for our developers to build.",
-    approved: false,
+    approved: true,
   },
   {
+    // Hidden until Sadath supplies the person's name at Kinn.
     name: "[name at Kinn]",
     title: "TODO: role, Kinn",
     text: "Sadath turned a busy day at our animal hospital into one clear dashboard, with appointments, patients and insights at a glance. Before designing anything, Sadath took the time to understand how our staff really work.",

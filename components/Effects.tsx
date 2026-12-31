@@ -347,7 +347,7 @@ function SnowCanvas() {
 
         const img = sprites[f.sprite];
         const size = img.width / dpr;
-        ctx.globalAlpha = 0.45 + f.z * 0.55;
+        ctx.globalAlpha = 0.32 + f.z * 0.43; // softer: ~25% less opaque than before
         ctx.drawImage(img, f.x - size / 2, f.y - size / 2, size, size);
       }
 
