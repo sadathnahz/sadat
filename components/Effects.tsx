@@ -119,15 +119,12 @@ function Snow() {
 }
 
 const SPRITES = 7; // radius buckets
-const BANK_SAMPLES = 180;
-const BANK_MAX = 14; // px
 
 /**
  * Snowfall with depth, drift and a little physics, drawn on one canvas:
  * - three depth layers (small, soft and slow far away; larger and crisper up close)
  * - soft shaded flakes pre-rendered as sprites, so each frame is just drawImage calls
  * - slow gusts of wind, and the cursor pushes nearby flakes aside
- * - near flakes settle on the dock (`[data-snow-ledge]`) and build a small snow bank
  * Paused when the tab is hidden; never mounted under prefers-reduced-motion.
  */
 function SnowCanvas() {
@@ -142,21 +139,10 @@ function SnowCanvas() {
     let dpr = 1;
     let raf = 0;
     let last = performance.now();
-    let frame = 0;
     let dark = true;
     const flakes: Flake[] = [];
     let sprites: HTMLCanvasElement[] = [];
     const pointer = { x: -9999, y: -9999, vx: 0, vy: 0, t: 0 };
-    let ledge: DOMRect | null = null;
-    const bank = new Float32Array(BANK_SAMPLES);
-    // Start with a lumpy layer already settled (two low-frequency waves plus noise), then let it build.
-    const p1 = Math.random() * 6;
-    const p2 = Math.random() * 6;
-    for (let i = 0; i < BANK_SAMPLES; i++) {
-      const u = i / BANK_SAMPLES;
-      bank[i] = 6 + Math.sin(u * 9 + p1) * 1.6 + Math.sin(u * 23 + p2) * 0.8 + Math.random() * 0.6;
-    }
-
     const radiusFor = (z: number) => 0.7 + z ** 1.6 * 2.8;
     const bucket = (r: number) => Math.min(SPRITES - 1, Math.round(((r - 0.7) / 2.8) * (SPRITES - 1)));
 
@@ -222,87 +208,11 @@ function SnowCanvas() {
       const target = Math.min(80, Math.round((w * h) / 22000));
       if (flakes.length > target) flakes.length = target;
       while (flakes.length < target) flakes.push(make(true));
-      readLedge();
-    };
-
-    const readLedge = () => {
-      const el = document.querySelector("[data-snow-ledge]");
-      const rect = el?.getBoundingClientRect();
-      ledge = rect && rect.width > 0 && rect.bottom > 0 && rect.top < h ? rect : null;
-    };
-
-    // How much snow the pill's top can hold at a point: none on the rounded ends.
-    const taper = (u: number, L: DOMRect) => {
-      const end = Math.min(0.5, L.height / 2 / L.width) * 1.1;
-      const e = Math.min(u, 1 - u) / end;
-      if (e >= 1) return 1;
-      return e <= 0 ? 0 : e * e * (3 - 2 * e);
-    };
-
-    // The dock is a pill: its top edge curves down at both ends. Snow rests on that contour.
-    const contour = (u: number, L: DOMRect) => {
-      const R = L.height / 2;
-      const x = Math.min(u, 1 - u) * L.width;
-      if (x >= R) return L.top + 1;
-      const c = R - x;
-      return L.top + 1 + (R - Math.sqrt(Math.max(0, R * R - c * c)));
-    };
-
-    const land = (f: Flake, L: DOMRect) => {
-      const u = (f.x - L.left) / L.width;
-      const center = u * (BANK_SAMPLES - 1);
-      const spread = Math.max(1.5, ((f.r * 3) / L.width) * BANK_SAMPLES);
-      for (let i = Math.max(0, Math.floor(center - spread * 2)); i <= Math.min(BANK_SAMPLES - 1, Math.ceil(center + spread * 2)); i++) {
-        const d = (i - center) / spread;
-        bank[i] = Math.min(BANK_MAX, bank[i] + f.r * 0.5 * Math.exp(-d * d));
-      }
-    };
-
-    const drawBank = (L: DOMRect) => {
-      const pts: [number, number][] = [];
-      for (let i = 0; i < BANK_SAMPLES; i++) {
-        const u = i / (BANK_SAMPLES - 1);
-        pts.push([L.left + u * L.width, contour(u, L) - bank[i] * taper(u, L)]);
-      }
-      // Fill from the snow's top surface down to a little below the dock's own edge (tucked under it).
-      ctx.beginPath();
-      ctx.moveTo(pts[0][0], pts[0][1]);
-      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
-      for (let i = BANK_SAMPLES - 1; i >= 0; i--) {
-        const u = i / (BANK_SAMPLES - 1);
-        ctx.lineTo(L.left + u * L.width, contour(u, L) + 3);
-      }
-      ctx.closePath();
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = dark ? "rgba(236,238,244,0.96)" : "#ffffff";
-      ctx.shadowColor = dark ? "rgba(0,0,0,0.4)" : "rgba(120,130,150,0.35)";
-      ctx.shadowBlur = 5;
-      ctx.shadowOffsetY = 1;
-      ctx.fill();
-      ctx.shadowColor = "transparent";
-      // A cool outline on the snow's top edge, only where there is snow.
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = dark ? "rgba(255,255,255,0.7)" : "rgba(150,165,190,0.7)";
-      ctx.beginPath();
-      let drawing = false;
-      for (let i = 0; i < BANK_SAMPLES; i++) {
-        const u = i / (BANK_SAMPLES - 1);
-        if (taper(u, L) < 0.05) {
-          drawing = false;
-          continue;
-        }
-        if (!drawing) ctx.moveTo(pts[i][0], pts[i][1]);
-        else ctx.lineTo(pts[i][0], pts[i][1]);
-        drawing = true;
-      }
-      ctx.stroke();
     };
 
     const step = (now: number) => {
       const dt = Math.min(3, (now - last) / 16.67);
       last = now;
-      frame++;
-      if (frame % 6 === 0) readLedge();
       ctx.clearRect(0, 0, w, h);
 
       // Slow, layered gusts.
@@ -312,7 +222,6 @@ function SnowCanvas() {
         pointer.vx *= 0.85;
         pointer.vy *= 0.85;
       }
-      const L = ledge;
 
       for (const f of flakes) {
         f.phase += f.speed * dt;
@@ -331,16 +240,6 @@ function SnowCanvas() {
         f.x += (f.vx + gust * (0.4 + f.z) + Math.sin(f.phase) * f.sway * 0.5) * dt;
         f.y += f.vy * dt;
 
-        // Settle on the dock: only the nearer layers, so the bank reads as being "in front".
-        if (L && f.z > 0.4 && f.x > L.left && f.x < L.right) {
-          const u = (f.x - L.left) / L.width;
-          const surface = contour(u, L) - bank[Math.round(u * (BANK_SAMPLES - 1))] * taper(u, L);
-          if (f.y + f.r >= surface && f.y - f.r < L.top + 6 && f.vy > 0) {
-            if (taper(u, L) > 0.25) land(f, L);
-            Object.assign(f, make(false));
-            continue;
-          }
-        }
         if (f.y > h + 8) Object.assign(f, make(false));
         if (f.x < -8) f.x = w + 8;
         else if (f.x > w + 8) f.x = -8;
@@ -351,12 +250,6 @@ function SnowCanvas() {
         ctx.drawImage(img, f.x - size / 2, f.y - size / 2, size, size);
       }
 
-      if (L) {
-        // Smooth the bank a touch and let it melt very slowly, so it settles rather than overflowing.
-        for (let i = 1; i < BANK_SAMPLES - 1; i++) bank[i] += 0.015 * (bank[i - 1] + bank[i + 1] - 2 * bank[i]);
-        for (let i = 0; i < BANK_SAMPLES; i++) bank[i] = Math.max(4, bank[i] * (1 - 0.00008 * dt));
-        drawBank(L);
-      }
       raf = requestAnimationFrame(step);
     };
 

@@ -66,8 +66,7 @@ export function Dock() {
       <motion.div
         onMouseMove={(e) => !reduce && finePointer() && mouseX.set(e.clientX)}
         onMouseLeave={() => mouseX.set(Infinity)}
-        data-snow-ledge
-        className="flex items-end gap-0.5 rounded-full border border-line p-1.5 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.25)] backdrop-blur-xl backdrop-saturate-150"
+        className="flex items-center gap-0.5 rounded-full border border-line p-1.5 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.25)] backdrop-blur-xl backdrop-saturate-150"
         style={{ background: "var(--dock)" }}
       >
         <a
@@ -85,7 +84,7 @@ export function Dock() {
             {l.icon}
           </DockItem>
         ))}
-        <span aria-hidden className="mx-1 mb-2.5 h-5 w-px self-end bg-line" />
+        <span aria-hidden className="mx-1 h-5 w-px bg-line" />
         <DockItem
           mouseX={mouseX}
           label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
@@ -142,15 +141,31 @@ function DockItem({
     const b = ref.current?.getBoundingClientRect();
     return b ? x - b.left - b.width / 2 : Infinity;
   });
-  const size = useSpring(useTransform(distance, [-110, 0, 110], [40, 52, 40]), {
+  const size = useSpring(useTransform(distance, [-110, 0, 110], [40, 48, 40]), {
     stiffness: 400,
     damping: 30,
     mass: 0.4,
   });
+  // Width grows (so neighbours make room) but height stays 40px: the dock never changes
+  // height, and the highlight and icon scale from their centre, so the padding above and
+  // below stays equal while magnified.
+  const scale = useTransform(size, (s) => s / 40);
 
   const cls =
-    "group relative flex aspect-square items-center justify-center rounded-full text-ink-2 transition-colors duration-150 hover:bg-raised hover:text-ink " +
+    "group relative flex h-10 items-center justify-center text-ink-2 transition-colors duration-150 hover:text-ink " +
     (hideOnMobile ? "max-[520px]:hidden" : "");
+  const body = (
+    <>
+      <motion.span
+        aria-hidden
+        style={{ scale }}
+        className="absolute inset-y-0 left-1/2 -ml-5 w-10 rounded-full transition-colors duration-150 group-hover:bg-raised"
+      />
+      <motion.span style={{ scale }} className="relative flex items-center justify-center">
+        {children}
+      </motion.span>
+    </>
+  );
   const tip = (
     <span
       aria-hidden
@@ -172,7 +187,7 @@ function DockItem({
         className={cls}
         {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
       >
-        {children}
+        {body}
         {tip}
       </motion.a>
     );
@@ -188,7 +203,7 @@ function DockItem({
       style={{ width: size }}
       className={cls}
     >
-      {children}
+      {body}
       {tip}
     </motion.button>
   );
