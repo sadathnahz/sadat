@@ -84,6 +84,7 @@ export function Dock() {
       <motion.div
         onMouseMove={(e) => !reduce && finePointer() && mouseX.set(e.clientX)}
         onMouseLeave={() => mouseX.set(Infinity)}
+        data-snow-ledge
         className="flex items-end gap-0.5 rounded-full border border-line p-1.5 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.25)] backdrop-blur-xl backdrop-saturate-150"
         style={{ background: "var(--dock)" }}
       >

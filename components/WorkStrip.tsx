@@ -63,7 +63,7 @@ export function WorkStrip({ projects, heading }: { projects: Project[]; heading:
         role="region"
         aria-label={`${heading}, scrollable`}
         tabIndex={0}
-        className="strip flex gap-3 overflow-x-auto pb-2 outline-none"
+        className="strip strip-guard flex gap-3 overflow-x-auto pb-2 outline-none"
       >
         {projects.map((p, k) => {
           const card = (

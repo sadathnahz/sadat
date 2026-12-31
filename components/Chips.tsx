@@ -7,12 +7,16 @@ import { CalendarIcon, CheckIcon, CopyIcon } from "./icons";
 const chip =
   "inline-flex h-7 items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 text-[12.5px] text-ink-2 transition-colors duration-150 hover:bg-raised hover:text-ink";
 
-export function CopyEmail({ className = "" }: { className?: string }) {
+const chipLg =
+  "inline-flex h-10 items-center gap-2 rounded-[10px] border border-line bg-surface px-4 text-[14px] text-ink transition-colors duration-150 hover:bg-raised";
+
+export function CopyEmail({ className = "", size = "sm" }: { className?: string; size?: "sm" | "lg" }) {
   const [copied, setCopied] = useState(false);
   return (
     <button
       type="button"
-      className={`${chip} ${className}`}
+      data-sound
+      className={`${size === "lg" ? chipLg : chip} ${className}`}
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(person.email);

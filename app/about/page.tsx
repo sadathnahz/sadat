@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Avatar } from "@/components/Avatar";
 import { Contact } from "@/components/Contact";
 import { MediaStage } from "@/components/Placeholder";
 import { about, person, socials } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Sadath N: senior product designer at OneTrust in Bengaluru, co-founder of Outline, and a designer who builds.",
+  description: "Sadath N: founding designer for startups, based in Bengaluru. Fractional design practice, OneTrust, and co-founder of Outline.",
   alternates: { canonical: "/about/" },
 };
 
@@ -51,12 +52,13 @@ export default function AboutPage() {
       </section>
 
       <section className="col mt-6">
-        <h1 className="reveal text-[15px] font-medium" style={r(3)}>
-          {about.title}
-        </h1>
-        <p className="reveal text-ink-3" style={r(3)}>
-          {about.sub}
-        </p>
+        <div className="reveal flex items-center gap-4" style={r(3)}>
+          <Avatar size={52} rounded="rounded-full" />
+          <div>
+            <h1 className="text-[15px] font-medium">{about.title}</h1>
+            <p className="text-ink-3">{about.sub}</p>
+          </div>
+        </div>
         <div className="mt-6 space-y-4 text-[14.5px] text-ink-2">
           {about.paragraphs.map((p, i) => (
             <p key={p} className="reveal" style={r(4 + i * 0.6)}>

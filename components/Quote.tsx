@@ -1,7 +1,7 @@
 import type { Quote } from "@/content/site";
 
 /** A testimonial. Without `text` it renders a clearly-marked placeholder. */
-export function QuoteCard({ quote }: { quote: Quote }) {
+export function QuoteCard({ quote, plain = false }: { quote: Quote; plain?: boolean }) {
   const pending = quote.name.startsWith("TODO");
   const name = quote.name.replace(/^TODO:\s*/, "");
   const initials = name
@@ -12,10 +12,12 @@ export function QuoteCard({ quote }: { quote: Quote }) {
     .toUpperCase();
   return (
     <figure
-      className={`rounded-[var(--radius)] p-5 ${quote.text ? "bg-surface" : "border border-dashed border-wire-strong"}`}
+      className={
+        plain ? "" : `rounded-[var(--radius)] p-5 ${quote.text ? "bg-surface" : "border border-dashed border-wire-strong"}`
+      }
     >
       {quote.text ? (
-        <blockquote className="text-[14px] text-ink">“{quote.text}”</blockquote>
+        <blockquote className="text-[15px] leading-relaxed text-ink">“{quote.text}”</blockquote>
       ) : (
         <blockquote className="text-[13px] text-ink-3">
           <span className="mr-2 rounded-full border border-dashed border-wire-strong px-2 py-0.5 font-mono text-[10.5px] uppercase tracking-wider">
@@ -24,15 +26,24 @@ export function QuoteCard({ quote }: { quote: Quote }) {
           Quote to come{quote.todo ? ` — ${quote.todo}` : ""}
         </blockquote>
       )}
-      <figcaption className="mt-4 flex items-center gap-2.5 text-[13px]">
-        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-raised text-[10.5px] font-medium text-ink-2" aria-hidden>
-          {initials || "··"}
+      <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[13px]">
+        <span className="flex items-center gap-2.5">
+          {!quote.logo && (
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-raised text-[10.5px] font-medium text-ink-2" aria-hidden>
+              {initials || "··"}
+            </span>
+          )}
+          <span>
+            <span className={pending ? "text-ink-2" : "text-ink"}>
+              {pending ? name.charAt(0).toUpperCase() + name.slice(1) + " (TBC)" : name}
+            </span>{" "}
+            <span className="text-ink-3">· {quote.title}</span>
+          </span>
         </span>
-        <span>
-          <span className={pending ? "text-ink-2" : "text-ink"}>
-            {pending ? name.charAt(0).toUpperCase() + name.slice(1) + " (TBC)" : name}
-          </span> <span className="text-ink-3">· {quote.title}</span>
-        </span>
+        {quote.logo && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={quote.logo} alt="" aria-hidden className="h-[18px] w-auto opacity-60 dark:invert" />
+        )}
       </figcaption>
     </figure>
   );

@@ -1,9 +1,9 @@
 import { ContactChips } from "@/components/Chips";
 import { Circled } from "@/components/Circled";
 import { Contact } from "@/components/Contact";
-import { HandText } from "@/components/Hand";
 import { ExperienceList, ProductList } from "@/components/Lists";
-import { AvatarPlaceholder } from "@/components/Placeholder";
+import { Avatar } from "@/components/Avatar";
+import { HeroIdentity, Signature } from "@/components/Signature";
 import { SideNav } from "@/components/SideNav";
 import { WorkStrip } from "@/components/WorkStrip";
 import { featuredProjects, home, person } from "@/content/site";
@@ -18,15 +18,17 @@ export default function Home() {
 
       {/* 1 — The hook: who, what, belief, signature, contact. All above the fold. */}
       <section id="overview" aria-label="Introduction" className="col pt-16 sm:pt-24">
-        <div className="reveal" style={r(1)}>
-          <AvatarPlaceholder />
-        </div>
-        <h1 className="reveal mt-6 text-[15px] font-medium" style={r(2)}>
-          {intro.identity}
-        </h1>
+        <HeroIdentity
+          avatar={<Avatar size={56} />}
+          before={intro.identity.before}
+          name={intro.identity.name}
+          after={intro.identity.after}
+          revealAvatar={r(1)}
+          revealTitle={r(2)}
+        />
         <p className="reveal mt-3 max-w-[520px] text-[14.5px] text-ink-2" style={r(3)}>
           {intro.what.before}
-          <Circled href="/studio/">{intro.what.circled}</Circled>
+          <Circled href={intro.what.circledHref}>{intro.what.circled}</Circled>
           {intro.what.after}
         </p>
         <p className="reveal mt-4 max-w-[520px] text-[14.5px] text-ink-2" style={r(4)}>
@@ -37,7 +39,10 @@ export default function Home() {
           ))}
         </p>
         <div className="reveal mt-4 text-ink-2" style={r(4)}>
-          <HandText text={`— ${person.name}`} size={24} delay={1500} label="Signed, Sadath" />
+          <span className="inline-flex items-center gap-2">
+            <span aria-hidden>—</span>
+            <Signature height={30} delay={1400} label="Signed, Sadath" />
+          </span>
         </div>
         <div className="reveal mt-5" style={r(5)}>
           <ContactChips />

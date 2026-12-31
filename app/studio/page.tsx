@@ -18,6 +18,13 @@ export default function StudioPage() {
   return (
     <>
       <section className="col pt-16 sm:pt-24">
+        <p className="reveal mb-8 rounded-[var(--radius)] border border-line bg-surface px-4 py-3 text-[13px] text-ink-2" style={r(0)}>
+          {studio.pointer.before}
+          <Link href={studio.pointer.href} className="link text-ink">
+            {studio.pointer.label}
+          </Link>
+          .
+        </p>
         <p className="reveal text-[13px] text-ink-3" style={r(1)}>
           {studio.eyebrow}
         </p>

@@ -6,8 +6,10 @@ import type { Quote } from "@/content/site";
 import { QuoteCard } from "./Quote";
 
 /** One testimonial at a time, with a small pager. No autoplay (less motion, easier to read). */
-export function QuoteRotator({ quotes }: { quotes: Quote[] }) {
+export function QuoteRotator({ quotes: all }: { quotes: Quote[] }) {
   const [i, setI] = useState(0);
+  // Only real quotes: placeholders never show in the carousel.
+  const quotes = all.filter((q) => q.text);
   if (!quotes.length) return null;
   return (
     <div>

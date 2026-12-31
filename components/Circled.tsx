@@ -3,7 +3,7 @@ import Link from "next/link";
 /** A phrase with a hand-drawn ring around it, drawn in after the intro settles. */
 export function Circled({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="group relative ml-1.5 mr-1 inline-block whitespace-nowrap text-ink">
+    <Link href={href} className="group relative mx-1.5 inline-block whitespace-nowrap text-ink">
       {children}
       <svg
         aria-hidden

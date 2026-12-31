@@ -16,7 +16,9 @@
   --dock: rgb(250 250 249 / 0.82);
   --wire: #dcdcd8;
   --wire-strong: #c9c9c4;
-  --snow: 150, 150, 160;
+  --stamp-a: rgb(238 170 190 / 0.38);
+  --stamp-b: rgb(232 150 175 / 0.30);
+  --stamp-c: rgb(31 184 102 / 0.10);
 
   --col: 600px;
   --gap-section: 88px;
@@ -43,7 +45,9 @@
   --dock: rgb(20 20 22 / 0.82);
   --wire: #26262a;
   --wire-strong: #34343a;
-  --snow: 236, 236, 240;
+  --stamp-a: rgb(214 120 150 / 0.20);
+  --stamp-b: rgb(214 120 150 / 0.14);
+  --stamp-c: rgb(46 204 113 / 0.08);
   color-scheme: dark;
 }
 
@@ -189,6 +193,14 @@ body {
   scrollbar-width: none;
   overscroll-behavior-x: contain;
 }
+/* When the left section nav is showing, cards scrolling left fade out before the nav's
+   column instead of sliding underneath it. */
+@media (min-width: 1180px) {
+  .strip-guard {
+    --fade-to: calc(var(--edge) - 12px);
+    mask-image: linear-gradient(to right, transparent calc(var(--fade-to) - 56px), #000 var(--fade-to));
+  }
+}
 .strip::-webkit-scrollbar {
   display: none;
 }
@@ -200,6 +212,20 @@ body {
 .stage-dots {
   background-image: radial-gradient(color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1px);
   background-size: 14px 14px;
+}
+
+/* Postage-stamp edge: scalloped holes along every side (Fractional ticket). */
+.stamp {
+  --r: 5px;
+  padding: calc(var(--r) * 2);
+  mask:
+    radial-gradient(var(--r), #0000 97%, #000) round calc(-1.5 * var(--r)) calc(-1.5 * var(--r)) / calc(3 * var(--r)) calc(3 * var(--r)),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3 * var(--r)) calc(100% - 3 * var(--r));
+  background:
+    radial-gradient(70% 80% at 92% 8%, var(--stamp-a), transparent 70%),
+    radial-gradient(60% 70% at 100% 100%, var(--stamp-b), transparent 70%),
+    radial-gradient(80% 90% at 0% 100%, var(--stamp-c), transparent 70%),
+    var(--surface);
 }
 
 /* Ticket edge (studio spec card) */

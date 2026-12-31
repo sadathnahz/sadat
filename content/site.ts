@@ -29,7 +29,7 @@ export type Media = {
   /** Short caption under the stage (also used as alt text if `alt` is empty). */
   caption: string;
   alt?: string;
-  /** Optimised image key from content/work-images.json, e.g. "nile-ui/cover". */
+  /** Optimised image key from content/work-images.json, e.g. "nile-ui/hero". */
   image?: string;
   /** Raw path under /public (not optimised). Prefer `image`. */
   src?: string;
@@ -39,7 +39,10 @@ export type Media = {
 
 export type Quote = {
   name: string;
+  /** Role and company exactly as credited, e.g. "Co-founder, Hyper". */
   title: string;
+  /** Company wordmark under /public (black on transparent; inverted in dark mode). */
+  logo?: string;
   /** Leave empty until the quote is confirmed; a labelled placeholder renders instead. */
   text?: string;
   todo?: string;
@@ -91,6 +94,9 @@ export type Project = {
   caseStudy?: CaseStudy;
 };
 
+export const LIGHTNOTE_URL =
+  "https://chromewebstore.google.com/detail/lightnote-%E2%80%93-notes-on-any/pimndcjgceihdobalhhffpiiacacbilh";
+
 // ─── Person ──────────────────────────────────────────────────────────────────
 
 export const person = {
@@ -105,7 +111,7 @@ export const person = {
   /** Header status pill. Set `show: false` to hide it. */
   status: {
     show: true,
-    label: "Open to Outline projects", // TODO: confirm wording now that Sadath is at OneTrust.
+    label: "Open to work",
   },
   /** Path under /public. Leave empty to hide the PDF button in the resume dialog. */
   resumePdf: "", // TODO: the resume on sadath.xyz still lists Aquera as current; add an updated PDF.
@@ -132,9 +138,9 @@ export const socials = {
 } as const;
 
 export const seo = {
-  title: "Sadath — Senior Product Designer at OneTrust & co-founder of Outline",
+  title: "Sadath — Founding designer for startups",
   description:
-    "Senior product designer who builds. Product design at OneTrust, previously Aquera's Nile design system, and co-founder of Outline, a studio that turns founders' AI prototypes into real products.",
+    "Sadath runs an independent fractional design practice for early and mid-stage teams: shaping what to build and shipping 0→1 products that scale. Previously Aquera's Nile design system; co-founder of Outline.",
 };
 
 // ─── Home ────────────────────────────────────────────────────────────────────
@@ -149,22 +155,19 @@ export const home = {
     { id: "contact", label: "Contact" },
   ],
   intro: {
-    identity: "I’m Sadath, a senior product designer who builds.",
-    // The `circled` phrase gets a hand-drawn ring and links to /studio.
+    // Copy from Sadath, verbatim. "Sadath" in the headline plays the signature on hover.
+    identity: { before: "I’m ", name: "Sadath", after: ", founding designer for startups." },
+    // The `circled` phrase gets a hand-drawn ring and links to `circledHref`.
     what: {
-      before:
-        "I design at OneTrust. Before that I spent three and a half years at Aquera, where I built Nile, its design system, and made identity and HR integrations feel simple. With Nihal, I co-run Outline, a small studio that turns founders’ ",
-      circled: "AI prototypes into real products",
-      after: ".",
+      before: "I run an independent ",
+      circled: "fractional design",
+      circledHref: "/fractional/",
+      after: " practice for early/mid-stage teams, where I help shape what to build and ship 0→1 products that scale.",
     },
-    belief: [
-      "Complex products don’t need complex screens.",
-      "I look for the simplest version that still tells the truth, then I build it.",
-    ],
+    belief: ["I believe good design should feel obvious. Intentional in every choice, crafted with care."],
   },
   workHeading: "Selected work",
-  workBlurb:
-    "The design system and enterprise workflows I built at Aquera, founder projects at Outline, and the products I build on the side.",
+  workBlurb: "Products I’ve designed for startups, enterprise teams, and myself.",
   buildingHeading: "Things I’m building",
   experienceHeading: "Experience",
   contact: {
@@ -185,7 +188,11 @@ export const projects: Project[] = [
     org: "Aquera",
     year: "2022 – 2026",
     tags: ["Design system", "Enterprise", "Accessibility"],
-    cover: { kind: "components", caption: "Nile UI component documentation", image: "nile-ui/cover" },
+    cover: { kind: "components", caption: "Nile design system: one system, every product", image: "nile-ui/hero" },
+    gallery: [
+      { kind: "dashboard", caption: "A workspace built entirely from Nile components", image: "nile-ui/workspace" },
+      { kind: "components", caption: "Live components: toggles, toasts, KPI charts, progress and status", image: "nile-ui/components-grid" },
+    ],
     viewer: [
       "Nile UI was the design system behind Aquera’s identity and HR-integration products: tokens, components and patterns for setup flows, sync status and permissions.",
       "I established and led it, from foundations to the public docs at nile.aqueralabs.com.",
@@ -211,20 +218,15 @@ export const projects: Project[] = [
         { label: "Fewer UI inconsistencies", value: "50%" },
         { label: "Faster UI build time", value: "30%" },
       ],
-      quote: {
-        name: "TODO: Aquera stakeholder",
-        title: "Engineering or product lead, Aquera",
-        todo: "A short quote about working with Nile, if Aquera allows it.",
-      },
       media: [
-        { kind: "components", caption: "Component docs: the button toggle and its states", image: "nile-ui/cover" },
-        { kind: "tokens", caption: "Foundations: colour, type and spacing tokens", todo: "Token overview from Figma or the docs" },
-        { kind: "flow", caption: "Pattern: connecting an HR system to an identity platform", todo: "Integration setup flow" },
+        { kind: "components", caption: "nile.aqueralabs.com: tokens, components and patterns for enterprise screens", image: "nile-ui/hero" },
+        { kind: "dashboard", caption: "A full workspace assembled from Nile components", image: "nile-ui/workspace" },
+        { kind: "components", caption: "Components in context: approvals, toasts, KPI charts and progress", image: "nile-ui/components-grid" },
+        { kind: "dashboard", caption: "Visualizations: one config API for 54 chart types", image: "nile-ui/visualizations" },
+        { kind: "flow", caption: "Flow: a node-based editor for workflows and org charts", image: "nile-ui/flow" },
+        { kind: "components", caption: "AI components for chat, tool calls and agent runs", image: "nile-ui/ai-components" },
+        { kind: "components", caption: "The component library docs", image: "nile-ui/components" },
       ],
-      beforeAfter: {
-        before: { kind: "dashboard", caption: "Before Nile", todo: "A pre-Nile screen (if shareable)" },
-        after: { kind: "dashboard", caption: "With Nile", todo: "The same screen rebuilt on Nile" },
-      },
       todo: ["Confirm Aquera is OK with a public case study and screenshots (NDA)."],
     },
   },
@@ -236,11 +238,11 @@ export const projects: Project[] = [
     org: "Outline",
     year: "2026",
     tags: ["Identity & access", "B2B SaaS", "Own product"],
-    cover: {
-      kind: "dashboard",
-      caption: "Tenurio contractor dashboard",
-      todo: "Tenurio app screen (contractor list with sponsors and end dates)",
-    },
+    cover: { kind: "dashboard", caption: "Tenurio dashboard: active, expiring and overdue contractors", image: "tenurio/dashboard" },
+    gallery: [
+      { kind: "browser", caption: "tenurio.com: contractor identity with lifecycle control", image: "tenurio/hero" },
+      { kind: "flow", caption: "How it works: add contractors, assign a sponsor and an end date", image: "tenurio/how-it-works" },
+    ],
     viewer: [
       "Tenurio manages contractor identity and access for IT and Security teams. Every contractor gets a sponsor and an end date; access is revoked automatically when it passes.",
       "Built at Outline as the studio’s own product. Live at tenurio.com.",
@@ -262,14 +264,14 @@ export const projects: Project[] = [
       outcome:
         "Live at tenurio.com with a free trial and demo bookings. Access is revoked automatically at expiry, so nobody has to remember to do it.",
       metrics: [{ label: "Teams onboarded" }, { label: "Accounts auto-revoked" }, { label: "Launch date" }],
-      quote: { name: "TODO: early customer", title: "IT or Security lead", todo: "A quote from an early Tenurio customer." },
       media: [
-        { kind: "dashboard", caption: "Contractors with sponsors and end dates", todo: "Main contractor list" },
-        { kind: "flow", caption: "Adding contractors manually or by CSV", todo: "Add / import flow" },
-        { kind: "phone", caption: "Extension approvals in Slack", todo: "Slack approval message" },
-        { kind: "browser", caption: "Audit trail of every access decision", todo: "Audit log screen" },
+        { kind: "dashboard", caption: "The dashboard: who’s active, who’s expiring, and what’s overdue", image: "tenurio/dashboard" },
+        { kind: "browser", caption: "The site: a sponsor, an end date and enforced access for every contractor", image: "tenurio/hero" },
+        { kind: "flow", caption: "Assigning ownership and expiry, step by step", image: "tenurio/how-it-works" },
+        { kind: "browser", caption: "Orphan accounts revoked automatically, with an audit trail", image: "tenurio/why" },
+        { kind: "browser", caption: "One lifecycle view per team: IT, Security, Compliance and Ops", image: "tenurio/use-cases" },
       ],
-      todo: ["No Tenurio screens on Dribbble or sadath.xyz yet: add product screenshots.", "Tenurio metrics."],
+      todo: ["Tenurio metrics and an early-customer quote."],
     },
   },
   {
@@ -301,11 +303,7 @@ export const projects: Project[] = [
         "TODO: how the engagement ran. Sprint or retainer, who was in the room, what was designed and what was shipped in code.",
       outcome: "TODO: what changed after launch, ideally with a number.",
       metrics: [{ label: "Outcome metric" }, { label: "Timeline" }],
-      quote: {
-        name: "Siddharth Deswal",
-        title: "Enfra",
-        todo: "Paste the Enfra testimonial from byoutline.co once approved for reuse.",
-      },
+      quote: { name: "Siddharth Deswal", title: "Founder, Enfra", text: "Looks incredible.", logo: "/logos/clients/enfra.svg" },
       media: [
         { kind: "browser", caption: "Hero: AI agents for non-technical teams", image: "enfra/cover" },
         { kind: "browser", caption: "How it works: pick the skills your agent needs", image: "enfra/how-it-works" },
@@ -439,7 +437,6 @@ export const projects: Project[] = [
     org: "Personal",
     year: "2025",
     tags: ["Sports", "Web app"],
-    featured: true,
     cover: { kind: "dashboard", caption: "Footyl: find tournaments near you", image: "footyl/cover" },
     viewer: ["A platform that brings local football into the spotlight: tournaments, teams and regions in one place.", "Designed and built end to end."],
     href: { label: "Visit footyl.com", href: "https://footyl.com" },
@@ -452,10 +449,51 @@ export const projects: Project[] = [
     org: "Personal",
     year: "2024",
     tags: ["Directory", "Web app"],
-    featured: true,
     cover: { kind: "browser", caption: "Toolstash directory", image: "toolstash/cover" },
     viewer: ["A curated collection of tools and resources for designers, all in one place.", "Designed and built end to end."],
     href: { label: "Visit toolstash.co", href: "https://www.toolstash.co" },
+  },
+  {
+    slug: "onecv",
+    name: "OneCV",
+    descriptor: "One resume link that tracks views",
+    meta: "Own product · Outline",
+    org: "Outline",
+    year: "2026", // TODO: confirm launch year.
+    tags: ["Career", "AI", "Own product"],
+    featured: true,
+    cover: { kind: "browser", caption: "onecv.co: tailored resume versions behind one link", image: "onecv/hero" },
+    gallery: [
+      { kind: "browser", caption: "Before and after: duties rewritten as measurable wins", image: "onecv/before-after" },
+      { kind: "browser", caption: "One permanent link, version history and view analytics", image: "onecv/features" },
+    ],
+    viewer: [
+      "OneCV helps job seekers keep tailored resume versions behind one permanent link, and shows when recruiters open it.",
+      "A product I co-founded and designed at Outline. Live at onecv.co.",
+    ],
+    href: { label: "Visit onecv.co", href: "https://www.onecv.co" },
+  },
+  {
+    slug: "lightnote",
+    name: "Lightnote",
+    descriptor: "Sticky notes on any website",
+    meta: "Chrome extension · Own product",
+    org: "Personal",
+    year: "2026",
+    tags: ["Chrome extension", "Productivity"],
+    featured: true,
+    cover: { kind: "browser", caption: "Notes and highlights that come back when you revisit a page", image: "lightnote/shot-1" },
+    gallery: [
+      { kind: "browser", caption: "Highlight text, then add a note", image: "lightnote/shot-2" },
+      { kind: "dashboard", caption: "All your notes in one calm dashboard", image: "lightnote/shot-3" },
+      { kind: "dashboard", caption: "Search and filter by colour or type", image: "lightnote/shot-4" },
+      { kind: "browser", caption: "One click from the toolbar", image: "lightnote/shot-5" },
+    ],
+    viewer: [
+      "Put sticky notes and highlights on any website. They come back every time you revisit the page.",
+      "Designed and built end to end. Free on the Chrome Web Store.",
+    ],
+    href: { label: "Add to Chrome", href: LIGHTNOTE_URL },
   },
   {
     slug: "sift",
@@ -624,35 +662,40 @@ export const getProject = (slug: string) => projects.find((p) => p.slug === slug
 
 // ─── Things I'm building ─────────────────────────────────────────────────────
 
-export const products: { name: string; line: string; href?: string; note: string }[] = [
+export const products: { name: string; line: string; href?: string; note: string; icon?: string }[] = [
   {
     name: "Tenurio",
     line: "Contractor access that ends when the contract does",
     href: "https://tenurio.com",
     note: "Co-founder",
+    icon: "/products/tenurio",
   },
   {
     name: "OneCV",
     line: "One resume link that shows you when recruiters read it",
     href: "https://www.onecv.co",
     note: "Co-founder",
+    icon: "/products/onecv",
+  },
+  {
+    name: "Lightnote",
+    line: "Sticky notes and highlights on any website",
+    href: LIGHTNOTE_URL,
+    note: "Chrome extension",
+    icon: "/products/lightnote",
   },
   {
     name: "Footyl",
     line: "Putting local football in the spotlight",
     href: "https://footyl.com",
     note: "Since 2025",
+    icon: "/products/footyl.svg",
   },
   {
     name: "Toolstash",
     line: "A curated shelf of tools for designers",
     href: "https://www.toolstash.co",
     note: "Since 2024",
-  },
-  {
-    name: "Lightnote",
-    line: "TODO: one line on what Lightnote is",
-    note: "Coming soon", // TODO: URL and description — nothing public found.
   },
 ];
 
@@ -755,16 +798,46 @@ export const clients = [
  * Testimonials from Outline's site, shown on /studio. Quote text is intentionally
  * empty until Sadath confirms they can be reused here; placeholders render meanwhile.
  */
+// Verbatim from byoutline.co (Outline's site), with the credit exactly as shown there.
 export const testimonials: Quote[] = [
-  { name: "Zach Sherman", title: "Hyper", todo: "Paste from byoutline.co" },
-  { name: "Siddharth Deswal", title: "Enfra", todo: "Paste from byoutline.co" },
-  { name: "Harini Raa", title: "FleetPanda", todo: "Paste from byoutline.co" },
-  { name: "Muthulakshmi", title: "100ms", todo: "Paste from byoutline.co" },
-  { name: "Chris Rohit", title: "Littlebird", todo: "Paste from byoutline.co" },
+  {
+    name: "Zach Sherman",
+    title: "Co-founder, Hyper",
+    text: "I'm impressed with how quickly you jumped in and built it out.",
+    logo: "/logos/clients/hyper.svg",
+  },
+  { name: "Harini Raa", title: "Fleetpanda", text: "Extremely fast and great quality output.", logo: "/logos/clients/fleetpanda.svg" },
+  { name: "Siddharth Deswal", title: "Founder, Enfra", text: "Looks incredible.", logo: "/logos/clients/enfra.svg" },
+  { name: "Muthulakshmi", title: "100ms", text: "Genuinely a marvel!", logo: "/logos/clients/100ms.svg" },
 ];
+
+// ─── Fractional (/fractional) ────────────────────────────────────────────────
+// The primary offer. /studio (Outline) stays as the team option.
+
+export const fractional = {
+  eyebrow: "Fractional",
+  title: "Founding product design, part-time",
+  sub: "For early and mid-stage teams who need someone to own design",
+  paragraphs: [
+    "I’ve been designing products since 2017. I started in visual design, moved into enterprise software, and spent three and a half years building and leading Nile, Aquera’s design system. At Outline I help founders turn AI prototypes into products people trust.",
+    "I’ve also taken my own products from zero to one, like Tenurio and OneCV. I know what it takes to get from a blank page to something live, and what to cut so you get there.",
+    "Working fractionally, you get senior design ownership a few days a week, without a full-time hire. I join your Slack and your product calls, and I ship every week: flows, screens your engineers can build from, and a system that grows with the product.",
+  ],
+  /** Ticket rows. Values starting with "TODO:" render as labelled placeholders. */
+  ticket: [
+    { label: "Engagement", value: "TODO: e.g. 3 months or longer" },
+    { label: "Best for", value: "AI, B2B SaaS, 0→1" },
+    { label: "Capacity", value: "TODO: e.g. 1 spot open", live: true },
+    { label: "Scope", value: "Shaped around your roadmap" },
+  ],
+  /** Index into `testimonials`. */
+  quote: 0,
+};
 
 export const studio = {
   eyebrow: "Outline",
+  /** Shown above the studio intro: Fractional is the primary offer. */
+  pointer: { before: "Want me on your team directly? ", label: "Work with me fractionally", href: "/fractional/" },
   title: "Design and build for founders shipping with AI",
   sub: "A small senior studio in Dubai and Bengaluru, run by Nihal Abdul Bari and me.",
   paragraphs: [
@@ -798,7 +871,6 @@ export const about = {
   title: "Sadath N",
   sub: "Senior Product Designer, Bengaluru",
   photos: [
-    { kind: "photo" as const, caption: "Portrait", todo: "A recent portrait" },
     { kind: "photo" as const, caption: "Football", todo: "On the pitch (ties to Footyl)" },
     { kind: "photo" as const, caption: "Outline team", todo: "Sadath and Nihal" },
     { kind: "photo" as const, caption: "Mentoring", todo: "An ADPList session" },
@@ -806,9 +878,10 @@ export const about = {
     { kind: "photo" as const, caption: "Travel", todo: "Travel or photography" },
     { kind: "photo" as const, caption: "Dubai", todo: "Outline's Dubai studio" },
   ],
-  /** Paragraphs support one inline link each: [text](href). */
+  /** Paragraphs support inline links: [text](href). */
   paragraphs: [
-    "I’m a senior product designer at OneTrust. I also co-run [Outline](/studio/) with Nihal Abdul Bari, a small studio that helps founders turn what they built with AI into products people trust.",
+    // TODO: the hero now leads with the fractional practice while Experience lists OneTrust as current; confirm how to present both.
+    "I’m a founding designer for startups. I run an independent [fractional design](/fractional/) practice, design at OneTrust, and co-run [Outline](/studio/) with Nihal Abdul Bari, a small studio that helps founders turn what they built with AI into products people trust.",
     // Years: Jul 2017 (Impetors) to Dec 2026, per the resume.
     "I’ve been designing since 2017: visual design at Impetors and Uplittle, product at Tridz, then three and a half years at Aquera, where I built and led the Nile design system. What I do best is take something tangled, like permissions, integrations or an enterprise workflow, and make it feel obvious.",
     // TODO: Sadath to confirm this is how they'd describe their approach.
