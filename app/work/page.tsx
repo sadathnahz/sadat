@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Contact } from "@/components/Contact";
 import { WorkIndex } from "@/components/WorkIndex";
+import { home } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -16,7 +17,7 @@ export default function WorkPage() {
           Work
         </h1>
         <p className="reveal mt-1 max-w-[480px] text-ink-2" style={{ ["--i" as string]: 2 }}>
-          Design systems at Aquera, founder projects at Outline, and the products I’m building on the side.
+          {home.workBlurb}
         </p>
         <div className="mt-10">
           <WorkIndex />

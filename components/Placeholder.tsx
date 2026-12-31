@@ -1,9 +1,18 @@
 import type { Media, PlaceholderKind } from "@/content/site";
+import workImages from "@/content/work-images.json";
+
+type ImageInfo = { w: number; h: number; widths: number[] };
+const images = workImages as Record<string, ImageInfo>;
+
+function parseRatio(ratio: string) {
+  const [a, b] = ratio.split("/").map((n) => Number(n.trim()));
+  return b ? a / b : 4 / 3;
+}
 
 /**
- * A media stage. Renders the real image when `media.src` is set, otherwise a
- * quiet wireframe composition with a clearly-marked "Placeholder" label.
- * (PLACEHOLDER: replace by adding files to /public and setting `src` in content/site.ts.)
+ * A media stage. Renders an optimised image (`media.image`, AVIF + WebP srcsets) or a raw `src`,
+ * otherwise a quiet wireframe composition with a clearly-marked "Placeholder" label.
+ * Images close to the stage's aspect ratio fill it; others sit centred on the grey stage.
  */
 export function MediaStage({
   media,
@@ -11,21 +20,47 @@ export function MediaStage({
   className = "",
   showLabel = true,
   priority = false,
+  sizes = "(min-width: 640px) 520px, 82vw",
 }: {
   media: Media;
   ratio?: string;
   className?: string;
   showLabel?: boolean;
   priority?: boolean;
+  sizes?: string;
 }) {
   const alt = media.alt ?? media.caption;
+  const info = media.image ? images[media.image] : undefined;
+  const hasImage = Boolean(info || media.src);
+  const fill = info ? Math.abs(info.w / info.h / parseRatio(ratio) - 1) < 0.08 : true;
+
   return (
     <div
       className={`relative overflow-hidden rounded-[var(--radius)] bg-surface ${className}`}
       style={{ aspectRatio: ratio }}
     >
-      {media.src ? (
-        // Static export: plain <img>, sized by the stage. Use WebP/AVIF in /public.
+      {info && media.image ? (
+        <div className={`absolute inset-0 flex items-center justify-center ${fill ? "" : "p-[5%]"}`}>
+          <picture className={fill ? "h-full w-full" : "contents"}>
+            <source type="image/avif" srcSet={srcSet(media.image, info, "avif")} sizes={sizes} />
+            <source type="image/webp" srcSet={srcSet(media.image, info, "webp")} sizes={sizes} />
+            <img
+              src={`/work/${media.image}-${info.widths.at(-1)}.webp`}
+              alt={alt}
+              width={info.w}
+              height={info.h}
+              loading={priority ? "eager" : "lazy"}
+              fetchPriority={priority ? "high" : undefined}
+              decoding="async"
+              className={
+                fill
+                  ? "h-full w-full object-cover"
+                  : "max-h-full max-w-full rounded-[6px] object-contain shadow-[0_10px_30px_-18px_rgb(0_0_0/0.45)]"
+              }
+            />
+          </picture>
+        </div>
+      ) : media.src ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={media.src}
@@ -34,7 +69,8 @@ export function MediaStage({
           loading={priority ? "eager" : "lazy"}
           decoding="async"
         />
-      ) : (
+      ) : null}
+      {!hasImage && (
         <>
           <div className="stage-dots absolute inset-0 opacity-60" aria-hidden />
           <div className="absolute inset-0 flex items-center justify-center p-[9%]" aria-hidden>
@@ -53,6 +89,10 @@ export function MediaStage({
       )}
     </div>
   );
+}
+
+function srcSet(key: string, info: ImageInfo, ext: "avif" | "webp") {
+  return info.widths.map((w) => `/work/${key}-${w}.${ext} ${w}w`).join(", ");
 }
 
 const bar = "rounded-full bg-wire";

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Project } from "@/content/site";
 import { MediaStage } from "./Placeholder";
-import { ProjectViewer, type ViewerItem } from "./ProjectViewer";
+import { ProjectViewer, toViewerItems } from "./ProjectViewer";
 import { ChevronLeft, ChevronRight } from "./icons";
 
 /**
@@ -16,16 +16,7 @@ export function WorkStrip({ projects, heading }: { projects: Project[]; heading:
   const [edges, setEdges] = useState({ start: true, end: false });
   const [open, setOpen] = useState<number | null>(null);
 
-  const visual = projects.filter((p) => !p.caseStudy);
-  const viewerItems: ViewerItem[] = visual.map((p) => ({
-    key: p.slug,
-    title: p.name,
-    subtitle: `${p.meta}${p.year && p.year !== "TODO" ? ` · ${p.year}` : ""}`,
-    body: p.viewer,
-    media: p.cover,
-    actions: p.href ? [p.href] : [],
-  }));
-
+  const { items: viewerItems, start } = toViewerItems(projects.filter((p) => !p.caseStudy));
   const update = useCallback(() => {
     const el = track.current;
     if (!el) return;
@@ -79,7 +70,7 @@ export function WorkStrip({ projects, heading }: { projects: Project[]; heading:
             <>
               <div className="overflow-hidden rounded-[var(--radius)]">
                 <div className="transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.015]">
-                  <MediaStage media={p.cover} priority={k < 2} />
+                  <MediaStage media={p.cover} priority={k < 2} sizes="(min-width: 640px) 520px, 82vw" />
                 </div>
               </div>
               <div className="mt-3 flex items-baseline justify-between gap-3 px-0.5">
@@ -101,7 +92,7 @@ export function WorkStrip({ projects, heading }: { projects: Project[]; heading:
             "reveal group block w-[min(520px,82vw)] shrink-0 rounded-[var(--radius)] text-left";
           const style = { ["--i" as string]: 5 + Math.min(k, 4) };
           return p.caseStudy ? (
-            <Link key={p.slug} href={`/work/${p.slug}/`} className={cls} style={style}>
+            <Link key={p.slug} href={`/work/${p.slug}/`} className={cls} style={style} data-sound>
               {card}
             </Link>
           ) : (
@@ -110,7 +101,8 @@ export function WorkStrip({ projects, heading }: { projects: Project[]; heading:
               type="button"
               className={cls}
               style={style}
-              onClick={() => setOpen(visual.findIndex((v) => v.slug === p.slug))}
+              data-sound
+              onClick={() => setOpen(start[p.slug])}
             >
               {card}
               <span className="sr-only">(opens viewer)</span>
@@ -119,6 +111,7 @@ export function WorkStrip({ projects, heading }: { projects: Project[]; heading:
         })}
         <Link
           href="/work/"
+          data-sound
           className="reveal flex w-[min(260px,60vw)] shrink-0 flex-col items-center justify-center rounded-[var(--radius)] border border-dashed border-line text-ink-2 transition-colors hover:text-ink"
           style={{ aspectRatio: "2 / 3", maxHeight: 390, ["--i" as string]: 9 }}
         >

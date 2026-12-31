@@ -98,3 +98,21 @@ export const CalendarIcon = (p: P) => (
     <path d="M3.5 10h17M8 3v4M16 3v4" />
   </svg>
 );
+export const SoundOnIcon = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M4 9.5h3l4.5-4v13L7 14.5H4z" />
+    <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" />
+  </svg>
+);
+export const SoundOffIcon = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M4 9.5h3l4.5-4v13L7 14.5H4z" />
+    <path d="m16 9.5 5 5M21 9.5l-5 5" />
+  </svg>
+);
+export const SnowIcon = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9" />
+    <path d="m9.5 4.5 2.5 2 2.5-2M9.5 19.5l2.5-2 2.5 2M4.6 10.7l3.1-.7-1-3M19.4 13.3l-3.1.7 1 3M6.7 17l1-3-3.1-.7M17.3 7l-1 3 3.1.7" />
+  </svg>
+);

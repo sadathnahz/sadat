@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { Media } from "@/content/site";
+import type { Media, Project } from "@/content/site";
 import { MediaStage } from "./Placeholder";
 import { useDialog } from "./useDialog";
 import { ArrowUpRight, ChevronLeft, ChevronRight, CloseIcon } from "./icons";
@@ -16,6 +16,31 @@ export type ViewerItem = {
   media: Media;
   actions?: { label: string; href: string }[];
 };
+
+/**
+ * Flattens projects into viewer slides: each project's cover, then its gallery.
+ * Returns the slides plus the index where each project starts.
+ */
+export function toViewerItems(projects: Project[]) {
+  const items: ViewerItem[] = [];
+  const start: Record<string, number> = {};
+  for (const p of projects) {
+    start[p.slug] = items.length;
+    const shots = [p.cover, ...(p.gallery ?? [])];
+    const year = p.year && !p.year.startsWith("TODO") ? ` · ${p.year}` : "";
+    shots.forEach((media, k) =>
+      items.push({
+        key: `${p.slug}-${k}`,
+        title: shots.length > 1 ? `${p.name} · ${k + 1}/${shots.length}` : p.name,
+        subtitle: k === 0 ? `${p.meta}${year}` : media.caption,
+        body: k === 0 ? p.viewer : undefined,
+        media,
+        actions: p.href ? [p.href] : [],
+      }),
+    );
+  }
+  return { items, start };
+}
 
 /** Full-screen viewer: grey stage, caption + pager, prev/next via buttons, arrow keys or swipe. */
 export function ProjectViewer({
@@ -93,7 +118,7 @@ function Viewer({ items, start, onClose }: { items: ViewerItem[]; start: number;
             className="w-full max-w-[880px] cursor-grab active:cursor-grabbing"
             style={{ maxHeight: "100%" }}
           >
-            <MediaStage media={item.media} ratio="16 / 10" className="max-h-[62vh] w-full" priority />
+            <MediaStage media={item.media} ratio="16 / 10" className="max-h-[62vh] w-full" priority sizes="(min-width: 960px) 880px, 92vw" />
           </motion.div>
         </AnimatePresence>
 
@@ -134,7 +159,7 @@ function Viewer({ items, start, onClose }: { items: ViewerItem[]; start: number;
             )}
           </div>
         )}
-        {n > 1 && (
+        {n > 1 && n <= 12 && (
           <div className="mt-4 flex justify-center" aria-label={`Item ${i + 1} of ${n}`}>
             {items.map((it, k) => (
               <button
@@ -150,6 +175,19 @@ function Viewer({ items, start, onClose }: { items: ViewerItem[]; start: number;
                 />
               </button>
             ))}
+          </div>
+        )}
+        {n > 12 && (
+          <div className="mt-4 flex items-center justify-center gap-2 text-[12px] tabular-nums text-ink-3">
+            <button type="button" onClick={() => go(-1)} aria-label="Previous" className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-surface hover:text-ink sm:hidden">
+              <ChevronLeft />
+            </button>
+            <span>
+              {i + 1} / {n}
+            </span>
+            <button type="button" onClick={() => go(1)} aria-label="Next" className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-surface hover:text-ink sm:hidden">
+              <ChevronRight />
+            </button>
           </div>
         )}
       </div>

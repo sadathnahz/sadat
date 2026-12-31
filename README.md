@@ -23,7 +23,9 @@ npm run lint
 
 **All copy and project data lives in [`content/site.ts`](content/site.ts).** Components only handle layout and behaviour.
 
-- **Images:** media without a `src` renders as a labelled wireframe placeholder. Add files under `public/work/<slug>/` (WebP/AVIF) and set `src`.
+- **Images:** put source PNG/JPGs in a folder as `<slug>/<name>.png`, run `node scripts/optimize-images.mjs <folder>` (writes AVIF + WebP at 640/1280/1920 into `public/work/` and updates `content/work-images.json`), then set `image: "<slug>/<name>"` on the media in `content/site.ts`. Media with neither `image` nor `src` renders as a labelled wireframe placeholder.
+- **Logos:** `public/logos/`, drawn as a CSS mask in `currentColor` so they follow the theme. Use a single-colour SVG or a transparent PNG.
+- **Effects:** synthesised Web Audio UI sounds (`components/sound.ts`, no audio files) on any element with `data-sound`, plus a canvas snow layer (`components/Effects.tsx`). Both have dock toggles saved in localStorage. Defaults live in `effects` in `content/site.ts`. Snow never runs under prefers-reduced-motion.
 - **Case studies:** add a `caseStudy` block to a project and it gets a page at `/work/<slug>/`. Projects without one open in the full-screen viewer.
 - **Quotes:** testimonials render as placeholders until `text` is filled in.
 - **Resume:** set `person.resumePdf` to show the download button in the resume dialog.

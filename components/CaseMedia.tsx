@@ -21,7 +21,7 @@ export function CaseMedia({ media, project }: { media: Media[]; project: string 
                 className="group block w-full overflow-hidden rounded-[var(--radius)]"
               >
                 <div className="transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.01]">
-                  <MediaStage media={m} ratio="16 / 11" priority={i === 0} />
+                  <MediaStage media={m} ratio="16 / 11" priority={i === 0} sizes="(min-width: 1024px) 800px, 92vw" />
                 </div>
               </button>
               <figcaption className="mt-2.5 text-[13px] text-ink-3">{m.caption}</figcaption>

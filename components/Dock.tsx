@@ -10,7 +10,9 @@ import {
 } from "motion/react";
 import { useRef, useSyncExternalStore } from "react";
 import { person, socials } from "@/content/site";
+import { setEffect, useEffectPref, usePrefersReducedMotion } from "./prefs";
 import { useUI } from "./Providers";
+import { sfx } from "./sound";
 import { THEME_KEY } from "./theme";
 import {
   ArrowUpIcon,
@@ -19,6 +21,9 @@ import {
   LinkedInIcon,
   MailIcon,
   MoonIcon,
+  SnowIcon,
+  SoundOffIcon,
+  SoundOnIcon,
   SunIcon,
   XIcon,
 } from "./icons";
@@ -40,8 +45,21 @@ export function Dock() {
   const theme = useSyncExternalStore(subscribeTheme, getTheme, getServerTheme);
   const mouseX = useMotionValue(Infinity);
   const reduce = useReducedMotion();
+  const sound = useEffectPref("sound");
+  const snow = useEffectPref("snow");
+  const reduceMotion = usePrefersReducedMotion();
+
+  const toggleSound = () => {
+    setEffect("sound", !sound);
+    if (!sound) sfx.toggle(true); // confirm it's on; turning off stays silent
+  };
+  const toggleSnow = () => {
+    setEffect("snow", !snow);
+    if (sound) sfx.toggle(!snow);
+  };
 
   const toggleTheme = () => {
+    if (sound) sfx.toggle(theme !== "dark");
     const next = theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
     try {
@@ -72,6 +90,7 @@ export function Dock() {
         <button
           type="button"
           onClick={openResume}
+          data-sound
           className="mr-1 h-10 rounded-full bg-raised px-4 text-[13px] font-medium text-ink transition-colors duration-150 hover:bg-wire-strong"
         >
           Resume
@@ -84,8 +103,31 @@ export function Dock() {
         <span aria-hidden className="mx-1 mb-2.5 h-5 w-px self-end bg-line" />
         <DockItem
           mouseX={mouseX}
+          label={sound ? "Mute sounds" : "Turn on sounds"}
+          pressed={sound}
+          onClick={toggleSound}
+          sound="toggle"
+          hideOnMobile
+        >
+          {sound ? <SoundOnIcon /> : <SoundOffIcon />}
+        </DockItem>
+        {!reduceMotion && (
+          <DockItem
+            mouseX={mouseX}
+            label={snow ? "Stop the snow" : "Let it snow"}
+            pressed={snow}
+            onClick={toggleSnow}
+            sound="toggle"
+            hideOnMobile
+          >
+            <SnowIcon className={snow ? "text-ink" : "opacity-60"} />
+          </DockItem>
+        )}
+        <DockItem
+          mouseX={mouseX}
           label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
           onClick={toggleTheme}
+          sound="toggle"
         >
           {theme === "dark" ? <SunIcon /> : <MoonIcon />}
         </DockItem>
@@ -113,6 +155,8 @@ function DockItem({
   onClick,
   children,
   hideOnMobile,
+  pressed,
+  sound = "",
 }: {
   mouseX: MotionValue<number>;
   label: string;
@@ -120,6 +164,10 @@ function DockItem({
   onClick?: () => void;
   children: React.ReactNode;
   hideOnMobile?: boolean;
+  /** For toggles: exposes on/off state to assistive tech. */
+  pressed?: boolean;
+  /** `data-sound` value; "toggle" skips the generic click tap (the toggle plays its own). */
+  sound?: string;
 }) {
   const ref = useRef<HTMLElement>(null);
   // macOS-style magnification: size grows as the pointer gets closer.
@@ -135,7 +183,7 @@ function DockItem({
 
   const cls =
     "group relative flex aspect-square items-center justify-center rounded-full text-ink-2 transition-colors duration-150 hover:bg-raised hover:text-ink " +
-    (hideOnMobile ? "max-[420px]:hidden" : "");
+    (hideOnMobile ? "max-[520px]:hidden" : "");
   const tip = (
     <span
       aria-hidden
@@ -152,6 +200,7 @@ function DockItem({
         ref={ref as React.Ref<HTMLAnchorElement>}
         href={href}
         aria-label={label}
+        data-sound={sound}
         style={{ width: size }}
         className={cls}
         {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
@@ -166,6 +215,8 @@ function DockItem({
       ref={ref as React.Ref<HTMLButtonElement>}
       type="button"
       aria-label={label}
+      aria-pressed={pressed}
+      data-sound={sound}
       onClick={onClick}
       style={{ width: size }}
       className={cls}

@@ -16,6 +16,7 @@
   --dock: rgb(250 250 249 / 0.82);
   --wire: #dcdcd8;
   --wire-strong: #c9c9c4;
+  --snow: 150, 150, 160;
 
   --col: 600px;
   --gap-section: 88px;
@@ -42,6 +43,7 @@
   --dock: rgb(20 20 22 / 0.82);
   --wire: #26262a;
   --wire-strong: #34343a;
+  --snow: 236, 236, 240;
   color-scheme: dark;
 }
 

@@ -1,0 +1,294 @@
+{
+  "100ms/cover": {
+    "w": 1530,
+    "h": 940,
+    "widths": [
+      640,
+      1280,
+      1530
+    ]
+  },
+  "asset/cover": {
+    "w": 1530,
+    "h": 940,
+    "widths": [
+      640,
+      1280,
+      1530
+    ]
+  },
+  "bsset/cover": {
+    "w": 1530,
+    "h": 940,
+    "widths": [
+      640,
+      1280,
+      1530
+    ]
+  },
+  "contractor-management/cover": {
+    "w": 1528,
+    "h": 858,
+    "widths": [
+      640,
+      1280,
+      1528
+    ]
+  },
+  "contractor-management/dashboard": {
+    "w": 1528,
+    "h": 940,
+    "widths": [
+      640,
+      1280,
+      1528
+    ]
+  },
+  "deductive-ai/cover": {
+    "w": 1200,
+    "h": 675,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "enfra/cover": {
+    "w": 1200,
+    "h": 675,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "enfra/how-it-works": {
+    "w": 1200,
+    "h": 675,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "enfra/playbooks": {
+    "w": 1200,
+    "h": 675,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "enfra/product": {
+    "w": 1528,
+    "h": 858,
+    "widths": [
+      640,
+      1280,
+      1528
+    ]
+  },
+  "fleetpanda/cover": {
+    "w": 1200,
+    "h": 675,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "fleetpanda/report": {
+    "w": 1200,
+    "h": 675,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "footyl/cover": {
+    "w": 1530,
+    "h": 940,
+    "widths": [
+      640,
+      1280,
+      1530
+    ]
+  },
+  "gadgets-reborn/cover": {
+    "w": 1530,
+    "h": 940,
+    "widths": [
+      640,
+      1280,
+      1530
+    ]
+  },
+  "kinn/cover": {
+    "w": 1530,
+    "h": 940,
+    "widths": [
+      640,
+      1280,
+      1530
+    ]
+  },
+  "manafa/cover": {
+    "w": 1528,
+    "h": 940,
+    "widths": [
+      640,
+      1280,
+      1528
+    ]
+  },
+  "meeting-scheduler/cover": {
+    "w": 1200,
+    "h": 675,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "neokred/flow": {
+    "w": 1200,
+    "h": 675,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "neokred/grid": {
+    "w": 1200,
+    "h": 675,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "neokred/landing": {
+    "w": 1200,
+    "h": 675,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "neokred/security": {
+    "w": 1200,
+    "h": 675,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "neurophaai/cover": {
+    "w": 1530,
+    "h": 940,
+    "widths": [
+      640,
+      1280,
+      1530
+    ]
+  },
+  "nile-ui/cover": {
+    "w": 1528,
+    "h": 858,
+    "widths": [
+      640,
+      1280,
+      1528
+    ]
+  },
+  "outline-studio/cover": {
+    "w": 1530,
+    "h": 940,
+    "widths": [
+      640,
+      1280,
+      1530
+    ]
+  },
+  "petavue/landing": {
+    "w": 1200,
+    "h": 675,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "petavue/ui": {
+    "w": 1200,
+    "h": 675,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "prop/cover": {
+    "w": 1530,
+    "h": 940,
+    "widths": [
+      640,
+      1280,
+      1530
+    ]
+  },
+  "sift/cover": {
+    "w": 1200,
+    "h": 675,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "tamanna/cover": {
+    "w": 2000,
+    "h": 1500,
+    "widths": [
+      640,
+      1280,
+      1920
+    ]
+  },
+  "toolstash/cover": {
+    "w": 1530,
+    "h": 940,
+    "widths": [
+      640,
+      1280,
+      1530
+    ]
+  },
+  "upzy/cover": {
+    "w": 1530,
+    "h": 940,
+    "widths": [
+      640,
+      1280,
+      1530
+    ]
+  },
+  "workflow-builder/canvas": {
+    "w": 1530,
+    "h": 940,
+    "widths": [
+      640,
+      1280,
+      1530
+    ]
+  },
+  "workflow-builder/cover": {
+    "w": 1528,
+    "h": 858,
+    "widths": [
+      640,
+      1280,
+      1528
+    ]
+  },
+  "zestmoney/cover": {
+    "w": 1530,
+    "h": 940,
+    "widths": [
+      640,
+      1280,
+      1530
+    ]
+  }
+}

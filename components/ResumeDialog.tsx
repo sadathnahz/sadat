@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { education, experience, person, recognition, socials } from "@/content/site";
+import { certifications, education, experience, person, recognition, socials } from "@/content/site";
 import { Dates } from "./Dates";
 import { useUI } from "./Providers";
 import { useDialog } from "./useDialog";
@@ -81,11 +81,22 @@ function Panel({ onClose }: { onClose: () => void }) {
           ))}
         </ResumeBlock>
 
-        <ResumeBlock title="Recognition">
+        <ResumeBlock title="Recognition & certifications">
           {recognition.map((r) => (
-            <p key={r.title} className="py-1">
-              {r.title} <span className="text-ink-2">· {r.detail}</span>
-            </p>
+            <div key={r.title} className="flex justify-between gap-4 py-1">
+              <p>
+                {r.title} <span className="text-ink-2">· {r.detail}</span>
+              </p>
+              <p className="shrink-0 text-ink-3">{r.dates}</p>
+            </div>
+          ))}
+          {certifications.map((c) => (
+            <div key={c.title} className="flex justify-between gap-4 py-1">
+              <p>
+                {c.title} <span className="text-ink-2">· {c.issuer}</span>
+              </p>
+              <p className="shrink-0 text-ink-3">{c.year}</p>
+            </div>
           ))}
         </ResumeBlock>
 

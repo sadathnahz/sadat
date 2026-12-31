@@ -1,13 +1,33 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Contact } from "@/components/Contact";
 import { MediaStage } from "@/components/Placeholder";
-import { about, socials } from "@/content/site";
+import { about, person, socials } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Sadath N: senior product designer at Aquera, co-founder of Outline, mentor and football fan.",
+  description: "Sadath N: senior product designer at OneTrust in Bengaluru, co-founder of Outline, and a designer who builds.",
   alternates: { canonical: "/about/" },
 };
+
+/** Renders `[text](href)` inside a paragraph as a link; internal paths use <Link>. */
+function Rich({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return parts.map((part, k) => {
+    const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (!m) return part;
+    const [, label, href] = m;
+    return href.startsWith("/") ? (
+      <Link key={k} href={href} className="link text-ink">
+        {label}
+      </Link>
+    ) : (
+      <a key={k} href={href} className="link text-ink" target="_blank" rel="noreferrer">
+        {label}
+      </a>
+    );
+  });
+}
 
 const r = (i: number) => ({ ["--i" as string]: i });
 // Gentle arc: cards tilt away from the centre and dip at the edges.
@@ -40,7 +60,7 @@ export default function AboutPage() {
         <div className="mt-6 space-y-4 text-[14.5px] text-ink-2">
           {about.paragraphs.map((p, i) => (
             <p key={p} className="reveal" style={r(4 + i * 0.6)}>
-              {p}
+              <Rich text={p} />
             </p>
           ))}
           <p className="reveal" style={r(7)}>
@@ -48,15 +68,11 @@ export default function AboutPage() {
             <a className="link text-ink" href={socials.x.href} target="_blank" rel="noreferrer">
               X
             </a>
-            ,{" "}
-            <a className="link text-ink" href={socials.dribbble.href} target="_blank" rel="noreferrer">
-              Dribbble
-            </a>{" "}
-            and{" "}
-            <a className="link text-ink" href={socials.medium.href} target="_blank" rel="noreferrer">
-              Medium
+            , or get in touch directly at{" "}
+            <a className="link text-ink" href={`mailto:${person.email}`}>
+              {person.email}
             </a>
-            , or get in touch directly.
+            .
           </p>
         </div>
       </section>

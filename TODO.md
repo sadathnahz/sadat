@@ -2,34 +2,37 @@
 
 Everything below is marked in `content/site.ts` (search `TODO`). Placeholders are clearly labelled on the site.
 
-## Content gaps
-- [ ] **Tenurio role.** Currently "Built at Outline". What was your exact role (founder / designer / builder)? Timeline and launch date?
-- [ ] **Outcome metrics** for every case study (Nile UI, Tenurio, Enfra, Contractor Management). The metric tiles show "—" until filled in.
-- [ ] **Enfra:** challenge, approach and outcome are all TODO. Confirm the descriptor ("AI search growth for B2B"), scope, timeline and link.
-- [ ] **Quotes:** can Outline's testimonials (Hyper, Enfra, FleetPanda, 100ms, Littlebird) be reused here? Paste the text into `testimonials`.
-- [ ] **Team avatars / sizes** per case study.
-- [ ] **Outline start date** (Experience shows "TBC – Present").
-- [ ] **ADPList:** profile URL and award years.
-- [ ] **Workflow Builder:** the exact Medium article URL.
-- [ ] **About, paragraph 3:** in your own words, where your design approach comes from.
+## Career history (LinkedIn wasn't readable; history comes from the 2025 resume on sadath.xyz)
+- [ ] **OneTrust start month.** Experience shows "TBC 2026 – Present".
+- [ ] **Outline start date.** Experience shows "TBC – Present".
+- [ ] **Uplittle title:** the resume says "Digital Manager", Dribbble says "Visual Designer". Which is right?
+- [ ] **Logos:** Uplittle and Impetors use monograms (no official logo found). Tridz is upscaled from a 32px favicon, so a crisp SVG would help.
+- [ ] **Nile timeline:** the resume says Nile began 02/2022 but the Aquera role began 09/2022. The site shows 2022 – 2026.
 
-## Assets (all placeholders right now)
+## Content gaps
+- [ ] **Lightnote:** what it is, a one-line description and a link. Nothing public was found (lightnote.co is an unrelated music-theory site). Shows "Placeholder · Coming soon".
+- [ ] **About, paragraph 3 (design approach):** confirm it's how you'd put it.
+- [ ] **Tenurio:** role is "Co-founder" (from your X bio). Confirm your design/build scope and timeline, and supply screens (the cards are still placeholders).
+- [ ] **Enfra:** challenge, approach and outcome are TODO. The descriptor ("AI agents for non-technical teams") comes from the pitch deck.
+- [ ] **Contractor Management:** dates and outcome.
+- [ ] **Outcome metrics** for Tenurio, Enfra and Contractor Management. Nile uses the resume figures (80% adoption, 50% fewer inconsistencies, 30% faster builds).
+- [ ] **Dribbble shots without context** (org "Other"): 100ms, Meeting Scheduler, Deductive AI, ZestMoney, Upzy, Gadgets Reborn, Kinn, Manafa, Prop, Neurophaai, Bsset, Asset. Who was each for, and what year?
+- [ ] **Go Fractional:** the Dribbble image is a blank video still, so it's skipped. Supply a still if you want it shown.
+- [ ] **Quotes** on /studio: can Outline's testimonials be reused?
+
+## Assets
 - [ ] Headshot for the intro avatar, plus 6–8 personal photos for the About arc.
-- [ ] High-res project images or MP4s: Nile UI, Tenurio, Enfra, Contractor Management, Workflow Builder, Neokred, FleetPanda, Petavue, Tamanna, 100ms. No hotlinking, so they need to go in `/public`.
-- [ ] Client logos (SVG) for the proof grid. Names are shown as text for now.
+- [ ] Updated resume PDF (the 2025 one still lists Aquera as current), then set `person.resumePdf`.
 - [ ] Real signature as SVG to replace the Caveat script wordmark and sign-off.
-- [ ] Resume PDF, then set `person.resumePdf`.
 - [ ] OG image and favicon.
 
 ## NDAs and permissions
-- [ ] Is Aquera OK with public Nile UI and Contractor Management case studies and screenshots?
-- [ ] Can Outline client work (Enfra, Neokred, FleetPanda, Petavue, Tamanna, 100ms) be shown as your work? How should credit be shared with Nihal?
+- [ ] Is Aquera OK with public Nile UI, Workflow Builder and Contractor Management screens?
+- [ ] Outline client work (Enfra, Neokred, FleetPanda, Petavue, Tamanna): how should credit be shared with Nihal?
 
 ## Decisions
-- [ ] **Primary CTA / status pill:** job-seeking, freelance, or Outline leads? Currently shows "Available for work".
-- [ ] **Studio pricing:** show the public Outline prices ($4k sprint / $5k retainer)? Capacity line is a placeholder.
-- [ ] **Default theme:** currently dark (continuity with sadath.xyz). Light or system?
-- [ ] **Public email:** currently sadathn6@gmail.com.
-- [ ] **Extras:** cursor trail, UI sounds or a seasonal layer for v2?
-- [ ] **Stack and hosting:** confirm Next.js + Tailwind + Motion on Vercel, and the domain (sadath.xyz is set as `siteUrl`).
+- [ ] **Status pill:** currently "Open to Outline projects". Keep it, change it, or hide it?
+- [ ] **Effects defaults:** sound is off and snow is on (`effects` in `content/site.ts`). Snow is seasonal, so turn it off after winter.
+- [ ] **Studio pricing:** show the public Outline prices? Capacity line is a placeholder.
+- [ ] **Default theme:** currently dark.
 - [ ] **Push access:** the build account (`nihalerooth`) has read-only access to `sadathnahz/sadat`.

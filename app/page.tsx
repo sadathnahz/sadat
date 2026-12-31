@@ -4,10 +4,9 @@ import { Contact } from "@/components/Contact";
 import { HandText } from "@/components/Hand";
 import { ExperienceList, ProductList } from "@/components/Lists";
 import { AvatarPlaceholder } from "@/components/Placeholder";
-import { QuoteRotator } from "@/components/QuoteRotator";
 import { SideNav } from "@/components/SideNav";
 import { WorkStrip } from "@/components/WorkStrip";
-import { clients, home, person, projects, testimonials } from "@/content/site";
+import { featuredProjects, home, person } from "@/content/site";
 
 const r = (i: number) => ({ ["--i" as string]: i });
 
@@ -53,7 +52,7 @@ export default function Home() {
 
       {/* 2 — Selected work */}
       <section id="work" aria-label={home.workHeading} className="mt-[var(--gap-section)]">
-        <WorkStrip projects={projects} heading={home.workHeading} />
+        <WorkStrip projects={featuredProjects} heading={home.workHeading} />
       </section>
 
       {/* 3 — Own products */}
@@ -72,28 +71,7 @@ export default function Home() {
         <ExperienceList />
       </section>
 
-      {/* 5 — Proof: Outline's clients and what they say */}
-      <section id="proof" aria-labelledby="proof-h" className="col mt-[var(--gap-section)]">
-        <div className="mb-4 flex items-baseline justify-between">
-          <h2 id="proof-h" className="text-[14px] text-ink-3">
-            {home.proofHeading}
-          </h2>
-          <a href="/studio/" className="link text-[13px] text-ink-2">
-            About the studio
-          </a>
-        </div>
-        {/* PLACEHOLDER: client names as text until logo SVGs are added. */}
-        <ul className="mb-6 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius)] border border-line bg-line sm:grid-cols-5">
-          {clients.map((c) => (
-            <li key={c} className="flex h-14 items-center justify-center bg-bg px-2 text-center text-[13px] font-medium tracking-tight text-ink-3">
-              {c}
-            </li>
-          ))}
-        </ul>
-        <QuoteRotator quotes={testimonials} />
-      </section>
-
-      {/* 6 — The ask */}
+      {/* 5 — The ask */}
       <div className="mt-[var(--gap-section)]">
         <Contact id="contact" />
       </div>

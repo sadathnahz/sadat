@@ -6,8 +6,9 @@
  *  Conventions
  *  - `todo` fields are notes for Sadath. They never render as body copy, but
  *    placeholders that depend on them are clearly labelled in the UI.
- *  - `media` entries without a `src` render as a labelled placeholder stage.
- *    To use a real image, drop it in /public/work/<slug>/ and set `src`.
+ *  - Images: run `node scripts/optimize-images.mjs <dir>` on originals laid out
+ *    as <slug>/<name>.png, then reference them here as `image: "<slug>/<name>"`.
+ *    Media without `image` (or `src`) renders as a labelled placeholder stage.
  *  - Search this file for "TODO" to find everything that still needs input.
  * ─────────────────────────────────────────────────────────────────────────────
  */
@@ -23,12 +24,14 @@ export type PlaceholderKind =
   | "photo";
 
 export type Media = {
-  /** Shape of the placeholder drawn when there is no `src`. */
+  /** Shape of the placeholder drawn when there is no image. */
   kind: PlaceholderKind;
   /** Short caption under the stage (also used as alt text if `alt` is empty). */
   caption: string;
   alt?: string;
-  /** Path under /public, e.g. "/work/nile-ui/tokens.webp". Leave empty for a placeholder. */
+  /** Optimised image key from content/work-images.json, e.g. "nile-ui/cover". */
+  image?: string;
+  /** Raw path under /public (not optimised). Prefer `image`. */
   src?: string;
   /** What the real asset should be. Shown on the placeholder. */
   todo?: string;
@@ -71,14 +74,19 @@ export type Project = {
   descriptor: string;
   /** Card subtitle, e.g. "Design system · Aquera". */
   meta: string;
-  org: "Aquera" | "Outline" | "Personal";
+  /** Where the work was done. "Other" = context not confirmed yet. */
+  org: "Aquera" | "Outline" | "Personal" | "Other";
   year: string;
   tags: string[];
   cover: Media;
+  /** Extra images shown after the cover in the full-screen viewer. */
+  gallery?: Media[];
   /** Two short paragraphs for the full-screen viewer. */
   viewer: string[];
   /** External link for visual-only entries (Dribbble, Medium, live site). */
   href?: Link;
+  /** Show in the home page strip (case studies always show). */
+  featured?: boolean;
   /** Present = has an on-site case study at /work/<slug>. */
   caseStudy?: CaseStudy;
 };
@@ -89,20 +97,29 @@ export const person = {
   name: "Sadath",
   fullName: "Sadath N",
   role: "Senior Product Designer",
+  company: "OneTrust",
   location: "Bengaluru, India",
-  email: "sadathn6@gmail.com", // TODO: confirm which email should be public.
+  email: "sadathn6@gmail.com", // Public on sadath.xyz and the 2025 resume.
   bookingUrl: "https://cal.com/sadath/chat-with-sadath",
   siteUrl: "https://sadath.xyz", // TODO: confirm the production domain.
   /** Header status pill. Set `show: false` to hide it. */
   status: {
     show: true,
-    label: "Available for work", // TODO: job-seeking wording, or "Taking 1 Outline project in Q1"?
+    label: "Open to Outline projects", // TODO: confirm wording now that Sadath is at OneTrust.
   },
   /** Path under /public. Leave empty to hide the PDF button in the resume dialog. */
-  resumePdf: "", // TODO: add /public/sadath-resume.pdf and set this to "/sadath-resume.pdf".
+  resumePdf: "", // TODO: the resume on sadath.xyz still lists Aquera as current; add an updated PDF.
   /** Default colour theme when the visitor hasn't picked one. */
   defaultTheme: "dark" as "dark" | "light" | "system",
   footerYear: 2026,
+};
+
+/** Ambient effects. Visitors' choices are saved in localStorage and override these defaults. */
+export const effects = {
+  /** Subtle synthesised UI sounds. Off until the visitor turns them on. */
+  soundDefault: false,
+  /** Falling snow (seasonal). Never runs under prefers-reduced-motion. */
+  snowDefault: true,
 };
 
 export const socials = {
@@ -115,9 +132,9 @@ export const socials = {
 } as const;
 
 export const seo = {
-  title: "Sadath — Senior Product Designer & co-founder of Outline",
+  title: "Sadath — Senior Product Designer at OneTrust & co-founder of Outline",
   description:
-    "Senior product designer who builds. Design system lead at Aquera (Nile UI) and co-founder of Outline, a studio that turns founders' AI prototypes into real products.",
+    "Senior product designer who builds. Product design at OneTrust, previously Aquera's Nile design system, and co-founder of Outline, a studio that turns founders' AI prototypes into real products.",
 };
 
 // ─── Home ────────────────────────────────────────────────────────────────────
@@ -129,7 +146,6 @@ export const home = {
     { id: "work", label: "Selected work" },
     { id: "building", label: "Building" },
     { id: "experience", label: "Experience" },
-    { id: "proof", label: "Studio" },
     { id: "contact", label: "Contact" },
   ],
   intro: {
@@ -137,7 +153,7 @@ export const home = {
     // The `circled` phrase gets a hand-drawn ring and links to /studio.
     what: {
       before:
-        "I lead Nile, the design system at Aquera, where identity and HR integrations get complicated fast. With Nihal, I co-run Outline, a small studio that turns founders’ ",
+        "I design at OneTrust. Before that I spent three and a half years at Aquera, where I built Nile, its design system, and made identity and HR integrations feel simple. With Nihal, I co-run Outline, a small studio that turns founders’ ",
       circled: "AI prototypes into real products",
       after: ".",
     },
@@ -147,12 +163,13 @@ export const home = {
     ],
   },
   workHeading: "Selected work",
+  workBlurb:
+    "The design system and enterprise workflows I built at Aquera, founder projects at Outline, and the products I build on the side.",
   buildingHeading: "Things I’m building",
   experienceHeading: "Experience",
-  proofHeading: "Outline has worked with",
   contact: {
-    heading: "What should we make simpler next?",
-    body: "A product that’s grown messy, a prototype that needs to become real, or a design system that needs a spine. Tell me about it.",
+    heading: "I want to untangle something complicated next.",
+    body: "An enterprise workflow that grew messy, an AI prototype that needs to become a real product, a design system that needs a spine. If you’re building one, tell me about it.",
     signoff: "say hi",
   },
 };
@@ -166,37 +183,33 @@ export const projects: Project[] = [
     descriptor: "Aquera’s design system",
     meta: "Design system · Aquera",
     org: "Aquera",
-    year: "2022 – now",
-    tags: ["Design system", "Enterprise", "B2B SaaS"],
-    cover: {
-      kind: "components",
-      caption: "Nile UI component overview",
-      todo: "Hero shot of Nile components (from nile.aqueralabs.com or Figma)",
-    },
+    year: "2022 – 2026",
+    tags: ["Design system", "Enterprise", "Accessibility"],
+    cover: { kind: "components", caption: "Nile UI component documentation", image: "nile-ui/cover" },
     viewer: [
-      "Nile UI is the design system behind Aquera’s identity and HR-integration products: tokens, components and patterns for setup flows, sync status and permissions.",
-      "I lead it as a senior product designer, from foundations to the public docs at nile.aqueralabs.com.",
+      "Nile UI was the design system behind Aquera’s identity and HR-integration products: tokens, components and patterns for setup flows, sync status and permissions.",
+      "I established and led it, from foundations to the public docs at nile.aqueralabs.com.",
     ],
     caseStudy: {
       title: "The design system behind Aquera’s identity and HR-integration products",
       links: [{ label: "View the docs", href: "https://nile.aqueralabs.com" }],
-      time: "2022 – Present", // TODO: confirm when Nile work started.
-      role: "Design system lead", // TODO: confirm exact title / scope.
+      time: "2022 – 2026", // TODO: resume lists Nile from 02/2022 but Aquera from 09/2022; confirm.
+      role: "Established and led the system",
       team: [
         { name: "Sadath", initials: "SN" },
         { name: "TODO: teammate", initials: "··" },
       ],
       teamExtra: 2, // TODO: real team size.
       challenge:
-        "Aquera connects HR systems to identity platforms, so the product is full of field mappings, sync rules and permission states. Screens were built one feature at a time, and the same problems kept getting solved in slightly different ways.",
+        "Aquera connects HR systems to identity platforms, so the product is full of field mappings, sync rules and permission states. Screens had been built one feature at a time, and the same problems kept getting solved in slightly different ways.",
       approach:
-        "I treat Nile as the shared language between design and engineering. Tokens first, then components, then patterns for the hard parts: connecting a system, showing sync health, explaining an error. It’s documented publicly so teams can build without waiting for a designer.",
+        "I set up Nile as the shared language between design and engineering: design tokens, interaction models and accessibility guidelines first, then components and patterns for the hard parts. Structured docs, a governance model and a Figma plugin that tracked adoption kept teams on it, and workshops spread the habits.",
       outcome:
-        "Nile is the foundation new Aquera features are designed and built on, with one documented way to do the things the product does most.",
+        "Nile became the default way Aquera’s products were built. Adoption reached 80%, UI inconsistencies fell by half, UI build time dropped 30%, and the system met WCAG 2.2 AA.",
       metrics: [
-        { label: "Components in Nile" }, // TODO
-        { label: "Products / teams using it" }, // TODO
-        { label: "Design → build time saved" }, // TODO
+        { label: "Adoption across teams", value: "80%" },
+        { label: "Fewer UI inconsistencies", value: "50%" },
+        { label: "Faster UI build time", value: "30%" },
       ],
       quote: {
         name: "TODO: Aquera stakeholder",
@@ -204,29 +217,25 @@ export const projects: Project[] = [
         todo: "A short quote about working with Nile, if Aquera allows it.",
       },
       media: [
+        { kind: "components", caption: "Component docs: the button toggle and its states", image: "nile-ui/cover" },
         { kind: "tokens", caption: "Foundations: colour, type and spacing tokens", todo: "Token overview from Figma or the docs" },
-        { kind: "components", caption: "Core components and their states", todo: "Component sheet" },
         { kind: "flow", caption: "Pattern: connecting an HR system to an identity platform", todo: "Integration setup flow" },
-        { kind: "dashboard", caption: "Pattern: sync health and error recovery", todo: "Status / error screen" },
       ],
       beforeAfter: {
         before: { kind: "dashboard", caption: "Before Nile", todo: "A pre-Nile screen (if shareable)" },
         after: { kind: "dashboard", caption: "With Nile", todo: "The same screen rebuilt on Nile" },
       },
-      todo: [
-        "Confirm Aquera is OK with a public case study and screenshots (NDA).",
-        "Outcome metrics: component count, adoption, time saved.",
-      ],
+      todo: ["Confirm Aquera is OK with a public case study and screenshots (NDA)."],
     },
   },
   {
     slug: "tenurio",
     name: "Tenurio",
     descriptor: "Contractor access, automated",
-    meta: "IAM product · Built at Outline",
+    meta: "IAM product · Outline",
     org: "Outline",
     year: "2026",
-    tags: ["Identity & access", "B2B SaaS", "Outline product"],
+    tags: ["Identity & access", "B2B SaaS", "Own product"],
     cover: {
       kind: "dashboard",
       caption: "Tenurio contractor dashboard",
@@ -241,7 +250,7 @@ export const projects: Project[] = [
       title: "Contractor identity and access, with an end date built in",
       links: [{ label: "Try it", href: "https://tenurio.com" }],
       time: "2026", // TODO: confirm timeline (blog started Mar 2026).
-      role: "Built at Outline", // TODO: Sadath's exact role (founder / designer / builder?).
+      role: "Co-founder", // From Sadath's X bio ("Cofounder of … tenurio.com"). TODO: confirm design/build scope.
       team: [
         { name: "Sadath", initials: "SN" },
         { name: "Nihal Abdul Bari", initials: "NA" },
@@ -252,49 +261,35 @@ export const projects: Project[] = [
         "Tenurio is Outline’s own product, so the studio was its own client. The model stays small on purpose: each contractor has a sponsor and an end date. The directory syncs from Google Workspace, reminders and extensions are approved in Slack, and every decision lands in an audit trail.",
       outcome:
         "Live at tenurio.com with a free trial and demo bookings. Access is revoked automatically at expiry, so nobody has to remember to do it.",
-      metrics: [
-        { label: "Teams onboarded" }, // TODO
-        { label: "Accounts auto-revoked" }, // TODO
-        { label: "Launch date" }, // TODO
-      ],
-      quote: {
-        name: "TODO: early customer",
-        title: "IT or Security lead",
-        todo: "A quote from an early Tenurio customer.",
-      },
+      metrics: [{ label: "Teams onboarded" }, { label: "Accounts auto-revoked" }, { label: "Launch date" }],
+      quote: { name: "TODO: early customer", title: "IT or Security lead", todo: "A quote from an early Tenurio customer." },
       media: [
         { kind: "dashboard", caption: "Contractors with sponsors and end dates", todo: "Main contractor list" },
         { kind: "flow", caption: "Adding contractors manually or by CSV", todo: "Add / import flow" },
         { kind: "phone", caption: "Extension approvals in Slack", todo: "Slack approval message" },
         { kind: "browser", caption: "Audit trail of every access decision", todo: "Audit log screen" },
       ],
-      todo: [
-        "Sadath's role on Tenurio — currently phrased neutrally as 'Built at Outline'.",
-        "Which screens and metrics can be shown.",
-      ],
+      todo: ["No Tenurio screens on Dribbble or sadath.xyz yet: add product screenshots.", "Tenurio metrics."],
     },
   },
   {
     slug: "enfra",
     name: "Enfra",
-    descriptor: "AI search growth for B2B", // TODO: confirm descriptor.
-    meta: "Product & website · Outline client",
+    descriptor: "AI agents for non-technical teams",
+    meta: "Website & product · Outline",
     org: "Outline",
-    year: "TODO",
+    year: "2024",
     tags: ["AI", "B2B SaaS", "Outline client"],
-    cover: {
-      kind: "browser",
-      caption: "Enfra website",
-      todo: "Enfra hero (from the pitch deck or Dribbble shot)",
-    },
+    featured: true,
+    cover: { kind: "browser", caption: "Enfra website hero", image: "enfra/cover" },
     viewer: [
-      "Enfra helps B2B SaaS teams grow through AI search. Outline worked with the founding team on the product and its story.",
-      "TODO: one sentence on exactly what Sadath designed.",
+      "Enfra is a platform for building AI agents for business teams who don’t write code.",
+      "Website and product UI, designed at Outline.",
     ],
     caseStudy: {
-      title: "Product and story for Enfra, an AI search-growth platform for B2B teams", // TODO: confirm.
-      links: [], // TODO: add live site / pitch deck link.
-      time: "TODO",
+      title: "Website and product UI for Enfra, a platform for building AI agents without code",
+      links: [{ label: "View the pitch deck", href: "https://pitch.com/v/case-study-enfra-ai---sadath-uva8bc" }],
+      time: "2024", // Dribbble shots posted 2024. TODO: confirm engagement dates.
       role: "Design lead at Outline", // TODO: confirm.
       team: [
         { name: "Sadath", initials: "SN" },
@@ -312,11 +307,12 @@ export const projects: Project[] = [
         todo: "Paste the Enfra testimonial from byoutline.co once approved for reuse.",
       },
       media: [
-        { kind: "browser", caption: "Homepage", todo: "Homepage" },
-        { kind: "brand", caption: "Brand and pitch narrative", todo: "Pitch deck spread" },
-        { kind: "dashboard", caption: "Product surface", todo: "Product UI" },
+        { kind: "browser", caption: "Hero: AI agents for non-technical teams", image: "enfra/cover" },
+        { kind: "browser", caption: "How it works: pick the skills your agent needs", image: "enfra/how-it-works" },
+        { kind: "browser", caption: "Playbooks for common agent jobs", image: "enfra/playbooks" },
+        { kind: "dashboard", caption: "Product: building a workflow from a trigger and instructions", image: "enfra/product" },
       ],
-      todo: ["Most of this story is TODO — confirm scope, outcome and NDA."],
+      todo: ["Challenge, approach and outcome are still TODO — the pitch deck may cover them."],
     },
   },
   {
@@ -327,13 +323,9 @@ export const projects: Project[] = [
     org: "Aquera",
     year: "TODO",
     tags: ["Enterprise", "Identity", "Workflow"],
-    cover: {
-      kind: "flow",
-      caption: "Contractor onboarding flow",
-      todo: "Contractor Management shot (from Dribbble)",
-    },
+    cover: { kind: "dashboard", caption: "Contractor overview dashboard", image: "contractor-management/cover" },
     viewer: [
-      "Contractors don’t fit the employee lifecycle that HR systems are built around. This workflow gives them a proper start, sponsor and end inside Aquera.",
+      "Contractors don’t fit the employee lifecycle that HR systems are built around. This workflow gave them a proper start, sponsor and end inside Aquera.",
       "Designed with Nile components.",
     ],
     href: { label: "View on Dribbble", href: "https://dribbble.com/sadathn" },
@@ -347,18 +339,15 @@ export const projects: Project[] = [
       challenge:
         "HR systems are built around employees. Contractors start and end on their own schedules, answer to a sponsor rather than a manager, and still need the right access on day one, and none on the day after they leave.",
       approach:
-        "I mapped the contractor lifecycle end to end, then designed it on Nile: adding a contractor, assigning a sponsor, setting an end date and handling extensions, with clear states for what happens to access at each step.",
+        "I mapped the contractor lifecycle end to end, then designed it on Nile: inviting contractors, assigning sponsors, tracking requests and projects, and handling reviews, with clear states for what happens to access at each step.",
       outcome: "TODO: what shipped and what it changed for customers.",
       metrics: [{ label: "Outcome metric" }, { label: "Customers using it" }],
       media: [
+        { kind: "dashboard", caption: "Overview: invites, pending actions, contractors and partners", image: "contractor-management/cover" },
+        { kind: "dashboard", caption: "Contract workers, projects and recent activity", image: "contractor-management/dashboard" },
         { kind: "flow", caption: "Lifecycle: invite, sponsor, end date", todo: "Lifecycle diagram" },
-        { kind: "dashboard", caption: "Contractor list with access status", todo: "List screen" },
-        { kind: "browser", caption: "Extending or ending access", todo: "Extension modal" },
       ],
-      todo: [
-        "Confirm NDA / what Aquera allows.",
-        "Consider merging this into the Nile or Tenurio story as an 'identity' thread.",
-      ],
+      todo: ["Confirm NDA / what Aquera allows.", "Dates and outcome."],
     },
   },
 
@@ -366,17 +355,22 @@ export const projects: Project[] = [
   {
     slug: "workflow-builder",
     name: "Workflow Builder",
-    descriptor: "No-code automation at Aquera",
+    descriptor: "Automating onboarding and offboarding",
     meta: "Product design · Aquera",
     org: "Aquera",
     year: "TODO",
     tags: ["Enterprise", "Automation"],
-    cover: { kind: "flow", caption: "Workflow Builder canvas", todo: "Workflow Builder shot" },
+    featured: true,
+    cover: { kind: "flow", caption: "Workflow Builder: an employee onboarding automation", image: "workflow-builder/cover" },
+    gallery: [{ kind: "flow", caption: "Triggers, conditions and actions on the canvas", image: "workflow-builder/canvas" }],
     viewer: [
-      "A visual builder for automating identity and HR workflows.",
-      "The full write-up is on Medium.",
+      "A visual builder for automating employee onboarding and offboarding across HR and identity systems.",
+      "The full case study is on Medium.",
     ],
-    href: { label: "Read on Medium", href: "https://medium.com/@sadat.n" }, // TODO: exact article URL.
+    href: {
+      label: "Read the case study",
+      href: "https://medium.com/@sadat.n/casestudy-workflow-builder-automating-employee-onboarding-and-offboarding-9b640dcc96cc",
+    },
   },
   {
     slug: "neokred",
@@ -384,11 +378,31 @@ export const projects: Project[] = [
     descriptor: "Fintech security, illustrated",
     meta: "Website & illustration · Outline",
     org: "Outline",
-    year: "TODO",
+    year: "2024 – 2025",
     tags: ["Fintech", "Website", "Illustration"],
-    cover: { kind: "brand", caption: "Neokred illustrations", todo: "Neokred Dribbble shot" },
+    featured: true,
+    cover: { kind: "brand", caption: "Fintech security illustration", image: "neokred/security" },
+    gallery: [
+      { kind: "brand", caption: "Website grid: APIs and regulatory compliance", image: "neokred/grid" },
+      { kind: "brand", caption: "KYC flow illustration", image: "neokred/flow" },
+      { kind: "browser", caption: "Landing page: payment retry", image: "neokred/landing" },
+    ],
     viewer: ["Website and a set of line illustrations for a fintech infrastructure company.", "Made at Outline."],
-    href: { label: "View on Dribbble", href: "https://dribbble.com/sadathn" },
+    href: { label: "View on Dribbble", href: "https://dribbble.com/shots/28008718-Fintech-Security-Illustration-for-Neokred" },
+  },
+  {
+    slug: "petavue",
+    name: "Petavue",
+    descriptor: "Self-serve BI for revenue teams",
+    meta: "Website & product UI · Outline",
+    org: "Outline",
+    year: "2024 – 2025",
+    tags: ["AI", "SaaS", "Analytics"],
+    featured: true,
+    cover: { kind: "browser", caption: "Petavue landing page", image: "petavue/landing" },
+    gallery: [{ kind: "dashboard", caption: "Product UI: breaking a metric down by dimension", image: "petavue/ui" }],
+    viewer: ["Landing page and product UI for a self-serve BI tool for B2B revenue metrics.", "Made at Outline."],
+    href: { label: "View on Dribbble", href: "https://dribbble.com/shots/25201242-Petavue-Landing-Page-Design" },
   },
   {
     slug: "fleetpanda",
@@ -396,23 +410,13 @@ export const projects: Project[] = [
     descriptor: "Fuel logistics, made legible",
     meta: "Website · Outline",
     org: "Outline",
-    year: "TODO",
+    year: "2024 – 2025",
     tags: ["B2B SaaS", "Website"],
-    cover: { kind: "browser", caption: "FleetPanda website", todo: "FleetPanda Dribbble shot" },
+    featured: true,
+    cover: { kind: "browser", caption: "FleetPanda website", image: "fleetpanda/cover" },
+    gallery: [{ kind: "browser", caption: "ROI report section", image: "fleetpanda/report" }],
     viewer: ["Marketing site for a fuel-delivery operations platform.", "Made at Outline."],
-    href: { label: "View on Dribbble", href: "https://dribbble.com/sadathn" },
-  },
-  {
-    slug: "petavue",
-    name: "Petavue",
-    descriptor: "Analytics for revenue teams", // TODO: confirm.
-    meta: "Product UI · Outline",
-    org: "Outline",
-    year: "TODO",
-    tags: ["AI", "SaaS", "Dashboard"],
-    cover: { kind: "dashboard", caption: "Petavue product UI", todo: "Petavue Dribbble shot" },
-    viewer: ["Product UI and website for an AI analytics tool.", "Made at Outline."],
-    href: { label: "View on Dribbble", href: "https://dribbble.com/sadathn" },
+    href: { label: "View on Dribbble", href: "https://dribbble.com/shots/25231681-FleetPanda-Website-Design" },
   },
   {
     slug: "tamanna",
@@ -420,92 +424,317 @@ export const projects: Project[] = [
     descriptor: "Buy now, pay later app",
     meta: "Mobile app · Outline",
     org: "Outline",
-    year: "TODO",
+    year: "2025",
     tags: ["Fintech", "Mobile"],
-    cover: { kind: "phone", caption: "Tamanna mobile app", todo: "Tamanna Dribbble shot" },
-    viewer: ["A BNPL mobile app, from onboarding to repayments.", "Made at Outline."],
-    href: { label: "View on Dribbble", href: "https://dribbble.com/sadathn" },
+    featured: true,
+    cover: { kind: "phone", caption: "Tamanna BNPL app redesign", image: "tamanna/cover" },
+    viewer: ["A redesign of a BNPL shopping app, from discovery to repayments.", "Made at Outline."],
+    href: { label: "View on Dribbble", href: "https://dribbble.com/shots/27119758-Tamanna-BNPL-App-Redesign" },
+  },
+  {
+    slug: "footyl",
+    name: "Footyl",
+    descriptor: "Football tournaments near you",
+    meta: "Own product",
+    org: "Personal",
+    year: "2025",
+    tags: ["Sports", "Web app"],
+    featured: true,
+    cover: { kind: "dashboard", caption: "Footyl: find tournaments near you", image: "footyl/cover" },
+    viewer: ["A platform that brings local football into the spotlight: tournaments, teams and regions in one place.", "Designed and built end to end."],
+    href: { label: "Visit footyl.com", href: "https://footyl.com" },
+  },
+  {
+    slug: "toolstash",
+    name: "Toolstash",
+    descriptor: "A directory of tools for designers",
+    meta: "Own product",
+    org: "Personal",
+    year: "2024",
+    tags: ["Directory", "Web app"],
+    featured: true,
+    cover: { kind: "browser", caption: "Toolstash directory", image: "toolstash/cover" },
+    viewer: ["A curated collection of tools and resources for designers, all in one place.", "Designed and built end to end."],
+    href: { label: "Visit toolstash.co", href: "https://www.toolstash.co" },
+  },
+  {
+    slug: "sift",
+    name: "Sift",
+    descriptor: "Smart coffee machine app",
+    meta: "Mobile app",
+    org: "Other", // TODO: client/context.
+    year: "2024",
+    tags: ["IoT", "Mobile"],
+    featured: true,
+    cover: { kind: "phone", caption: "Sift mobile app", image: "sift/cover" },
+    viewer: ["A companion app for a connected coffee machine: pods, water level and grinder status at a glance."],
+    href: { label: "View on Dribbble", href: "https://dribbble.com/shots/25258913-Sift-Mobile-App-Design" },
   },
   {
     slug: "100ms",
     name: "100ms",
-    descriptor: "Video infrastructure, explained",
+    descriptor: "Video infrastructure dashboard",
+    meta: "Product UI · Outline",
+    org: "Outline",
+    year: "TODO",
+    tags: ["Developer tools", "Dashboard"],
+    cover: { kind: "dashboard", caption: "100ms dashboard", image: "100ms/cover" },
+    viewer: ["Dashboard for a live video and audio SDK: apps, usage and sessions.", "Made at Outline."],
+  },
+  {
+    slug: "meeting-scheduler",
+    name: "Meeting Scheduler",
+    descriptor: "A keyboard-first scheduler",
+    meta: "Product UI",
+    org: "Other", // TODO: client/context.
+    year: "2024",
+    tags: ["Productivity"],
+    cover: { kind: "dashboard", caption: "Meeting Scheduler command bar", image: "meeting-scheduler/cover" },
+    viewer: ["A command-bar scheduler for joining and booking meetings without leaving the keyboard."],
+    href: { label: "View on Dribbble", href: "https://dribbble.com/shots/25243950-Meeting-Scheduler-UI" },
+  },
+  {
+    slug: "deductive-ai",
+    name: "Deductive AI",
+    descriptor: "Contact section",
+    meta: "Website",
+    org: "Other", // TODO: client/context.
+    year: "2025",
+    tags: ["AI", "Website"],
+    cover: { kind: "browser", caption: "Deductive AI contact section", image: "deductive-ai/cover" },
+    viewer: ["The contact section for an AI company’s website."],
+    href: { label: "View on Dribbble", href: "https://dribbble.com/shots/26509736-Deductive-AI-Contact-Us-Section" },
+  },
+  {
+    slug: "zestmoney",
+    name: "ZestMoney",
+    descriptor: "Own now, pay later",
+    meta: "Website",
+    org: "Other", // TODO: client/context.
+    year: "TODO",
+    tags: ["Fintech", "Website"],
+    cover: { kind: "browser", caption: "ZestMoney landing page", image: "zestmoney/cover" },
+    viewer: ["Landing page for a buy-now-pay-later brand."],
+  },
+  {
+    slug: "upzy",
+    name: "Upzy",
+    descriptor: "Local business growth over WhatsApp",
+    meta: "Website",
+    org: "Other", // TODO: client/context.
+    year: "TODO",
+    tags: ["AI", "Website"],
+    cover: { kind: "browser", caption: "Upzy landing page", image: "upzy/cover" },
+    viewer: ["Landing page for a service that grows local businesses on Google, managed over WhatsApp."],
+  },
+  {
+    slug: "gadgets-reborn",
+    name: "Gadgets Reborn",
+    descriptor: "Device repair and protection",
+    meta: "Website",
+    org: "Other", // TODO: client/context.
+    year: "TODO",
+    tags: ["Consumer", "Website"],
+    cover: { kind: "browser", caption: "Gadgets Reborn landing page", image: "gadgets-reborn/cover" },
+    viewer: ["A bright, illustrated landing page for device repairs and protection plans."],
+  },
+  {
+    slug: "kinn",
+    name: "Kinn",
+    descriptor: "Vet clinic dashboard",
+    meta: "Product UI",
+    org: "Other", // TODO: client/context.
+    year: "TODO",
+    tags: ["Healthcare", "Dashboard"],
+    cover: { kind: "dashboard", caption: "Kinn clinic dashboard", image: "kinn/cover" },
+    viewer: ["A dashboard for an animal hospital: today’s appointments, patients and insights."],
+  },
+  {
+    slug: "manafa",
+    name: "Manafa",
+    descriptor: "Arabic-first fintech landing",
+    meta: "Website",
+    org: "Other", // TODO: client/context.
+    year: "TODO",
+    tags: ["Fintech", "RTL"],
+    cover: { kind: "brand", caption: "Manafa landing page", image: "manafa/cover" },
+    viewer: ["A right-to-left landing page for a fintech brand."],
+  },
+  {
+    slug: "prop",
+    name: "Prop",
+    descriptor: "Video ads for marketers",
+    meta: "Website",
+    org: "Other", // TODO: client/context.
+    year: "TODO",
+    tags: ["Marketing", "Website"],
+    cover: { kind: "browser", caption: "Prop landing page", image: "prop/cover" },
+    viewer: ["Landing page for a video-ad platform."],
+  },
+  {
+    slug: "neurophaai",
+    name: "NeurophaAI",
+    descriptor: "Data upload flow",
+    meta: "Product UI",
+    org: "Other", // TODO: client/context.
+    year: "TODO",
+    tags: ["AI", "Product UI"],
+    cover: { kind: "dashboard", caption: "NeurophaAI upload flow", image: "neurophaai/cover" },
+    viewer: ["The upload-and-attach flow for an AI data product."],
+  },
+  {
+    slug: "bsset",
+    name: "Bsset",
+    descriptor: "Social commerce app",
+    meta: "Mobile app",
+    org: "Other", // TODO: client/context.
+    year: "TODO",
+    tags: ["Commerce", "Mobile"],
+    cover: { kind: "phone", caption: "Bsset mobile app", image: "bsset/cover" },
+    viewer: ["A social shopping app: featured sellers, posts and messaging."],
+  },
+  {
+    slug: "asset",
+    name: "Asset",
+    descriptor: "Asset tracking dashboard",
+    meta: "Product UI",
+    org: "Other", // TODO: client/context (same design language as the Aquera work?).
+    year: "TODO",
+    tags: ["Enterprise", "Dashboard"],
+    cover: { kind: "dashboard", caption: "Asset tracking dashboard", image: "asset/cover" },
+    viewer: ["A dashboard for tracking assets from staging to inventory."],
+  },
+  {
+    slug: "outline-studio",
+    name: "Outline",
+    descriptor: "The studio’s own website",
     meta: "Website · Outline",
     org: "Outline",
     year: "TODO",
-    tags: ["Developer tools", "Website"],
-    cover: { kind: "browser", caption: "100ms website", todo: "100ms shot" },
-    viewer: ["Web design for a live video and audio SDK.", "Made at Outline."],
-    href: { label: "View on Dribbble", href: "https://dribbble.com/sadathn" },
+    tags: ["Website", "Brand"],
+    cover: { kind: "browser", caption: "Outline website", image: "outline-studio/cover" },
+    viewer: ["An earlier version of Outline’s own website."],
+    href: { label: "Visit byoutline.co", href: "https://www.byoutline.co" },
   },
 ];
 
 export const caseStudies = projects.filter((p) => p.caseStudy);
+export const featuredProjects = projects.filter((p) => p.caseStudy || p.featured);
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 
 // ─── Things I'm building ─────────────────────────────────────────────────────
 
-export const products = [
+export const products: { name: string; line: string; href?: string; note: string }[] = [
   {
     name: "Tenurio",
     line: "Contractor access that ends when the contract does",
     href: "https://tenurio.com",
-    note: "Built at Outline", // TODO: Sadath's role.
+    note: "Co-founder",
+  },
+  {
+    name: "OneCV",
+    line: "One resume link that shows you when recruiters read it",
+    href: "https://www.onecv.co",
+    note: "Co-founder",
   },
   {
     name: "Footyl",
     line: "Putting local football in the spotlight",
     href: "https://footyl.com",
-    note: "Side project", // TODO: still active?
+    note: "Since 2025",
   },
   {
     name: "Toolstash",
     line: "A curated shelf of tools for designers",
-    href: "https://toolstash.co",
-    note: "Side project", // TODO: still active?
+    href: "https://www.toolstash.co",
+    note: "Since 2024",
+  },
+  {
+    name: "Lightnote",
+    line: "TODO: one line on what Lightnote is",
+    note: "Coming soon", // TODO: URL and description — nothing public found.
   },
 ];
 
 // ─── Experience ──────────────────────────────────────────────────────────────
+// Dates from Sadath's resume (sadath.xyz, 2025) plus the Aquera end date and OneTrust role.
+// LinkedIn blocked automated reads, so OneTrust's start month is still TBC.
 
-export const experience = [
+export type ExperienceItem = {
+  company: string;
+  role: string;
+  dates: string;
+  location?: string;
+  href?: string;
+  /** Monochrome mark under /public/logos (rendered as a mask, so it follows the theme). */
+  logo?: string;
+  /** Fallback monogram when there's no logo. */
+  mark: string;
+};
+
+export const experience: ExperienceItem[] = [
+  {
+    company: "OneTrust",
+    role: "Senior Product Designer",
+    dates: "TODO 2026 – Present", // TODO: start month.
+    href: "https://www.onetrust.com",
+    logo: "/logos/onetrust.svg",
+    mark: "O",
+  },
   {
     company: "Outline",
     role: "Co-founder",
-    dates: "TODO – Present", // TODO: Outline start date.
+    dates: "TODO – Present", // TODO: start date (a third-party profile suggests Oct 2024; unconfirmed).
     location: "Dubai · Bengaluru",
     href: "https://www.byoutline.co",
+    logo: "/logos/outline.svg",
     mark: "O",
   },
   {
     company: "Aquera",
     role: "Senior Product Designer",
-    dates: "Sep 2022 – Present",
-    location: "Design system lead, Nile UI",
-    href: "https://nile.aqueralabs.com",
+    dates: "Sep 2022 – Apr 2026",
+    location: "Built and led Nile UI",
+    href: "https://aquera.com",
+    logo: "/logos/aquera.png",
     mark: "A",
   },
   {
     company: "Tridz",
     role: "Product Designer",
-    dates: "2021 – 2022",
-    location: "",
+    dates: "Aug 2021 – Sep 2022",
+    href: "https://tridz.com",
+    logo: "/logos/tridz.png",
     mark: "T",
   },
   {
-    company: "Uplittle Design",
+    company: "Uplittle",
+    role: "Digital Manager", // Resume title; Dribbble says "Visual Designer". TODO: confirm.
+    dates: "Feb 2019 – Jul 2021",
+    mark: "U", // TODO: logo (no public site found).
+  },
+  {
+    company: "Impetors",
     role: "Visual Designer",
-    dates: "2019 – 2021",
-    location: "",
-    mark: "U",
+    dates: "Jul 2017 – Feb 2019",
+    location: "UK, remote",
+    mark: "I", // TODO: logo (no public site found).
   },
 ];
 
 export const recognition = [
-  { title: "ADPList", detail: "Multiple Top Mentor awards", href: "https://adplist.org" }, // TODO: profile URL + years.
+  {
+    title: "ADPList",
+    detail: "Top 1% mentor",
+    dates: "Jun 2024 – Present",
+    href: "https://adplist.org",
+    logo: "/logos/adplist.svg",
+  },
 ];
 
-export const education = [{ school: "University of Calicut", detail: "BCA", year: "2017" }];
+export const certifications = [{ title: "Enterprise Design Thinking", issuer: "IBM", year: "2024" }];
+
+export const education = [{ school: "University of Calicut", detail: "BCA", year: "2014 – 2017" }];
 
 // ─── Studio / Outline ────────────────────────────────────────────────────────
 
@@ -523,8 +752,8 @@ export const clients = [
 ];
 
 /**
- * Testimonials from Outline's site. Quote text is intentionally empty until
- * Sadath confirms they can be reused here; placeholders render meanwhile.
+ * Testimonials from Outline's site, shown on /studio. Quote text is intentionally
+ * empty until Sadath confirms they can be reused here; placeholders render meanwhile.
  */
 export const testimonials: Quote[] = [
   { name: "Zach Sherman", title: "Hyper", todo: "Paste from byoutline.co" },
@@ -539,7 +768,7 @@ export const studio = {
   title: "Design and build for founders shipping with AI",
   sub: "A small senior studio in Dubai and Bengaluru, run by Nihal Abdul Bari and me.",
   paragraphs: [
-    "Since 2019 I’ve designed for agencies, startups and an enterprise identity company. The lesson that stuck: most products don’t fail on ideas, they fail on the hundred small decisions between a demo and something people trust.",
+    "Since 2017 I’ve designed for agencies, startups and enterprise software companies. The lesson that stuck: most products don’t fail on ideas, they fail on the hundred small decisions between a demo and something people trust.",
     "That’s why Outline stays small. The people on the call are the people doing the work, so nothing gets lost in a handoff. We design in Figma when it helps and in code when it’s faster.",
     "You get a product that feels considered: a clear flow, a system that holds together, and a build your team can keep shipping on.",
   ],
@@ -562,24 +791,30 @@ export const studio = {
 };
 
 // ─── About ───────────────────────────────────────────────────────────────────
+// Structure: name · what I lead now · years + what I do best · approach ·
+// designer who builds · where I'm based · where to find me.
 
 export const about = {
   title: "Sadath N",
-  sub: "Senior Product Designer · Bengaluru, India",
+  sub: "Senior Product Designer, Bengaluru",
   photos: [
     { kind: "photo" as const, caption: "Portrait", todo: "A recent portrait" },
     { kind: "photo" as const, caption: "Football", todo: "On the pitch (ties to Footyl)" },
     { kind: "photo" as const, caption: "Outline team", todo: "Sadath and Nihal" },
     { kind: "photo" as const, caption: "Mentoring", todo: "An ADPList session" },
     { kind: "photo" as const, caption: "Workspace", todo: "Desk / setup" },
-    { kind: "photo" as const, caption: "Bengaluru", todo: "City or travel photo" },
+    { kind: "photo" as const, caption: "Travel", todo: "Travel or photography" },
     { kind: "photo" as const, caption: "Dubai", todo: "Outline's Dubai studio" },
   ],
+  /** Paragraphs support one inline link each: [text](href). */
   paragraphs: [
-    "Right now my week has two halves. At Aquera I’m a senior product designer leading Nile UI, the design system behind its identity and HR-integration products. At Outline, the studio I co-founded with Nihal Abdul Bari, I work with founders who built something fast with AI and need it to feel like a product.",
-    "I started in 2019 as a visual designer at Uplittle Design, moved into product at Tridz, and joined Aquera in 2022. The thread through all of it is untangling things: permissions, integrations and enterprise workflows, turned into screens people can get through without a manual.",
-    "I design systems before screens. If a component can’t explain itself, the problem is usually upstream, so that’s where I start.", // TODO: Sadath's own words on where his approach comes from.
-    "I’m a designer who builds. I hand-code my own sites, and at Outline we take AI-built prototypes all the way to production. AI makes the first version cheap; deciding what to keep is still the job.",
-    "Outside work I mentor designers on ADPList, where I’ve picked up a few Top Mentor awards, and I watch and play a lot of football. That’s why Footyl exists.",
+    "I’m a senior product designer at OneTrust. I also co-run [Outline](/studio/) with Nihal Abdul Bari, a small studio that helps founders turn what they built with AI into products people trust.",
+    // Years: Jul 2017 (Impetors) to Dec 2026, per the resume.
+    "I’ve been designing since 2017: visual design at Impetors and Uplittle, product at Tridz, then three and a half years at Aquera, where I built and led the Nile design system. What I do best is take something tangled, like permissions, integrations or an enterprise workflow, and make it feel obvious.",
+    // TODO: Sadath to confirm this is how they'd describe their approach.
+    "I design the system before the screen. Tokens, patterns and plain words come first, and the interface follows. Accessibility isn’t a pass at the end: Nile shipped to WCAG 2.2 AA.",
+    "I’m a designer who builds. I hand-code my own sites and ship my own products: Tenurio, Footyl, Toolstash, OneCV and Lightnote. AI has changed how I work. I can get a working prototype in front of people in hours, which leaves more time for the part that still needs judgement: deciding what to keep.",
+    "I’m based in Bengaluru, and through Outline’s studios in Dubai and Bengaluru I work with teams all over the world. Outside work I mentor designers on ADPList, where I’m a top 1% mentor, and I play a lot of football.",
   ],
+  todo: ["Confirm the approach paragraph.", "Lightnote: what it is and its link."],
 };
