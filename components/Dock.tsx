@@ -10,8 +10,7 @@ import {
 } from "motion/react";
 import { useRef, useSyncExternalStore } from "react";
 import { person, socials } from "@/content/site";
-import { setEffect, useEffectPref, usePrefersReducedMotion } from "./prefs";
-import { useUI } from "./Providers";
+import { useEffectPref } from "./prefs";
 import { sfx } from "./sound";
 import { THEME_KEY } from "./theme";
 import {
@@ -20,9 +19,6 @@ import {
   LinkedInIcon,
   MailIcon,
   MoonIcon,
-  SnowIcon,
-  SoundOffIcon,
-  SoundOnIcon,
   SunIcon,
   XIcon,
 } from "./icons";
@@ -40,22 +36,10 @@ const finePointer = () =>
   typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 export function Dock() {
-  const { openResume } = useUI();
   const theme = useSyncExternalStore(subscribeTheme, getTheme, getServerTheme);
   const mouseX = useMotionValue(Infinity);
   const reduce = useReducedMotion();
   const sound = useEffectPref("sound");
-  const snow = useEffectPref("snow");
-  const reduceMotion = usePrefersReducedMotion();
-
-  const toggleSound = () => {
-    setEffect("sound", !sound);
-    if (!sound) sfx.toggle(true); // confirm it's on; turning off stays silent
-  };
-  const toggleSnow = () => {
-    setEffect("snow", !snow);
-    if (sound) sfx.toggle(!snow);
-  };
 
   const toggleTheme = () => {
     if (sound) sfx.toggle(theme !== "dark");
@@ -86,14 +70,16 @@ export function Dock() {
         className="flex items-end gap-0.5 rounded-full border border-line p-1.5 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.25)] backdrop-blur-xl backdrop-saturate-150"
         style={{ background: "var(--dock)" }}
       >
-        <button
-          type="button"
-          onClick={openResume}
+        <a
+          href={person.resumePdf}
+          target="_blank"
+          rel="noreferrer"
           data-sound
-          className="mr-1 h-10 rounded-full bg-raised px-4 text-[13px] font-medium text-ink transition-colors duration-150 hover:bg-wire-strong"
+          aria-label="Resume (PDF, opens in a new tab)"
+          className="mr-1 flex h-10 items-center rounded-full bg-raised px-4 text-[13px] font-medium text-ink transition-colors duration-150 hover:bg-wire-strong"
         >
           Resume
-        </button>
+        </a>
         {links.map((l, i) => (
           <DockItem key={l.href} mouseX={mouseX} label={l.label} href={l.href} hideOnMobile={i >= 3}>
             {l.icon}
@@ -102,33 +88,15 @@ export function Dock() {
         <span aria-hidden className="mx-1 mb-2.5 h-5 w-px self-end bg-line" />
         <DockItem
           mouseX={mouseX}
-          label={sound ? "Mute sounds" : "Turn on sounds"}
-          pressed={sound}
-          onClick={toggleSound}
-          sound="toggle"
-          hideOnMobile
-        >
-          {sound ? <SoundOnIcon /> : <SoundOffIcon />}
-        </DockItem>
-        {!reduceMotion && (
-          <DockItem
-            mouseX={mouseX}
-            label={snow ? "Stop the snow" : "Let it snow"}
-            pressed={snow}
-            onClick={toggleSnow}
-            sound="toggle"
-            hideOnMobile
-          >
-            <SnowIcon className={snow ? "text-ink" : "opacity-60"} />
-          </DockItem>
-        )}
-        <DockItem
-          mouseX={mouseX}
           label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
           onClick={toggleTheme}
           sound="toggle"
         >
-          {theme === "dark" ? <SunIcon /> : <MoonIcon />}
+          {theme === "dark" ? (
+            <SunIcon className="text-amber-400" />
+          ) : (
+            <MoonIcon className="text-indigo-500" />
+          )}
         </DockItem>
         <DockItem
           mouseX={mouseX}

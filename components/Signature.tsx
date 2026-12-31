@@ -3,24 +3,23 @@
 import { useState } from "react";
 
 /**
- * Sadath's name as a hand-drawn script signature, written stroke by stroke:
- * the S, then "adath" in one continuous line, then the t-bar and an underline swoosh.
+ * Sadath's name as a casual, upright, monoline cursive, written stroke by stroke:
+ * the S, then "adath" in one connected line, then the t-bar. No flourish.
  * Original artwork drawn for this site. TODO: swap for Sadath's real signature path if they have one.
  *
  * Under prefers-reduced-motion the global CSS collapses the animation, so it simply appears.
  */
-const VIEW = { w: 230, h: 90 };
+const VIEW = { w: 150, h: 70 };
 const STROKES = [
-  // S: lead-in from the baseline, a loop at the top, the spine, and a curl back in.
-  { d: "M8 64C18 58 38 40 50 22C55 14 52 8 44 10C34 13 30 24 38 32C46 40 54 46 50 58C46 68 30 72 20 66C14 62 18 56 26 58", dur: 620 },
-  // "adath" in one line, with looped ascenders on the d and h.
+  // S, written on its own.
+  { d: "M31 17C25 11 12 13 13 23C14 31 30 33 30 45C30 55 17 59 11 52", dur: 520 },
+  // "adath" in one connected line; the d and h ascenders are narrow loops.
   {
-    d: "M74 50C68 42 56 46 55 57C54 67 66 68 72 56C73 54 72 66 79 66C84 66 86 52 94 48C88 44 80 50 80 59C80 68 92 68 96 56C100 40 106 14 100 10C94 8 92 24 96 40C98 52 97 62 100 66C102 68 106 67 108 64C110 56 114 48 122 48C116 44 106 50 106 59C106 68 118 68 122 56C121 62 122 67 128 66C134 62 138 34 140 22C138 40 136 60 142 66C146 68 150 64 152 60C156 48 166 24 164 14C162 6 154 14 156 30C157 44 156 58 156 66C158 56 164 48 172 48C180 48 180 58 180 64C180 68 184 68 190 65",
-    dur: 1800,
+    d: "M51 40C45 34 36 38 36 47C36 56 46 57 51 47C51.5 44 52 41 52 39C51 46 50 55 55 56C58 56 60 44 68 39C63 35 56 40 56 48C56 56 66 57 70 47C72 36 74 14 72 12C70 14 70 36 71 50C71 55 73 57 77 55C79 48 82 39 89 39C84 35 76 40 76 48C76 56 86 57 90 47C90 52 90 56 95 56C98 54 100 40 101 20C101 36 100 50 103 55C105 57 108 56 111 53C115 44 120 20 117 13C114 9 110 18 112 30C113 40 112 50 112 56C114 46 118 39 124 39C130 39 131 46 131 52C131 56 134 57 139 54",
+    dur: 1700,
   },
-  // t-bar, then the underline swoosh.
-  { d: "M128 36C138 34 150 33 160 33", dur: 200 },
-  { d: "M36 79C96 76 170 72 214 58C218 57 218 60 212 62", dur: 420 },
+  // t-bar.
+  { d: "M94 29C100 28.5 106 28.5 112 28", dur: 200 },
 ];
 const GAP = 90;
 /** Start time of each stroke, relative to the first. */
@@ -31,7 +30,7 @@ export function Signature({
   delay = 0,
   replayOnHover = true,
   play = 0,
-  strokeWidth = 3.4,
+  strokeWidth = 2.5,
   className = "",
   label = "Sadath",
 }: {
@@ -67,7 +66,7 @@ export function Signature({
         strokeWidth={strokeWidth}
         strokeLinecap="round"
         strokeLinejoin="round"
-        transform="skewX(-12) translate(14 0)"
+        transform="skewX(-4) translate(4 0)"
       >
         {STROKES.map((s, i) => {
           const style = {

@@ -3,8 +3,8 @@
 Everything below is marked in `content/site.ts` (search `TODO`). Placeholders are clearly labelled on the site.
 
 ## Career history (LinkedIn wasn't readable; history comes from the 2025 resume on sadath.xyz)
-- [ ] **OneTrust start month.** Experience shows "TBC 2026 – Present".
-- [ ] **Outline start date.** Experience shows "TBC – Present".
+- [ ] **OneTrust start date.** Experience shows just "Present" until it's confirmed (it started in 2026).
+- [ ] **Outline start date.** Experience shows just "Present" until it's confirmed.
 - [ ] **Uplittle title:** the resume says "Digital Manager", Dribbble says "Visual Designer". Which is right?
 - [ ] **Logos:** every Experience row now has a real, full-colour logo tile (sources in `CREDITS.md`). Please check two of them:
   - **Uplittle:** taken from the "Uplittle" design agency's Facebook page (uplittledesign). Its Dribbble profile says "design agency based in Calicut & Bangalore". Confirm it's the right company.
@@ -23,7 +23,7 @@ Everything below is marked in `content/site.ts` (search `TODO`). Placeholders ar
 - [ ] **Testimonials:** Kind words now has 10: the four Outline client quotes (byoutline.co) plus six public ADPList mentee reviews, verbatim and credited as on ADPList. LinkedIn recommendations couldn't be read (blocked). Swap or reorder as you like (`testimonials` in `content/site.ts`). Personal quotes about your fractional work would still help.
 
 ## Content gaps
-- [ ] **Signature:** the header, sign-off and hover animation use a script "Sadath" signature drawn for this site (bolder, with an underline swoosh). Swap in your real signature path if you have one (`components/Signature.tsx`).
+- [ ] **Signature:** the header, sign-off and hover animation use a script "Sadath" signature drawn for this site (a casual, upright monoline cursive). Swap in your real signature path if you have one (`components/Signature.tsx`).
 - [ ] **Toolstash:** the icon now comes from its Product Hunt page. toolstash.co no longer resolves, so the row links to Product Hunt. Restore the link when the site is back.
 - [ ] **OneCV launch year** (shows 2026).
 - [ ] **About, first line:** "I lead design at Aquera…" is used exactly as you wrote it, but Experience says Aquera ended Apr 2026 and OneTrust is current. Confirm which is right.
@@ -37,7 +37,7 @@ Everything below is marked in `content/site.ts` (search `TODO`). Placeholders ar
 
 ## Assets
 - [ ] **About photo strip:** 10 free Pexels photos (landscapes, cats, football) stand in for your own. Swap in your photos (see `CREDITS.md` and `about.photos` in `content/site.ts`). The headshot is 200px, so it's only used at avatar sizes and as the favicon.
-- [ ] Updated resume PDF (the 2025 one still lists Aquera as current), then set `person.resumePdf`.
+- [ ] **Resume PDF:** the dock serves the 2025 resume from sadath.xyz (`public/sadath-n-resume.pdf`). It still lists Aquera as current and includes a phone number; swap in an updated file.
 - [ ] Real signature as SVG to replace the Caveat script wordmark and sign-off.
 - [ ] OG image. (Favicon is done: built from your profile photo by `scripts/make-favicons.mjs`.)
 

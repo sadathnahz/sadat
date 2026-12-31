@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { person } from "@/content/site";
 import { Signature } from "./Signature";
 import { StatusPill } from "./StatusPill";
+import { EffectToggles } from "./EffectToggles";
 
 const links = [
   { href: "/work/", label: "Work" },
@@ -41,7 +42,10 @@ export function Header() {
             );
           })}
         </nav>
-        <StatusPill className="hidden sm:inline-flex" />
+        <div className="flex items-center gap-2">
+          <StatusPill className="hidden sm:inline-flex" />
+          <EffectToggles className="hidden sm:flex" />
+        </div>
       </div>
     </header>
   );

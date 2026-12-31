@@ -25,11 +25,11 @@ npm run lint
 
 - **Images:** put source PNG/JPGs in a folder as `<slug>/<name>.png`, run `node scripts/optimize-images.mjs <folder>` (writes AVIF + WebP at 640/1280/1920 into `public/work/` and updates `content/work-images.json`), then set `image: "<slug>/<name>"` on the media in `content/site.ts`. Media with neither `image` nor `src` renders as a labelled wireframe placeholder.
 - **Logos:** Experience rows use full-colour square tiles in `public/logos/*-tile.png` (120px; sources in `CREDITS.md`). Client logos in `public/logos/clients/` are single-colour SVGs, inverted in dark mode.
-- **Effects:** synthesised Web Audio UI sounds (`components/sound.ts`, no audio files) on any element with `data-sound`, plus a canvas snow layer (`components/Effects.tsx`). Both have dock toggles saved in localStorage. Defaults live in `effects` in `content/site.ts`. Snow has depth layers, gusts and cursor push, and settles into a bank on the dock (`[data-snow-ledge]`); it never runs under prefers-reduced-motion.
-- **Signature:** `components/Signature.tsx` draws a script "Sadath" signature stroke by stroke (header, hero sign-off, About, and on hovering the name in the hero).
+- **Effects:** synthesised Web Audio UI sounds (`components/sound.ts`, no audio files) on any element with `data-sound`, plus a canvas snow layer (`components/Effects.tsx`). Both have header toggles (beside the status pill), saved in localStorage. Defaults live in `effects` in `content/site.ts`. Snow has depth layers, gusts and cursor push, and settles into a bank on the dock (`[data-snow-ledge]`); it never runs under prefers-reduced-motion.
+- **Signature:** `components/Signature.tsx` draws a casual, upright monoline cursive "Sadath" stroke by stroke (header, hero sign-off, About, and on hovering the name in the hero).
 - **Case studies:** add a `caseStudy` block to a project and it gets a page at `/work/<slug>/`. Projects without one open in the full-screen viewer.
 - **Quotes:** `testimonials` in `content/site.ts` (Outline clients plus ADPList mentee reviews, verbatim). A quote without `text` renders as a placeholder.
-- **Resume:** set `person.resumePdf` to show the download button in the resume dialog.
+- **Resume:** the dock's Resume button opens `person.resumePdf` (`/sadath-n-resume.pdf`, the 2025 resume from sadath.xyz) in a new tab. Replace the file in `public/` to update it.
 - **Theme:** `person.defaultTheme` (`"dark" | "light" | "system"`). Visitors' choice is saved in `localStorage`.
 - Search for `TODO` to find everything that still needs input; see [`TODO.md`](TODO.md).
 

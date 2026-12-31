@@ -8,7 +8,6 @@ import { Effects } from "@/components/Effects";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Providers } from "@/components/Providers";
-import { ResumeDialog } from "@/components/ResumeDialog";
 import { themeScript } from "@/components/theme";
 import { person, seo } from "@/content/site";
 import "./globals.css";
@@ -71,7 +70,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <Effects />
           <Dock />
-          <ResumeDialog />
           <Cursor />
         </Providers>
       </body>

@@ -118,7 +118,8 @@ export const person = {
     label: "Open to work",
   },
   /** Path under /public. Leave empty to hide the PDF button in the resume dialog. */
-  resumePdf: "", // TODO: the resume on sadath.xyz still lists Aquera as current; add an updated PDF.
+  // The 2025 resume from sadath.xyz, self-hosted. TODO: it still lists Aquera as current; swap in an updated PDF.
+  resumePdf: "/sadath-n-resume.pdf",
   /** Default colour theme when the visitor hasn't picked one. */
   defaultTheme: "dark" as "dark" | "light" | "system",
   footerYear: 2026,
@@ -431,7 +432,7 @@ export const projects: Project[] = [
     year: "2025",
     tags: ["Fintech", "Mobile"],
     featured: true,
-    cover: { kind: "phone", caption: "Tamanna BNPL app redesign", image: "tamanna/cover", fit: "cover" },
+    cover: { kind: "phone", caption: "Tamanna BNPL app redesign", image: "tamanna/cover" },
     viewer: ["A redesign of a BNPL shopping app, from discovery to repayments.", "Made at Outline."],
     href: { label: "View on Dribbble", href: "https://dribbble.com/shots/27119758-Tamanna-BNPL-App-Redesign" },
   },
@@ -746,7 +747,7 @@ export const experience: ExperienceItem[] = [
   {
     company: "OneTrust",
     role: "Senior Product Designer",
-    dates: "TODO 2026 – Present", // TODO: start month.
+    dates: "Present", // TODO: add the start date (2026; month unconfirmed) once confirmed.
     href: "https://www.onetrust.com",
     logo: "/logos/onetrust-tile.png",
     // TODO(Sadath): written without a source; confirm the product area and scope.
@@ -757,7 +758,7 @@ export const experience: ExperienceItem[] = [
   {
     company: "Outline",
     role: "Co-founder",
-    dates: "TODO – Present", // TODO: start date (a third-party profile suggests Oct 2024; unconfirmed).
+    dates: "Present", // TODO: add the start date once confirmed (a third-party profile suggests Oct 2024).
     location: "Dubai · Bengaluru",
     href: "https://www.byoutline.co",
     logo: "/logos/outline-tile.png",

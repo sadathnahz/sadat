@@ -2,15 +2,15 @@
 
 import { useEffect, useRef } from "react";
 
-const INTERACTIVE = 'a, button, [role="button"], [data-sound], summary, label, [tabindex]:not([tabindex="-1"])';
+const INTERACTIVE = 'a[href], button, [role="button"], summary, label[for]';
 const TEXT_ENTRY =
   'input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"]), textarea, select, [contenteditable]:not([contenteditable="false"])';
 
 /**
- * A small dot that sits exactly on the pointer, plus a thin ring that trails it with easing and
- * grows over things you can click. Only on devices with a fine, hovering pointer (hidden on
- * touch). It never intercepts events (pointer-events: none), hands back the native cursor over
- * text fields, and under reduced motion the ring tracks exactly instead of trailing.
+ * A small filled dot that sits on the pointer. Over a link or button a thin ring appears
+ * around it (trailing slightly with easing). Only on devices with a fine, hovering pointer
+ * (hidden on touch). It never intercepts events (pointer-events: none), hands back the native
+ * cursor over text fields, and under reduced motion the ring tracks exactly.
  */
 export function Cursor() {
   const dot = useRef<HTMLDivElement>(null);
@@ -49,7 +49,10 @@ export function Cursor() {
       root.dataset.visible = "1";
       if (!raf) raf = requestAnimationFrame(tick);
     };
-    const leave = () => delete root.dataset.visible;
+    const leave = () => {
+      delete root.dataset.visible;
+      root.dataset.state = "";
+    };
     const down = () => (root.dataset.down = "1");
     const up = () => delete root.dataset.down;
 
@@ -75,11 +78,11 @@ export function Cursor() {
     <div aria-hidden className="group/cursor hidden [@media(hover:hover)_and_(pointer:fine)]:block">
       <div ref={ring} className={`${layer} z-[70]`}>
         <div
-          className={`-ml-3.5 -mt-3.5 h-7 w-7 rounded-full border border-white ${fade} group-data-[visible]/cursor:opacity-60 group-data-[state=hover]/cursor:scale-[1.55] group-data-[state=hover]/cursor:opacity-90 group-data-[down]/cursor:scale-90`}
+          className={`-ml-4 -mt-4 h-8 w-8 rounded-full border border-white opacity-0 scale-50 transition-[transform,opacity] duration-200 ease-[cubic-bezier(.2,.7,.2,1)] group-data-[state=hover]/cursor:scale-100 group-data-[state=hover]/cursor:opacity-90 group-data-[state=hidden]/cursor:!opacity-0 group-data-[down]/cursor:scale-90`}
         />
       </div>
       <div ref={dot} className={`${layer} z-[71]`}>
-        <div className={`-ml-[2.5px] -mt-[2.5px] h-[5px] w-[5px] rounded-full bg-white ${fade} group-data-[state=hover]/cursor:scale-0`} />
+        <div className={`-ml-[3px] -mt-[3px] h-1.5 w-1.5 rounded-full bg-white ${fade} group-data-[down]/cursor:scale-75`} />
       </div>
     </div>
   );

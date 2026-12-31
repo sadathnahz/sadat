@@ -82,7 +82,7 @@ export function WorkStrip({
             <>
               <div className="overflow-hidden rounded-[var(--radius)]">
                 <div className="transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.015]">
-                  <MediaStage media={p.cover} fit="cover" priority={k < 2} sizes="(min-width: 640px) 520px, 82vw" />
+                  <MediaStage media={p.cover} fit="contain" priority={k < 2} sizes="(min-width: 640px) 520px, 82vw" />
                 </div>
               </div>
               <div className="mt-3 flex items-baseline justify-between gap-3 px-0.5">
