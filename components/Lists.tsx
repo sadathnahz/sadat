@@ -64,7 +64,7 @@ export function ProductList() {
                 target="_blank"
                 rel="noreferrer"
                 data-sound
-                className={`${cls} transition-colors duration-150 hover:bg-surface`}
+                className={cls}
               >
                 {body}
               </a>

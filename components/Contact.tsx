@@ -4,7 +4,7 @@ import { HandText } from "./Hand";
 
 /**
  * The closing ask. Every page ends here. By default it's just the question and a handwritten
- * "say hello!" that draws itself in and opens an email; pages with their own pitch (Studio)
+ * "say hello!" that draws itself in and opens the booking page; pages with their own pitch (Studio)
  * pass a heading, body and `actions` for the booking and copy-email buttons.
  */
 export function Contact({
@@ -39,12 +39,14 @@ export function Contact({
         </div>
       )}
       <a
-        href={`mailto:${person.email}`}
+        href={person.bookingUrl}
+        target="_blank"
+        rel="noreferrer"
         data-sound
-        aria-label={`Say hello: email ${person.email}`}
-        className="mt-7 inline-block rounded-md text-ink transition-opacity hover:opacity-80"
+        aria-label="Say hello: book a call (opens in a new tab)"
+        className="mt-7 inline-block rounded-md text-ink"
       >
-        <HandText text={home.contact.signoff} size={36} trigger="view" duration={1700} label="" />
+        <HandText text={home.contact.signoff} size={36} trigger="view" duration={1700} label="" replayOnHover={false} />
       </a>
     </section>
   );

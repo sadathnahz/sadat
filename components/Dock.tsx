@@ -17,7 +17,6 @@ import { THEME_KEY } from "./theme";
 import {
   ArrowUpIcon,
   DribbbleIcon,
-  GitHubIcon,
   LinkedInIcon,
   MailIcon,
   MoonIcon,
@@ -72,7 +71,6 @@ export function Dock() {
     { label: `X ${socials.x.handle}`, href: socials.x.href, icon: <XIcon width={16} height={16} /> },
     { label: "LinkedIn", href: socials.linkedin.href, icon: <LinkedInIcon width={16} height={16} /> },
     { label: "Dribbble", href: socials.dribbble.href, icon: <DribbbleIcon /> },
-    { label: "GitHub", href: socials.github.href, icon: <GitHubIcon /> },
   ];
 
   return (

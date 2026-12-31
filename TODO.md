@@ -6,7 +6,10 @@ Everything below is marked in `content/site.ts` (search `TODO`). Placeholders ar
 - [ ] **OneTrust start month.** Experience shows "TBC 2026 – Present".
 - [ ] **Outline start date.** Experience shows "TBC – Present".
 - [ ] **Uplittle title:** the resume says "Digital Manager", Dribbble says "Visual Designer". Which is right?
-- [ ] **Logos:** Aquera now uses its official favicon mark (aquera.com) and Tridz its header wordmark (tridz.com/images/logo.png, only ~70px wide, so a vector would be crisper). **Uplittle and Impetors: no logo found** (uplittle.com is parked, the Impetors domains don't resolve, and searches turned up no company page or press). Send files if you have them.
+- [ ] **Logos:** every Experience row now has a real, full-colour logo tile (sources in `CREDITS.md`). Please check two of them:
+  - **Uplittle:** taken from the "Uplittle" design agency's Facebook page (uplittledesign). Its Dribbble profile says "design agency based in Calicut & Bangalore". Confirm it's the right company.
+  - **Impetors:** the orange rocket mark from the "Impetors | Basildon" Facebook page. Confirm it's the right company.
+  - Tridz and Toolstash are sharper than before but still raster (480px and 512px sources). Vector files would be better.
 - [ ] **Experience hover copy** (`details` in `content/site.ts`) is condensed from the 2025 resume. Guessed or unsourced parts:
   - OneTrust: the whole paragraph (privacy and data-governance platform, enterprise compliance workflows) is written without a source.
   - Outline: the description comes from byoutline.co and Studio copy, not the resume.
@@ -17,11 +20,11 @@ Everything below is marked in `content/site.ts` (search `TODO`). Placeholders ar
 - [ ] **Ticket values to confirm:** engagement length (shows "TBC · 3 months or longer") and capacity (shows "TBC · 1 spot open"). Edit `fractional.ticket` in `content/site.ts`.
 - [ ] **Copy check:** the three Fractional paragraphs are written from your background; tweak anything that doesn't sound like you.
 - [ ] **Positioning:** the hero leads with the independent fractional practice, while Experience and About still list OneTrust as current. Confirm how to present both.
-- [ ] **Testimonials:** the four quotes are Outline's (from byoutline.co), credited exactly as there. Add personal quotes about your own fractional work when you have them.
+- [ ] **Testimonials:** Kind words now has 10: the four Outline client quotes (byoutline.co) plus six public ADPList mentee reviews, verbatim and credited as on ADPList. LinkedIn recommendations couldn't be read (blocked). Swap or reorder as you like (`testimonials` in `content/site.ts`). Personal quotes about your fractional work would still help.
 
 ## Content gaps
-- [ ] **Signature:** the header, sign-off and hover animation use a monoline "Sadath" drawn for this site. Swap in your real signature path if you have one (`components/Signature.tsx`).
-- [ ] **Toolstash icon:** toolstash.co didn't respond, so its row shows a monogram.
+- [ ] **Signature:** the header, sign-off and hover animation use a script "Sadath" signature drawn for this site (bolder, with an underline swoosh). Swap in your real signature path if you have one (`components/Signature.tsx`).
+- [ ] **Toolstash:** the icon now comes from its Product Hunt page. toolstash.co no longer resolves, so the row links to Product Hunt. Restore the link when the site is back.
 - [ ] **OneCV launch year** (shows 2026).
 - [ ] **About, first line:** "I lead design at Aquera…" is used exactly as you wrote it, but Experience says Aquera ended Apr 2026 and OneTrust is current. Confirm which is right.
 - [ ] **About, "10+ years":** the resume starts in Jul 2017 (about 9.5 years). Keep "10+"?

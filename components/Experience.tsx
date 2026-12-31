@@ -1,62 +1,22 @@
 "use client";
 
 import { useId, useState, type FocusEvent, type PointerEvent } from "react";
-import { experience, recognition, type ExperienceItem } from "@/content/site";
+import { experience, recognition } from "@/content/site";
 import { Dates } from "./Dates";
 import { ArrowUpRight } from "./icons";
 
-/**
- * Company mark. Monochrome marks render as a CSS mask in the text colour (so they follow the
- * theme); full-colour square marks show as-is; wide wordmarks sit on a white tile.
- */
-export function LogoTile({
-  logo,
-  mark,
-  label,
-  style = "mask",
-}: {
-  logo?: string;
-  mark: string;
-  label: string;
-  style?: ExperienceItem["logoStyle"];
-}) {
-  const box = "flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-md";
-  if (logo && style === "tile") {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={logo} alt="" aria-hidden width={28} height={28} className="h-7 w-7 shrink-0 rounded-md" />;
-  }
-  if (logo && style === "wordmark") {
-    return (
-      <span aria-hidden className={`${box} border border-line bg-white px-[3px]`}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={logo} alt="" className="h-auto w-full object-contain" />
-      </span>
-    );
-  }
+/** Company logo: a full-colour square tile, the same treatment on every row. */
+export function LogoTile({ logo }: { logo: string }) {
   return (
-    <span
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={logo}
+      alt=""
       aria-hidden
-      title={logo ? undefined : `${label} (logo to come)`}
-      className={`${box} border border-line bg-surface text-[12px] font-medium text-ink-2`}
-    >
-      {logo ? (
-        <span
-          className="block h-4 w-4 bg-current"
-          style={{
-            maskImage: `url(${logo})`,
-            WebkitMaskImage: `url(${logo})`,
-            maskSize: "contain",
-            WebkitMaskSize: "contain",
-            maskRepeat: "no-repeat",
-            WebkitMaskRepeat: "no-repeat",
-            maskPosition: "center",
-            WebkitMaskPosition: "center",
-          }}
-        />
-      ) : (
-        mark
-      )}
-    </span>
+      width={28}
+      height={28}
+      className="h-7 w-7 shrink-0 rounded-md bg-white object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
+    />
   );
 }
 
@@ -67,9 +27,7 @@ type Row = {
   subMobile: string;
   dates: string;
   href?: string;
-  logo?: string;
-  logoStyle?: ExperienceItem["logoStyle"];
-  mark: string;
+  logo: string;
   details: string[];
 };
 
@@ -82,8 +40,6 @@ const rows: Row[] = [
     dates: e.dates,
     href: e.href,
     logo: e.logo,
-    logoStyle: e.logoStyle,
-    mark: e.mark,
     details: e.details,
   })),
   ...recognition.map((r) => ({
@@ -94,7 +50,6 @@ const rows: Row[] = [
     dates: r.dates,
     href: r.href,
     logo: r.logo,
-    mark: "★",
     details: r.details,
   })),
 ];
@@ -128,7 +83,7 @@ function ExperienceRow({ row }: { row: Row }) {
         onFocus={onFocus}
         onBlur={onBlur}
         data-open={open || undefined}
-        className="-mx-2 rounded-lg px-2 py-2.5 transition-colors duration-200 data-[open]:bg-surface/60"
+        className="-mx-2 rounded-lg px-2 py-2.5"
       >
         <button
           type="button"
@@ -138,7 +93,7 @@ function ExperienceRow({ row }: { row: Row }) {
           data-sound
           className="flex w-full items-start gap-3 rounded-md text-left"
         >
-          <LogoTile logo={row.logo} mark={row.mark} label={row.title} style={row.logoStyle} />
+          <LogoTile logo={row.logo} />
           <span className="min-w-0 flex-1">
             <span className="block text-ink">{row.title}</span>
             <span className="block text-ink-3">

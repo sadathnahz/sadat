@@ -40,6 +40,16 @@ export function QuoteCard({ quote, plain = false }: { quote: Quote; plain?: bool
             <span className="text-ink-3">· {quote.title}</span>
           </span>
         </span>
+        {quote.source && !quote.logo && (
+          <a
+            href={quote.source.href}
+            target="_blank"
+            rel="noreferrer"
+            className="text-[12px] text-ink-3 underline decoration-line underline-offset-4 transition-colors hover:text-ink"
+          >
+            via {quote.source.label}
+          </a>
+        )}
         {quote.logo && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={quote.logo} alt="" aria-hidden className="h-[18px] w-auto opacity-60 dark:invert" />

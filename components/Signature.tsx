@@ -3,20 +3,24 @@
 import { useState } from "react";
 
 /**
- * Sadath's name as a hand-drawn monoline signature, written stroke by stroke:
- * the S, then "adath" in one continuous line, then the t-bar.
+ * Sadath's name as a hand-drawn script signature, written stroke by stroke:
+ * the S, then "adath" in one continuous line, then the t-bar and an underline swoosh.
  * Original artwork drawn for this site. TODO: swap for Sadath's real signature path if they have one.
  *
  * Under prefers-reduced-motion the global CSS collapses the animation, so it simply appears.
  */
-const VIEW = { w: 210, h: 84 };
+const VIEW = { w: 230, h: 90 };
 const STROKES = [
-  { d: "M44 20C38 12 22 12 18 22C14 32 26 38 34 44C44 51 44 66 30 70C20 73 12 68 10 62", dur: 520 },
+  // S: lead-in from the baseline, a loop at the top, the spine, and a curl back in.
+  { d: "M8 64C18 58 38 40 50 22C55 14 52 8 44 10C34 13 30 24 38 32C46 40 54 46 50 58C46 68 30 72 20 66C14 62 18 56 26 58", dur: 620 },
+  // "adath" in one line, with looped ascenders on the d and h.
   {
-    d: "M66 47C60 40 48 43 47 56C46 68 60 70 66 52L66 47C65 60 66 70 72 70C75 67 75 55 78 50C82 44 92 43 96 47C90 42 78 46 77 57C76 68 90 70 96 54C98 40 100 22 100 10C100 30 98 56 100 66C101 70 104 71 108 70C107 67 107 55 110 50C114 44 124 43 128 47C122 42 110 46 109 57C108 68 122 70 128 53C127 62 128 70 134 70C140 68 142 40 146 18C144 40 142 64 150 70C154 72 158 68 160 64C166 50 172 20 170 12C168 6 162 14 164 30C165 44 164 60 164 70C166 56 172 46 180 46C188 46 188 58 188 66C188 70 192 71 198 68",
-    dur: 1700,
+    d: "M74 50C68 42 56 46 55 57C54 67 66 68 72 56C73 54 72 66 79 66C84 66 86 52 94 48C88 44 80 50 80 59C80 68 92 68 96 56C100 40 106 14 100 10C94 8 92 24 96 40C98 52 97 62 100 66C102 68 106 67 108 64C110 56 114 48 122 48C116 44 106 50 106 59C106 68 118 68 122 56C121 62 122 67 128 66C134 62 138 34 140 22C138 40 136 60 142 66C146 68 150 64 152 60C156 48 166 24 164 14C162 6 154 14 156 30C157 44 156 58 156 66C158 56 164 48 172 48C180 48 180 58 180 64C180 68 184 68 190 65",
+    dur: 1800,
   },
-  { d: "M136 34C144 33 152 32 160 31", dur: 220 },
+  // t-bar, then the underline swoosh.
+  { d: "M128 36C138 34 150 33 160 33", dur: 200 },
+  { d: "M36 79C96 76 170 72 214 58C218 57 218 60 212 62", dur: 420 },
 ];
 const GAP = 90;
 /** Start time of each stroke, relative to the first. */
@@ -27,7 +31,7 @@ export function Signature({
   delay = 0,
   replayOnHover = true,
   play = 0,
-  strokeWidth = 2.4,
+  strokeWidth = 3.4,
   className = "",
   label = "Sadath",
 }: {
@@ -63,7 +67,7 @@ export function Signature({
         strokeWidth={strokeWidth}
         strokeLinecap="round"
         strokeLinejoin="round"
-        transform="skewX(-6) translate(6 0)"
+        transform="skewX(-12) translate(14 0)"
       >
         {STROKES.map((s, i) => {
           const style = {
@@ -105,7 +109,7 @@ export function HeroIdentity({
       <div className="reveal flex items-center gap-4" style={revealAvatar}>
         {avatar}
         <span aria-hidden className={`text-ink transition-opacity duration-300 ${shown ? "opacity-100" : "opacity-0"}`}>
-          {play > 0 && <Signature height={38} play={play} replayOnHover={false} strokeWidth={2.2} label="" />}
+          {play > 0 && <Signature height={38} play={play} replayOnHover={false} label="" />}
         </span>
       </div>
       <h1 className="reveal mt-6 text-[15px] font-medium" style={revealTitle}>

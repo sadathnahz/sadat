@@ -1,5 +1,5 @@
 import { person } from "@/content/site";
-import { ChatIcon } from "./icons";
+import { ArrowUpRight } from "./icons";
 
 /**
  * "Open to work" pill. On hover or focus the label slides away to "Let's talk"; it links to
@@ -24,7 +24,7 @@ export function StatusPill({ className = "" }: { className?: string }) {
         </span>
         <span className={`${swap} translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100`}>
           Let’s talk
-          <ChatIcon width={12} height={12} />
+          <ArrowUpRight width={12} height={12} />
         </span>
       </span>
     </a>

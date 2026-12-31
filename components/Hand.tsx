@@ -16,6 +16,7 @@ export function HandText({
   trigger = "load",
   className = "",
   label,
+  replayOnHover = true,
 }: {
   text: string;
   size?: number;
@@ -25,6 +26,7 @@ export function HandText({
   trigger?: "load" | "view";
   className?: string;
   label?: string;
+  replayOnHover?: boolean;
 }) {
   const ref = useRef<SVGSVGElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
@@ -44,7 +46,7 @@ export function HandText({
       aria-hidden={label === "" || undefined}
       aria-label={label === "" ? undefined : (label ?? text)}
       className={`overflow-visible ${className}`}
-      onMouseEnter={() => setRun((r) => r + 1)}
+      onMouseEnter={replayOnHover ? () => setRun((r) => r + 1) : undefined}
     >
       <text
         key={run}

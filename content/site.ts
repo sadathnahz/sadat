@@ -48,6 +48,8 @@ export type Quote = {
   /** Leave empty until the quote is confirmed; a labelled placeholder renders instead. */
   text?: string;
   todo?: string;
+  /** Where the quote was published, e.g. an ADPList mentee review. */
+  source?: { label: string; href: string };
 };
 
 export type Link = { label: string; href: string };
@@ -717,8 +719,10 @@ export const products: { name: string; line: string; href?: string; note: string
   {
     name: "Toolstash",
     line: "A curated shelf of tools for designers",
-    href: "https://www.toolstash.co",
+    // toolstash.co no longer resolves, so this links to the Product Hunt page. TODO: restore when the site is back.
+    href: "https://www.producthunt.com/products/toolstash",
     note: "Since 2024",
+    icon: "/products/toolstash",
   },
 ];
 
@@ -732,16 +736,8 @@ export type ExperienceItem = {
   dates: string;
   location?: string;
   href?: string;
-  /** Mark under /public/logos. */
-  logo?: string;
-  /**
-   * How the logo renders: "mask" (default) fills a monochrome mark with the text colour so it
-   * follows the theme; "tile" shows a full-colour square mark as-is; "wordmark" sits a wide
-   * full-colour wordmark on a white tile so it reads in both themes.
-   */
-  logoStyle?: "mask" | "tile" | "wordmark";
-  /** Fallback monogram when there's no logo. */
-  mark: string;
+  /** Full-colour square logo tile under /public/logos (120px; sources in CREDITS.md). */
+  logo: string;
   /** 1–2 short paragraphs revealed when the row is hovered, focused or tapped. */
   details: string[];
 };
@@ -752,8 +748,7 @@ export const experience: ExperienceItem[] = [
     role: "Senior Product Designer",
     dates: "TODO 2026 – Present", // TODO: start month.
     href: "https://www.onetrust.com",
-    logo: "/logos/onetrust.svg",
-    mark: "O",
+    logo: "/logos/onetrust-tile.png",
     // TODO(Sadath): written without a source; confirm the product area and scope.
     details: [
       "I design for OneTrust’s privacy and data-governance platform, working with product and engineering on enterprise workflows that compliance teams run every day.",
@@ -765,8 +760,7 @@ export const experience: ExperienceItem[] = [
     dates: "TODO – Present", // TODO: start date (a third-party profile suggests Oct 2024; unconfirmed).
     location: "Dubai · Bengaluru",
     href: "https://www.byoutline.co",
-    logo: "/logos/outline.svg",
-    mark: "O",
+    logo: "/logos/outline-tile.png",
     details: [
       "I co-run Outline, a design and build studio in Dubai and Bengaluru for founders shipping with AI. We work in focused sprints or on retainer.",
       "Alongside client work we build our own products, including Tenurio and OneCV.",
@@ -778,9 +772,7 @@ export const experience: ExperienceItem[] = [
     dates: "Sep 2022 – Apr 2026",
     location: "Built and led Nile UI",
     href: "https://aquera.com",
-    logo: "/logos/aquera-mark.png",
-    logoStyle: "tile",
-    mark: "A",
+    logo: "/logos/aquera-tile.png",
     details: [
       "I worked with engineers and product managers on Aquera’s identity-management products, bringing 10+ automation features under one design language and refining their workflows and microcopy.",
       "I established and led the Nile design system, taking it to WCAG 2.2 AA. Docs, governance and a Figma plugin got it to 80% adoption, cutting UI inconsistencies by 50% and build time by 30%.",
@@ -792,9 +784,7 @@ export const experience: ExperienceItem[] = [
     dates: "Aug 2021 – Sep 2022",
     location: "Bengaluru",
     href: "https://tridz.com",
-    logo: "/logos/tridz-wordmark.png",
-    logoStyle: "wordmark",
-    mark: "T",
+    logo: "/logos/tridz-tile.png",
     details: [
       "I designed brand identities and digital products for Tridz’s clients, leading a small multidisciplinary team of designers and mentoring interns.",
       "With marketing and development, I ran growth campaigns and funnel analyses that lifted activation and retention by 25%.",
@@ -805,7 +795,7 @@ export const experience: ExperienceItem[] = [
     role: "Digital Manager", // Resume title; Dribbble says "Visual Designer". TODO: confirm.
     dates: "Feb 2019 – Jul 2021",
     location: "Bengaluru",
-    mark: "U", // No logo found: the domain is parked and no company page or press turned up.
+    logo: "/logos/uplittle-tile.png", // From the agency's Facebook page (uplittledesign); Dribbble: "design agency based in Calicut & Bangalore".
     details: [
       "I designed interfaces and user journeys with product and marketing, and mentored junior designers.",
       "Micro-interactions, nudges and A/B-tested rollouts lifted engagement by 15% and retention by 18%.",
@@ -816,7 +806,7 @@ export const experience: ExperienceItem[] = [
     role: "Visual Designer",
     dates: "Jul 2017 – Feb 2019",
     location: "UK, remote",
-    mark: "I", // No logo found: the domains don't resolve and no company page or press turned up.
+    logo: "/logos/impetors-tile.png", // Mark from the Facebook page "Impetors | Basildon".
     details: [
       "Working remotely for a UK team, I made brand assets (logos, brochures and presentations) and ran social campaigns, tracking how they performed. Engagement rose by 30%.",
     ],
@@ -829,7 +819,7 @@ export const recognition = [
     detail: "Top 1% mentor",
     dates: "Jun 2024 – Present",
     href: "https://adplist.org",
-    logo: "/logos/adplist.svg",
+    logo: "/logos/adplist-tile.png",
     details: [
       "Recognised among the top 1% of ADPList mentors worldwide for consistent guidance and contribution to the design community.",
     ],
@@ -856,10 +846,13 @@ export const clients = [
 ];
 
 /**
- * Testimonials from Outline's site, shown on /studio. Quote text is intentionally
- * empty until Sadath confirms they can be reused here; placeholders render meanwhile.
+ * Testimonials, shown on /studio ("Kind words") and /fractional (the first one).
+ * Text is verbatim, typos included, with the credit exactly as the source shows it.
+ * - Outline's clients: from byoutline.co.
+ * - Mentees: public reviews on Sadath's ADPList profile (adplist.org/mentors/sadath-n).
  */
-// Verbatim from byoutline.co (Outline's site), with the credit exactly as shown there.
+const ADPLIST = { label: "ADPList", href: "https://adplist.org/mentors/sadath-n" };
+
 export const testimonials: Quote[] = [
   {
     name: "Zach Sherman",
@@ -870,6 +863,42 @@ export const testimonials: Quote[] = [
   { name: "Harini Raa", title: "Fleetpanda", text: "Extremely fast and great quality output.", logo: "/logos/clients/fleetpanda.svg" },
   { name: "Siddharth Deswal", title: "Founder, Enfra", text: "Looks incredible.", logo: "/logos/clients/enfra.svg" },
   { name: "Muthulakshmi", title: "100ms", text: "Genuinely a marvel!", logo: "/logos/clients/100ms.svg" },
+  {
+    name: "EJ Lin",
+    title: "Product designer, Human Computer Interaction Lab",
+    text: "I had a great session! The mentor provided clear, actionable feedback on my resume that helped me see areas for improvement I hadn't noticed. He is kind, professional, and really knowledgeable. I walked away feeling much more confident. Highly recommended!",
+    source: ADPLIST,
+  },
+  {
+    name: "Vaishali",
+    title: "Product designer, 10kdesigners",
+    text: "Received thoughtful and in-depth career guidance that was incredibly insightful. He demonstrated deep understanding of the industry and helped me chart a clearer path to improve my application journey and career growth.",
+    source: ADPLIST,
+  },
+  {
+    name: "Tamanna Sareen",
+    title: "Brand Strategist, Breaver Studios",
+    text: "Sadath was kind, clear and insightful. He helped me with key problems and provided immediate solutions to my long standing questions. It was a pleasure interacting with him. Highly recommend!",
+    source: ADPLIST,
+  },
+  {
+    name: "Vivek Krishna",
+    title: "Associate UX Designer, Terralogic software solutions",
+    text: "I’m incredibly grateful for the insights Sadath provided. He helped me identify and understand my struggles, offering practical advice to overcome them. His constructive and encouraging guidance boosted my confidence and gave me a clearer path forward. Highly recommend connecting with him.",
+    source: ADPLIST,
+  },
+  {
+    name: "Soma Raj Laxmi",
+    title: "Product Designer II, UST Global",
+    text: "Sadath helped me review my portfolio and one of my case studies, providing detailed, thoughtful feedback that helped me refine the case study significantly.",
+    source: ADPLIST,
+  },
+  {
+    name: "Siddhant Deshpande",
+    title: "UX Designer, Level Supermind",
+    text: "Sadath is a great mentor with knowledge in UX design. His advice is clear, practical, and very helpful for solving design problems. I highly recommend learning from him",
+    source: ADPLIST,
+  },
 ];
 
 // ─── Fractional (/fractional) ────────────────────────────────────────────────

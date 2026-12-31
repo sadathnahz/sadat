@@ -20,7 +20,16 @@ Free stock photos from [Pexels](https://www.pexels.com), used under the [Pexels 
 | `football-match` | [Men Playing Football on a Field](https://www.pexels.com/photo/men-playing-football-on-a-field-18799030/) | [Omar Tube](https://www.pexels.com/@omar-tube-765463282/) |
 | `football-game` | [Men Playing Football](https://www.pexels.com/photo/men-playing-football-3148452/) | [Stanley Morales](https://www.pexels.com/@expressivestanley/) |
 
-## Company logos
-- **Aquera:** official favicon mark from aquera.com (`public/logos/aquera-mark.png`).
-- **Tridz:** header wordmark from tridz.com (`public/logos/tridz-wordmark.png`).
-- OneTrust, Outline, ADPList and client logos: see earlier commits; each comes from the company's own site.
+## Company logos (Experience, Things I'm building)
+
+Self-hosted 120px tiles built from each company's own published assets (`public/logos/*-tile.png`):
+
+- **OneTrust:** symbol from onetrust.com (`ot_logo_symbol_white.svg`), black on white like their favicon.
+- **Outline:** app icon from byoutline.co (`icon.svg`).
+- **Aquera:** favicon mark from aquera.com (`hubfs/favicon-1.ico`).
+- **Tridz:** wordmark from the Tridz Facebook page (tridzonline).
+- **Uplittle:** logo from the Uplittle agency Facebook page (uplittledesign); also the avatar on dribbble.com/uplittledesign.
+- **Impetors:** rocket mark cropped from the "Impetors | Basildon" Facebook page picture.
+- **ADPList:** app icon from adplist.org (`apple-touch-icon.png`).
+- **Toolstash** (`public/products/toolstash.*`): icon from producthunt.com/products/toolstash.
+- Client logos (`public/logos/clients/`): from each company's own site.

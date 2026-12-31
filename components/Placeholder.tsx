@@ -21,6 +21,7 @@ export function MediaStage({
   showLabel = true,
   priority = false,
   sizes = "(min-width: 640px) 520px, 82vw",
+  fit,
 }: {
   media: Media;
   ratio?: string;
@@ -28,12 +29,15 @@ export function MediaStage({
   showLabel?: boolean;
   priority?: boolean;
   sizes?: string;
+  /** Overrides `media.fit`: "cover" always fills and crops the stage. */
+  fit?: "cover" | "contain";
 }) {
   const alt = media.alt ?? media.caption;
   const info = media.image ? images[media.image] : undefined;
   const hasImage = Boolean(info || media.src);
+  const mode = fit ?? media.fit;
   const fill =
-    media.fit === "cover" || (media.fit !== "contain" && (info ? Math.abs(info.w / info.h / parseRatio(ratio) - 1) < 0.08 : true));
+    mode === "cover" || (mode !== "contain" && (info ? Math.abs(info.w / info.h / parseRatio(ratio) - 1) < 0.08 : true));
 
   return (
     <div
@@ -55,7 +59,7 @@ export function MediaStage({
               decoding="async"
               className={
                 fill
-                  ? "h-full w-full object-cover"
+                  ? `h-full w-full object-cover ${fit === "cover" ? "object-top" : ""}`
                   : "max-h-full max-w-full rounded-[6px] object-contain shadow-[0_10px_30px_-18px_rgb(0_0_0/0.45)]"
               }
             />

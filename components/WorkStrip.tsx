@@ -7,6 +7,9 @@ import { MediaStage } from "./Placeholder";
 import { ProjectViewer, toViewerItems } from "./ProjectViewer";
 import { ChevronLeft, ChevronRight } from "./icons";
 
+/** Every card in the strip, "See more work" included, shares this exact width. */
+const CARD = "reveal group block w-[min(520px,82vw)] shrink-0 rounded-[var(--radius)] text-left";
+
 /**
  * Full-bleed strip of 4:3 cards that starts aligned with the text column.
  * Case studies link to their page; visual-only entries open the full-screen viewer.
@@ -79,7 +82,7 @@ export function WorkStrip({
             <>
               <div className="overflow-hidden rounded-[var(--radius)]">
                 <div className="transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.015]">
-                  <MediaStage media={p.cover} priority={k < 2} sizes="(min-width: 640px) 520px, 82vw" />
+                  <MediaStage media={p.cover} fit="cover" priority={k < 2} sizes="(min-width: 640px) 520px, 82vw" />
                 </div>
               </div>
               <div className="mt-3 flex items-baseline justify-between gap-3 px-0.5">
@@ -97,8 +100,7 @@ export function WorkStrip({
               </div>
             </>
           );
-          const cls =
-            "reveal group block w-[min(520px,82vw)] shrink-0 rounded-[var(--radius)] text-left";
+          const cls = CARD;
           const style = { ["--i" as string]: 5 + Math.min(k, 4) };
           return p.caseStudy ? (
             <Link key={p.slug} href={`/work/${p.slug}/`} className={cls} style={style} data-sound>
@@ -118,44 +120,37 @@ export function WorkStrip({
             </button>
           );
         })}
-        <Link
-          href="/work/"
-          data-sound
-          className="reveal group block w-[min(292px,46vw)] shrink-0 rounded-[var(--radius)] text-left"
-          style={{ ["--i" as string]: 9 }}
-        >
-          <div
-            className="relative overflow-hidden rounded-[var(--radius)] border border-line bg-surface"
-            style={{ aspectRatio: "3 / 4" }}
-          >
-            {/* A loose fan of the other projects' covers. */}
-            <div className="absolute inset-0" aria-hidden>
-              {more.filter((p) => p.cover.image).slice(0, 3).map((p, i) => (
-                <div
-                  key={p.slug}
-                  className="absolute left-1/2 top-[38%] w-[62%] transition-transform duration-500 ease-[var(--ease-out)]"
-                  style={{
-                    transform: `translate(-50%, -50%) translate(${(i - 1) * 22}%, ${Math.abs(i - 1) * 6}%) rotate(${(i - 1) * 7}deg)`,
-                    zIndex: i === 1 ? 2 : 1,
-                  }}
-                >
-                  <div className="overflow-hidden rounded-[10px] shadow-[0_12px_28px_-14px_rgb(0_0_0/0.5)] transition-transform duration-500 ease-[var(--ease-out)] group-hover:-translate-y-1.5">
-                    <MediaStage media={p.cover} showLabel={false} sizes="200px" />
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4">
-              <span>
-                <span className="block text-ink">See more work</span>
-                <span className="block text-[13px] text-ink-3">
-                  {more.length} more project{more.length === 1 ? "" : "s"}
-                </span>
-              </span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-raised text-ink-2 transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-ink">
+        {/* Same box as the project cards: a 4:3 stage plus the caption row. */}
+        <Link href="/work/" data-sound className={CARD} style={{ ["--i" as string]: 9 }}>
+          <div className="overflow-hidden rounded-[var(--radius)]">
+            <div className="relative overflow-hidden rounded-[var(--radius)] bg-surface" style={{ aspectRatio: "4 / 3" }}>
+              {/* A 2×2 grid of other projects' covers, cropped the same way as the cards. */}
+              <div className="absolute inset-0 grid grid-cols-2 gap-2 p-2" aria-hidden>
+                {more
+                  .filter((p) => p.cover.image)
+                  .slice(0, 4)
+                  .map((p) => (
+                    <div key={p.slug} className="overflow-hidden rounded-[calc(var(--radius)-6px)]">
+                      <div className="h-full transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.03]">
+                        <MediaStage media={p.cover} fit="cover" showLabel={false} sizes="260px" className="h-full w-full !rounded-none" />
+                      </div>
+                    </div>
+                  ))}
+              </div>
+              <div className="absolute inset-0 bg-[color-mix(in_oklab,var(--bg)_45%,transparent)]" aria-hidden />
+              <span className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-ink text-bg transition-transform duration-200 group-hover:translate-x-[-45%]" aria-hidden>
                 <ChevronRight />
               </span>
             </div>
+          </div>
+          <div className="mt-3 flex items-baseline justify-between gap-3 px-0.5">
+            <p className="truncate">
+              <span className="text-ink">See more work</span>{" "}
+              <span className="text-ink-3">Everything else, in one place</span>
+            </p>
+            <span className="shrink-0 text-[12px] text-ink-3">
+              {more.length} more
+            </span>
           </div>
         </Link>
       </div>
