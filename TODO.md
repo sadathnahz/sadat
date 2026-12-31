@@ -35,6 +35,7 @@ Everything below is marked in `content/site.ts` (search `TODO`). Nothing unconfi
 - [ ] **About, first line:** "I lead design at Aquera…" is used exactly as you wrote it, but Experience says Aquera ended Apr 2026 and OneTrust is current. Confirm which is right.
 - [ ] **About, "10+ years":** the resume starts in Jul 2017 (about 9.5 years). Keep "10+"?
 - [ ] **Tenurio:** role is "Co-founder" (from your X bio). Confirm your design/build scope and timeline. Screens now come from tenurio.com and Outline's Tenurio shot.
+- [ ] **Enfra:** the new cover shows the current site ("AI agents that find you customers"), but the descriptor still says "AI agents for non-technical teams". Update it?
 - [ ] **Enfra:** challenge, approach and outcome are hidden until written. The descriptor ("AI agents for non-technical teams") comes from the pitch deck.
 - [ ] **Contractor Management:** time, outcome and the lifecycle diagram are hidden until supplied.
 - [ ] **Outcome metrics** for Tenurio, Enfra and Contractor Management are hidden until supplied. Nile uses the resume figures (80% adoption, 50% fewer inconsistencies, 30% faster builds).
@@ -51,6 +52,6 @@ Everything below is marked in `content/site.ts` (search `TODO`). Nothing unconfi
 - [ ] Outline client work (Enfra, Neokred, FleetPanda, Petavue, Tamanna): how should credit be shared with Nihal?
 
 ## Decisions
-- [ ] **Effects defaults:** sound is off and snow is on (`effects` in `content/site.ts`). Snow is seasonal, so turn it off after winter.
+- [ ] **Effects defaults:** sound is off and snow is on (`effects` in `content/site.ts`). Snow is seasonal, so turn it off after winter. With sound on, snow also plays a soft wind/snowfall ambience; its level is `AMB_LEVEL` in `components/sound.ts`.
 - [ ] **Studio pricing:** show the public Outline prices? Capacity shows "1 spot open" (unconfirmed, no label).
 - [ ] **Default theme:** currently dark.

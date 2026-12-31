@@ -36,6 +36,7 @@ export function PhotoMarquee() {
       {about.photos.map((ph, i) => (
         <li
           key={ph.image}
+          data-sound
           className="w-[220px] shrink-0 overflow-hidden rounded-[var(--radius)] bg-surface shadow-[0_12px_30px_-18px_rgb(0_0_0/0.45)] sm:w-[280px]"
           style={{ aspectRatio: "4 / 3", transform: `rotate(${i % 2 ? 1.2 : -1.2}deg)` }}
         >

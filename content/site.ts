@@ -317,7 +317,7 @@ export const projects: Project[] = [
       metrics: [{ label: "Outcome metric" }, { label: "Timeline" }],
       quote: { name: "Siddharth Deswal", title: "Founder, Enfra", text: "Looks incredible.", logo: "/logos/clients/enfra.svg", approved: true },
       media: [
-        { kind: "browser", caption: "Hero: AI agents for non-technical teams", image: "enfra/cover" },
+        { kind: "browser", caption: "Hero: AI agents that find you customers", image: "enfra/cover" },
         { kind: "browser", caption: "How it works: pick the skills your agent needs", image: "enfra/how-it-works" },
         { kind: "browser", caption: "Playbooks for common agent jobs", image: "enfra/playbooks" },
         { kind: "dashboard", caption: "Product: building a workflow from a trigger and instructions", image: "enfra/product" },
@@ -437,7 +437,7 @@ export const projects: Project[] = [
     year: "2025",
     tags: ["Fintech", "Mobile"],
     featured: true,
-    cover: { kind: "phone", caption: "Tamanna BNPL app redesign", image: "tamanna/cover" },
+    cover: { kind: "phone", caption: "Tamanna BNPL app redesign", image: "tamanna/card" },
     viewer: ["A redesign of a BNPL shopping app, from discovery to repayments.", "Made at Outline."],
     href: { label: "View on Dribbble", href: "https://dribbble.com/shots/27119758-Tamanna-BNPL-App-Redesign" },
   },
@@ -474,7 +474,7 @@ export const projects: Project[] = [
     year: "2026", // TODO: confirm launch year.
     tags: ["Career", "AI", "Own product"],
     featured: true,
-    cover: { kind: "browser", caption: "onecv.co: tailored resume versions behind one link", image: "onecv/hero" },
+    cover: { kind: "browser", caption: "onecv.co: tailored resume versions behind one link", image: "onecv/card" },
     gallery: [
       { kind: "browser", caption: "Before and after: duties rewritten as measurable wins", image: "onecv/before-after" },
       { kind: "browser", caption: "One permanent link, version history and view analytics", image: "onecv/features" },
@@ -494,10 +494,10 @@ export const projects: Project[] = [
     year: "2026",
     tags: ["Chrome extension", "Productivity"],
     featured: true,
-    cover: { kind: "browser", caption: "Notes and highlights that come back when you revisit a page", image: "lightnote/shot-1" },
+    cover: { kind: "dashboard", caption: "All your notes in one calm dashboard", image: "lightnote/cover" },
     gallery: [
+      { kind: "browser", caption: "Notes and highlights that come back when you revisit a page", image: "lightnote/shot-1" },
       { kind: "browser", caption: "Highlight text, then add a note", image: "lightnote/shot-2" },
-      { kind: "dashboard", caption: "All your notes in one calm dashboard", image: "lightnote/shot-3" },
       { kind: "dashboard", caption: "Search and filter by colour or type", image: "lightnote/shot-4" },
       { kind: "browser", caption: "One click from the toolbar", image: "lightnote/shot-5" },
     ],

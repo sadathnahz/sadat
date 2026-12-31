@@ -2,16 +2,32 @@
 
 import { useEffect, useRef } from "react";
 import { isSoundOn, useEffectPref, usePrefersReducedMotion } from "./prefs";
-import { sfx } from "./sound";
+import { ambience, audioUnlocked, sfx } from "./sound";
 
 /**
  * Mounts the ambient layers once for the whole site:
- * - delegated UI sounds for any element marked `data-sound` (hover tick, press tap)
+ * - delegated UI sounds for every interactive element (hover tick, press tap)
+ * - the snowfall ambience (while snow and sound are both on)
  * - the snow canvas
  */
 export function Effects() {
   useUISounds();
+  useAmbience();
   return <Snow />;
+}
+
+/**
+ * Everything clickable gets the same sounds, from one pair of document listeners, so new
+ * buttons and links can't be missed. Opt an element out with `data-sound="off"`;
+ * `data-sound="toggle"` skips the generic tap because the control plays its own.
+ */
+const SOUNDED = 'a[href], button, [role="button"], [role="tab"], summary, label[for], select, input[type="range"], [data-sound]';
+
+function soundTarget(t: EventTarget | null) {
+  const el = (t as Element | null)?.closest?.(SOUNDED) ?? null;
+  if (!el || el.getAttribute("data-sound") === "off" || el.closest('[data-sound="off"]')) return null;
+  if ((el as HTMLButtonElement).disabled || el.getAttribute("aria-disabled") === "true") return null;
+  return el;
 }
 
 function useUISounds() {
@@ -21,7 +37,7 @@ function useUISounds() {
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
     const onOver = (e: PointerEvent) => {
       if (e.pointerType !== "mouse" || !fine.matches || !isSoundOn()) return;
-      const el = (e.target as Element | null)?.closest?.("[data-sound]") ?? null;
+      const el = soundTarget(e.target);
       if (el === last) return;
       last = el;
       if (!el) return;
@@ -32,7 +48,7 @@ function useUISounds() {
     };
     const onClick = (e: MouseEvent) => {
       if (!isSoundOn()) return;
-      const el = (e.target as Element | null)?.closest?.("[data-sound]");
+      const el = soundTarget(e.target);
       if (el && el.getAttribute("data-sound") !== "toggle") sfx.click();
     };
     document.addEventListener("pointerover", onOver, { passive: true });
@@ -42,6 +58,43 @@ function useUISounds() {
       document.removeEventListener("click", onClick, { capture: true });
     };
   }, []);
+}
+
+/**
+ * Soft snowfall ambience: plays while snow and sound are both on (and motion is allowed,
+ * since the snow itself is off under reduced motion). Browsers block audio until the visitor
+ * interacts, so if sound was already on from a previous visit it waits for the first
+ * click/tap/key. It fades out when the tab is hidden and back in when it returns.
+ */
+function useAmbience() {
+  const sound = useEffectPref("sound");
+  const snow = useEffectPref("snow");
+  const reduce = usePrefersReducedMotion();
+  const want = sound && snow && !reduce;
+
+  useEffect(() => {
+    if (!want) {
+      ambience(false);
+      return;
+    }
+    const gestures = ["pointerdown", "keydown", "touchend"] as const;
+    const start = () => {
+      gestures.forEach((g) => window.removeEventListener(g, start, true));
+      if (!document.hidden) ambience(true);
+    };
+    if (audioUnlocked()) start();
+    else gestures.forEach((g) => window.addEventListener(g, start, true));
+    const onVisibility = () => {
+      if (!audioUnlocked()) return;
+      ambience(!document.hidden);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      gestures.forEach((g) => window.removeEventListener(g, start, true));
+      document.removeEventListener("visibilitychange", onVisibility);
+      ambience(false);
+    };
+  }, [want]);
 }
 
 type Flake = {
