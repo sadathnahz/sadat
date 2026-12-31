@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Avatar } from "@/components/Avatar";
 import { Contact } from "@/components/Contact";
-import { MediaStage } from "@/components/Placeholder";
+import { PhotoMarquee } from "@/components/PhotoMarquee";
+import { Signature } from "@/components/Signature";
 import { about, person, socials } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Sadath N: founding designer for startups, based in Bengaluru. Fractional design practice, OneTrust, and co-founder of Outline.",
+  description: "Sadath N: product designer in India. Leads design at Aquera and partners with startups as a fractional designer.",
   alternates: { canonical: "/about/" },
 };
 
@@ -31,31 +32,25 @@ function Rich({ text }: { text: string }) {
 }
 
 const r = (i: number) => ({ ["--i" as string]: i });
-// Gentle arc: cards tilt away from the centre and dip at the edges.
-const tilt = [-6, -3.5, -1.5, 0, 1.5, 3.5, 6];
-const dip = [28, 12, 4, 0, 4, 12, 28];
 
 export default function AboutPage() {
   return (
     <>
-      {/* PLACEHOLDER: personal photos */}
-      <section aria-label="Photos" className="mt-12 sm:mt-16">
-        <ul className="strip flex gap-4 overflow-x-auto pb-10 pt-6" tabIndex={0} aria-label="Photos, scrollable">
-          {about.photos.map((ph, i) => (
-            <li key={ph.caption} className="reveal w-[180px] shrink-0 sm:w-[210px]" style={r(1 + i * 0.5)}>
-              <div style={{ transform: `translateY(${dip[i % dip.length]}px) rotate(${tilt[i % tilt.length]}deg)` }}>
-                <MediaStage media={ph} ratio="4 / 5" className="shadow-[0_12px_30px_-18px_rgb(0_0_0/0.45)]" />
-              </div>
-            </li>
-          ))}
-        </ul>
+      {/* PLACEHOLDER: free stock photos until Sadath's own arrive (see CREDITS.md). */}
+      <section aria-label="Photos" className="reveal mt-10 sm:mt-14" style={r(1)}>
+        <PhotoMarquee />
       </section>
 
       <section className="col mt-6">
         <div className="reveal flex items-center gap-4" style={r(3)}>
           <Avatar size={52} rounded="rounded-full" />
-          <div>
-            <h1 className="text-[15px] font-medium">{about.title}</h1>
+          <div className="min-w-0">
+            <div className="flex items-center gap-3">
+              <h1 className="text-[15px] font-medium">{about.title}</h1>
+              <span className="text-ink-2" aria-hidden>
+                <Signature height={26} delay={600} label="" />
+              </span>
+            </div>
             <p className="text-ink-3">{about.sub}</p>
           </div>
         </div>
@@ -70,11 +65,11 @@ export default function AboutPage() {
             <a className="link text-ink" href={socials.x.href} target="_blank" rel="noreferrer">
               X
             </a>
-            , or get in touch directly at{" "}
+            , or{" "}
             <a className="link text-ink" href={`mailto:${person.email}`}>
-              {person.email}
-            </a>
-            .
+              get in touch
+            </a>{" "}
+            directly.
           </p>
         </div>
       </section>

@@ -11,7 +11,16 @@ import { ChevronLeft, ChevronRight } from "./icons";
  * Full-bleed strip of 4:3 cards that starts aligned with the text column.
  * Case studies link to their page; visual-only entries open the full-screen viewer.
  */
-export function WorkStrip({ projects, heading }: { projects: Project[]; heading: string }) {
+export function WorkStrip({
+  projects,
+  heading,
+  more = [],
+}: {
+  projects: Project[];
+  heading: string;
+  /** Projects not in the strip, previewed on the closing "See more work" card. */
+  more?: Project[];
+}) {
   const track = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
   const [open, setOpen] = useState<number | null>(null);
@@ -112,10 +121,42 @@ export function WorkStrip({ projects, heading }: { projects: Project[]; heading:
         <Link
           href="/work/"
           data-sound
-          className="reveal flex w-[min(260px,60vw)] shrink-0 flex-col items-center justify-center rounded-[var(--radius)] border border-dashed border-line text-ink-2 transition-colors hover:text-ink"
-          style={{ aspectRatio: "2 / 3", maxHeight: 390, ["--i" as string]: 9 }}
+          className="reveal group block w-[min(292px,46vw)] shrink-0 rounded-[var(--radius)] text-left"
+          style={{ ["--i" as string]: 9 }}
         >
-          All work →
+          <div
+            className="relative overflow-hidden rounded-[var(--radius)] border border-line bg-surface"
+            style={{ aspectRatio: "3 / 4" }}
+          >
+            {/* A loose fan of the other projects' covers. */}
+            <div className="absolute inset-0" aria-hidden>
+              {more.filter((p) => p.cover.image).slice(0, 3).map((p, i) => (
+                <div
+                  key={p.slug}
+                  className="absolute left-1/2 top-[38%] w-[62%] transition-transform duration-500 ease-[var(--ease-out)]"
+                  style={{
+                    transform: `translate(-50%, -50%) translate(${(i - 1) * 22}%, ${Math.abs(i - 1) * 6}%) rotate(${(i - 1) * 7}deg)`,
+                    zIndex: i === 1 ? 2 : 1,
+                  }}
+                >
+                  <div className="overflow-hidden rounded-[10px] shadow-[0_12px_28px_-14px_rgb(0_0_0/0.5)] transition-transform duration-500 ease-[var(--ease-out)] group-hover:-translate-y-1.5">
+                    <MediaStage media={p.cover} showLabel={false} sizes="200px" />
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4">
+              <span>
+                <span className="block text-ink">See more work</span>
+                <span className="block text-[13px] text-ink-3">
+                  {more.length} more project{more.length === 1 ? "" : "s"}
+                </span>
+              </span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-raised text-ink-2 transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-ink">
+                <ChevronRight />
+              </span>
+            </div>
+          </div>
         </Link>
       </div>
 

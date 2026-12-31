@@ -6,7 +6,11 @@ Everything below is marked in `content/site.ts` (search `TODO`). Placeholders ar
 - [ ] **OneTrust start month.** Experience shows "TBC 2026 – Present".
 - [ ] **Outline start date.** Experience shows "TBC – Present".
 - [ ] **Uplittle title:** the resume says "Digital Manager", Dribbble says "Visual Designer". Which is right?
-- [ ] **Logos:** Uplittle and Impetors use monograms (no official logo found). Tridz is upscaled from a 32px favicon, so a crisp SVG would help.
+- [ ] **Logos:** Aquera now uses its official favicon mark (aquera.com) and Tridz its header wordmark (tridz.com/images/logo.png, only ~70px wide, so a vector would be crisper). **Uplittle and Impetors: no logo found** (uplittle.com is parked, the Impetors domains don't resolve, and searches turned up no company page or press). Send files if you have them.
+- [ ] **Experience hover copy** (`details` in `content/site.ts`) is condensed from the 2025 resume. Guessed or unsourced parts:
+  - OneTrust: the whole paragraph (privacy and data-governance platform, enterprise compliance workflows) is written without a source.
+  - Outline: the description comes from byoutline.co and Studio copy, not the resume.
+  - Tridz and Uplittle: "Bengaluru" comes from the resume; the metrics (25%, 15%, 18%, 30%) are the resume's own numbers.
 - [ ] **Nile timeline:** the resume says Nile began 02/2022 but the Aquera role began 09/2022. The site shows 2022 – 2026.
 
 ## Fractional (new primary offer at /fractional)
@@ -19,7 +23,8 @@ Everything below is marked in `content/site.ts` (search `TODO`). Placeholders ar
 - [ ] **Signature:** the header, sign-off and hover animation use a monoline "Sadath" drawn for this site. Swap in your real signature path if you have one (`components/Signature.tsx`).
 - [ ] **Toolstash icon:** toolstash.co didn't respond, so its row shows a monogram.
 - [ ] **OneCV launch year** (shows 2026).
-- [ ] **About, paragraph 3 (design approach):** confirm it's how you'd put it.
+- [ ] **About, first line:** "I lead design at Aquera…" is used exactly as you wrote it, but Experience says Aquera ended Apr 2026 and OneTrust is current. Confirm which is right.
+- [ ] **About, "10+ years":** the resume starts in Jul 2017 (about 9.5 years). Keep "10+"?
 - [ ] **Tenurio:** role is "Co-founder" (from your X bio). Confirm your design/build scope and timeline. Screens now come from tenurio.com and Outline's Tenurio shot.
 - [ ] **Enfra:** challenge, approach and outcome are TODO. The descriptor ("AI agents for non-technical teams") comes from the pitch deck.
 - [ ] **Contractor Management:** dates and outcome.
@@ -28,10 +33,10 @@ Everything below is marked in `content/site.ts` (search `TODO`). Placeholders ar
 - [ ] **Go Fractional:** the Dribbble image is a blank video still, so it's skipped. Supply a still if you want it shown.
 
 ## Assets
-- [ ] 6 personal photos for the About arc (the headshot is in; it's 200px, so it's only used at avatar sizes).
+- [ ] **About photo strip:** 10 free Pexels photos (landscapes, cats, football) stand in for your own. Swap in your photos (see `CREDITS.md` and `about.photos` in `content/site.ts`). The headshot is 200px, so it's only used at avatar sizes and as the favicon.
 - [ ] Updated resume PDF (the 2025 one still lists Aquera as current), then set `person.resumePdf`.
 - [ ] Real signature as SVG to replace the Caveat script wordmark and sign-off.
-- [ ] OG image and favicon.
+- [ ] OG image. (Favicon is done: built from your profile photo by `scripts/make-favicons.mjs`.)
 
 ## NDAs and permissions
 - [ ] Is Aquera OK with public Nile UI, Workflow Builder and Contractor Management screens? (Nile screens are captured from the public docs at nile.aqueralabs.com.)

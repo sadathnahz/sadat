@@ -5,8 +5,9 @@ import { ExperienceList, ProductList } from "@/components/Lists";
 import { Avatar } from "@/components/Avatar";
 import { HeroIdentity, Signature } from "@/components/Signature";
 import { SideNav } from "@/components/SideNav";
+import { StatusPill } from "@/components/StatusPill";
 import { WorkStrip } from "@/components/WorkStrip";
-import { featuredProjects, home, person } from "@/content/site";
+import { home, homeProjects, moreProjects } from "@/content/site";
 
 const r = (i: number) => ({ ["--i" as string]: i });
 
@@ -47,17 +48,14 @@ export default function Home() {
         <div className="reveal mt-5" style={r(5)}>
           <ContactChips />
         </div>
-        {person.status.show && (
-          <p className="reveal mt-4 inline-flex items-center gap-2 text-[12px] text-ink-3 sm:hidden" style={r(5)}>
-            <span className="pulse relative h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
-            {person.status.label}
-          </p>
-        )}
+        <div className="reveal mt-4 sm:hidden" style={r(5)}>
+          <StatusPill className="inline-flex" />
+        </div>
       </section>
 
       {/* 2 — Selected work */}
       <section id="work" aria-label={home.workHeading} className="mt-[var(--gap-section)]">
-        <WorkStrip projects={featuredProjects} heading={home.workHeading} />
+        <WorkStrip projects={homeProjects} more={moreProjects} heading={home.workHeading} />
       </section>
 
       {/* 3 — Own products */}

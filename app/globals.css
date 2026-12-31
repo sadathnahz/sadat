@@ -251,3 +251,110 @@ body {
     display: none;
   }
 }
+
+/* ── About photo marquee ── */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  outline: none;
+}
+.marquee-track {
+  animation: marquee 70s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
+  .marquee-copy[aria-hidden] {
+    display: none;
+  }
+}
+
+/* ── First-visit loader (see components/BootLoader.tsx) ── */
+.boot {
+  display: none;
+}
+html[data-boot] .boot {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  transition: opacity 260ms var(--ease-out);
+}
+html[data-boot="out"] .boot {
+  opacity: 0;
+  pointer-events: none;
+}
+html[data-boot=""] body {
+  overflow: hidden;
+}
+/* Hold the page's entrance animations until the loader starts leaving. */
+html[data-boot=""] .reveal,
+html[data-boot=""] .draw {
+  animation-play-state: paused;
+}
+.boot-ball {
+  animation: boot-bounce 560ms cubic-bezier(0.5, 0, 0.5, 1) infinite alternate;
+}
+.boot-ball svg {
+  animation: boot-spin 1120ms linear infinite;
+}
+.boot-shadow {
+  width: 30px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0.14;
+  animation: boot-shadow 560ms cubic-bezier(0.5, 0, 0.5, 1) infinite alternate;
+}
+@keyframes boot-bounce {
+  from {
+    transform: translateY(-34px);
+  }
+  to {
+    transform: translateY(0) scale(1.04, 0.96);
+  }
+}
+@keyframes boot-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes boot-shadow {
+  from {
+    transform: scaleX(0.55);
+    opacity: 0.06;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 0.16;
+  }
+}
+
+/* ── Dot cursor (see components/Cursor.tsx) ── */
+html.dot-cursor,
+html.dot-cursor * {
+  cursor: none !important;
+}
+html.dot-cursor :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"]), textarea, select, [contenteditable]:not([contenteditable="false"])) {
+  cursor: auto !important;
+}

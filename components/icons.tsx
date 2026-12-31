@@ -116,3 +116,8 @@ export const SnowIcon = (p: P) => (
     <path d="m9.5 4.5 2.5 2 2.5-2M9.5 19.5l2.5-2 2.5 2M4.6 10.7l3.1-.7-1-3M19.4 13.3l-3.1.7 1 3M6.7 17l1-3-3.1-.7M17.3 7l-1 3 3.1.7" />
   </svg>
 );
+export const ChatIcon = (p: P) => (
+  <svg {...base} width={14} height={14} {...p}>
+    <path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12Z" />
+  </svg>
+);

@@ -8,6 +8,86 @@
       1530
     ]
   },
+  "about/cat-calico": {
+    "w": 960,
+    "h": 720,
+    "widths": [
+      640,
+      960
+    ]
+  },
+  "about/cat-doorway": {
+    "w": 960,
+    "h": 720,
+    "widths": [
+      640,
+      960
+    ]
+  },
+  "about/cat-wall": {
+    "w": 960,
+    "h": 720,
+    "widths": [
+      640,
+      960
+    ]
+  },
+  "about/football-game": {
+    "w": 960,
+    "h": 720,
+    "widths": [
+      640,
+      960
+    ]
+  },
+  "about/football-match": {
+    "w": 960,
+    "h": 720,
+    "widths": [
+      640,
+      960
+    ]
+  },
+  "about/football-pitch": {
+    "w": 960,
+    "h": 720,
+    "widths": [
+      640,
+      960
+    ]
+  },
+  "about/landscape-hills": {
+    "w": 960,
+    "h": 720,
+    "widths": [
+      640,
+      960
+    ]
+  },
+  "about/landscape-lake": {
+    "w": 960,
+    "h": 720,
+    "widths": [
+      640,
+      960
+    ]
+  },
+  "about/landscape-mountains": {
+    "w": 960,
+    "h": 720,
+    "widths": [
+      640,
+      960
+    ]
+  },
+  "about/landscape-reeds": {
+    "w": 960,
+    "h": 720,
+    "widths": [
+      640,
+      960
+    ]
+  },
   "asset/cover": {
     "w": 1530,
     "h": 940,

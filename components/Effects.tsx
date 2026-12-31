@@ -165,7 +165,8 @@ function SnowCanvas() {
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       buildSprites();
-      const target = Math.min(180, Math.round((w * h) / 9000));
+      // Roughly 40% of the old density: enough to read as snow without busying the page.
+      const target = Math.min(80, Math.round((w * h) / 22000));
       if (flakes.length > target) flakes.length = target;
       while (flakes.length < target) flakes.push(make(true));
       readLedge();

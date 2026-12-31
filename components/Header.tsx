@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { person } from "@/content/site";
 import { Signature } from "./Signature";
+import { StatusPill } from "./StatusPill";
 
 const links = [
   { href: "/work/", label: "Work" },
@@ -40,12 +41,7 @@ export function Header() {
             );
           })}
         </nav>
-        {person.status.show && (
-          <span className="hidden items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-[12px] text-ink-2 sm:inline-flex">
-            <span className="pulse relative h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
-            {person.status.label}
-          </span>
-        )}
+        <StatusPill className="hidden sm:inline-flex" />
       </div>
     </header>
   );

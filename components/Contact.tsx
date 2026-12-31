@@ -2,28 +2,50 @@ import { home, person } from "@/content/site";
 import { CopyEmail } from "./Chips";
 import { HandText } from "./Hand";
 
-/** The closing ask. Every page ends here. */
-export function Contact({ heading, body, id }: { heading?: string; body?: string; id?: string }) {
+/**
+ * The closing ask. Every page ends here. By default it's just the question and a handwritten
+ * "say hello!" that draws itself in and opens an email; pages with their own pitch (Studio)
+ * pass a heading, body and `actions` for the booking and copy-email buttons.
+ */
+export function Contact({
+  heading,
+  body,
+  id,
+  actions = false,
+}: {
+  heading?: string;
+  body?: string;
+  id?: string;
+  actions?: boolean;
+}) {
+  const hid = `${id ?? "contact"}-h`;
   return (
-    <section id={id} aria-labelledby={`${id ?? "contact"}-h`} className="col">
-      <h2 id={`${id ?? "contact"}-h`} className="text-[15px] font-medium">
+    <section id={id} aria-labelledby={hid} className="col">
+      <h2 id={hid} className="text-[15px] font-medium">
         {heading ?? home.contact.heading}
       </h2>
       <p className="mt-1 max-w-[460px] text-ink-2">{body ?? home.contact.body}</p>
-      <div className="mt-5 flex flex-wrap items-center gap-2">
-        <a
-          href={person.bookingUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex h-8 items-center rounded-full bg-ink px-3.5 text-[13px] font-medium text-bg transition-opacity hover:opacity-85"
-        >
-          Book a call
-        </a>
-        <CopyEmail className="h-8" />
-      </div>
-      <div className="mt-8 text-ink">
-        <HandText text={home.contact.signoff} size={34} trigger="view" duration={1600} />
-      </div>
+      {actions && (
+        <div className="mt-5 flex flex-wrap items-center gap-2">
+          <a
+            href={person.bookingUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex h-8 items-center rounded-full bg-ink px-3.5 text-[13px] font-medium text-bg transition-opacity hover:opacity-85"
+          >
+            Book a call
+          </a>
+          <CopyEmail className="h-8" />
+        </div>
+      )}
+      <a
+        href={`mailto:${person.email}`}
+        data-sound
+        aria-label={`Say hello: email ${person.email}`}
+        className="mt-7 inline-block rounded-md text-ink transition-opacity hover:opacity-80"
+      >
+        <HandText text={home.contact.signoff} size={36} trigger="view" duration={1700} label="" />
+      </a>
     </section>
   );
 }

@@ -32,7 +32,8 @@ export function MediaStage({
   const alt = media.alt ?? media.caption;
   const info = media.image ? images[media.image] : undefined;
   const hasImage = Boolean(info || media.src);
-  const fill = info ? Math.abs(info.w / info.h / parseRatio(ratio) - 1) < 0.08 : true;
+  const fill =
+    media.fit === "cover" || (media.fit !== "contain" && (info ? Math.abs(info.w / info.h / parseRatio(ratio) - 1) < 0.08 : true));
 
   return (
     <div

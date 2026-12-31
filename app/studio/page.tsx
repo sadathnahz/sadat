@@ -123,7 +123,7 @@ export default function StudioPage() {
       </section>
 
       <div className="mt-[var(--gap-section)]">
-        <Contact heading="Have an AI prototype that needs to become a product?" body="Tell us where it is today and where it needs to be. Most requests get a reply within 48 hours." />
+        <Contact heading="Have an AI prototype that needs to become a product?" body="Tell us where it is today and where it needs to be. Most requests get a reply within 48 hours." actions />
       </div>
     </>
   );

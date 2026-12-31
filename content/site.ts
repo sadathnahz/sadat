@@ -33,6 +33,8 @@ export type Media = {
   image?: string;
   /** Raw path under /public (not optimised). Prefer `image`. */
   src?: string;
+  /** Force the image to fill and crop ("cover") or sit inside the stage ("contain"). Default: auto by aspect. */
+  fit?: "cover" | "contain";
   /** What the real asset should be. Shown on the placeholder. */
   todo?: string;
 };
@@ -171,10 +173,12 @@ export const home = {
   buildingHeading: "Things I’m building",
   experienceHeading: "Experience",
   contact: {
-    heading: "I want to untangle something complicated next.",
-    body: "An enterprise workflow that grew messy, an AI prototype that needs to become a real product, a design system that needs a spine. If you’re building one, tell me about it.",
-    signoff: "say hi",
+    // Copy from Sadath, verbatim.
+    heading: "What shall we create next?",
+    body: "Have something in mind? Let’s make it happen together.",
+    signoff: "say hello!",
   },
+
 };
 
 // ─── Projects ────────────────────────────────────────────────────────────────
@@ -425,7 +429,7 @@ export const projects: Project[] = [
     year: "2025",
     tags: ["Fintech", "Mobile"],
     featured: true,
-    cover: { kind: "phone", caption: "Tamanna BNPL app redesign", image: "tamanna/cover" },
+    cover: { kind: "phone", caption: "Tamanna BNPL app redesign", image: "tamanna/cover", fit: "cover" },
     viewer: ["A redesign of a BNPL shopping app, from discovery to repayments.", "Made at Outline."],
     href: { label: "View on Dribbble", href: "https://dribbble.com/shots/27119758-Tamanna-BNPL-App-Redesign" },
   },
@@ -658,6 +662,25 @@ export const projects: Project[] = [
 
 export const caseStudies = projects.filter((p) => p.caseStudy);
 export const featuredProjects = projects.filter((p) => p.caseStudy || p.featured);
+
+/** The home "Selected work" strip, in this order. Everything else lives behind "See more work" (/work). */
+export const homeWorkOrder = [
+  "tenurio",
+  "enfra",
+  "workflow-builder",
+  "contractor-management",
+  "petavue",
+  "onecv",
+  "lightnote",
+  "tamanna",
+];
+export const homeProjects = homeWorkOrder.map((slug) => {
+  const p = projects.find((x) => x.slug === slug);
+  if (!p) throw new Error(`homeWorkOrder: unknown project "${slug}"`);
+  return p;
+});
+/** Projects not on the home strip, previewed on the "See more work" card. */
+export const moreProjects = projects.filter((p) => !homeWorkOrder.includes(p.slug));
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 
 // ─── Things I'm building ─────────────────────────────────────────────────────
@@ -709,10 +732,18 @@ export type ExperienceItem = {
   dates: string;
   location?: string;
   href?: string;
-  /** Monochrome mark under /public/logos (rendered as a mask, so it follows the theme). */
+  /** Mark under /public/logos. */
   logo?: string;
+  /**
+   * How the logo renders: "mask" (default) fills a monochrome mark with the text colour so it
+   * follows the theme; "tile" shows a full-colour square mark as-is; "wordmark" sits a wide
+   * full-colour wordmark on a white tile so it reads in both themes.
+   */
+  logoStyle?: "mask" | "tile" | "wordmark";
   /** Fallback monogram when there's no logo. */
   mark: string;
+  /** 1–2 short paragraphs revealed when the row is hovered, focused or tapped. */
+  details: string[];
 };
 
 export const experience: ExperienceItem[] = [
@@ -723,6 +754,10 @@ export const experience: ExperienceItem[] = [
     href: "https://www.onetrust.com",
     logo: "/logos/onetrust.svg",
     mark: "O",
+    // TODO(Sadath): written without a source; confirm the product area and scope.
+    details: [
+      "I design for OneTrust’s privacy and data-governance platform, working with product and engineering on enterprise workflows that compliance teams run every day.",
+    ],
   },
   {
     company: "Outline",
@@ -732,6 +767,10 @@ export const experience: ExperienceItem[] = [
     href: "https://www.byoutline.co",
     logo: "/logos/outline.svg",
     mark: "O",
+    details: [
+      "I co-run Outline, a design and build studio in Dubai and Bengaluru for founders shipping with AI. We work in focused sprints or on retainer.",
+      "Alongside client work we build our own products, including Tenurio and OneCV.",
+    ],
   },
   {
     company: "Aquera",
@@ -739,29 +778,48 @@ export const experience: ExperienceItem[] = [
     dates: "Sep 2022 – Apr 2026",
     location: "Built and led Nile UI",
     href: "https://aquera.com",
-    logo: "/logos/aquera.png",
+    logo: "/logos/aquera-mark.png",
+    logoStyle: "tile",
     mark: "A",
+    details: [
+      "I worked with engineers and product managers on Aquera’s identity-management products, bringing 10+ automation features under one design language and refining their workflows and microcopy.",
+      "I established and led the Nile design system, taking it to WCAG 2.2 AA. Docs, governance and a Figma plugin got it to 80% adoption, cutting UI inconsistencies by 50% and build time by 30%.",
+    ],
   },
   {
     company: "Tridz",
     role: "Product Designer",
     dates: "Aug 2021 – Sep 2022",
+    location: "Bengaluru",
     href: "https://tridz.com",
-    logo: "/logos/tridz.png",
+    logo: "/logos/tridz-wordmark.png",
+    logoStyle: "wordmark",
     mark: "T",
+    details: [
+      "I designed brand identities and digital products for Tridz’s clients, leading a small multidisciplinary team of designers and mentoring interns.",
+      "With marketing and development, I ran growth campaigns and funnel analyses that lifted activation and retention by 25%.",
+    ],
   },
   {
     company: "Uplittle",
     role: "Digital Manager", // Resume title; Dribbble says "Visual Designer". TODO: confirm.
     dates: "Feb 2019 – Jul 2021",
-    mark: "U", // TODO: logo (no public site found).
+    location: "Bengaluru",
+    mark: "U", // No logo found: the domain is parked and no company page or press turned up.
+    details: [
+      "I designed interfaces and user journeys with product and marketing, and mentored junior designers.",
+      "Micro-interactions, nudges and A/B-tested rollouts lifted engagement by 15% and retention by 18%.",
+    ],
   },
   {
     company: "Impetors",
     role: "Visual Designer",
     dates: "Jul 2017 – Feb 2019",
     location: "UK, remote",
-    mark: "I", // TODO: logo (no public site found).
+    mark: "I", // No logo found: the domains don't resolve and no company page or press turned up.
+    details: [
+      "Working remotely for a UK team, I made brand assets (logos, brochures and presentations) and ran social campaigns, tracking how they performed. Engagement rose by 30%.",
+    ],
   },
 ];
 
@@ -772,6 +830,9 @@ export const recognition = [
     dates: "Jun 2024 – Present",
     href: "https://adplist.org",
     logo: "/logos/adplist.svg",
+    details: [
+      "Recognised among the top 1% of ADPList mentors worldwide for consistent guidance and contribution to the design community.",
+    ],
   },
 ];
 
@@ -867,27 +928,41 @@ export const studio = {
 // Structure: name · what I lead now · years + what I do best · approach ·
 // designer who builds · where I'm based · where to find me.
 
+export type AboutPhoto = {
+  image: string;
+  alt: string;
+  /** Free-licensed stand-in (Pexels License). Swap for Sadath's own photos; see CREDITS.md. */
+  credit: { name: string; href: string; source: string };
+};
+
 export const about = {
   title: "Sadath N",
-  sub: "Senior Product Designer, Bengaluru",
+  sub: "Product Designer, India",
+  /**
+   * The auto-scrolling strip at the top of /about. These are free stock stand-ins from Pexels
+   * (landscapes, cats, football) until Sadath sends their own. Optimise replacements with
+   * `node scripts/optimize-images.mjs <dir>` (as <dir>/about/<name>.jpg) and update the keys.
+   */
   photos: [
-    { kind: "photo" as const, caption: "Football", todo: "On the pitch (ties to Footyl)" },
-    { kind: "photo" as const, caption: "Outline team", todo: "Sadath and Nihal" },
-    { kind: "photo" as const, caption: "Mentoring", todo: "An ADPList session" },
-    { kind: "photo" as const, caption: "Workspace", todo: "Desk / setup" },
-    { kind: "photo" as const, caption: "Travel", todo: "Travel or photography" },
-    { kind: "photo" as const, caption: "Dubai", todo: "Outline's Dubai studio" },
-  ],
-  /** Paragraphs support inline links: [text](href). */
+    { image: "about/landscape-lake", alt: "A mountain lake reflecting a red sunset", credit: { name: "Johannes Plenio", href: "https://www.pexels.com/photo/majestic-landscape-with-lake-at-sunset-10781049/", source: "Pexels" } },
+    { image: "about/football-pitch", alt: "Two footballers chasing the ball on a pitch", credit: { name: "Hardy Pictures", href: "https://www.pexels.com/photo/football-players-playing-on-a-football-pitch-15153169/", source: "Pexels" } },
+    { image: "about/cat-calico", alt: "A calico cat sitting on stone paving", credit: { name: "Dagmara Dombrovska", href: "https://www.pexels.com/photo/cat-sitting-on-ground-10778201/", source: "Pexels" } },
+    { image: "about/landscape-hills", alt: "Rolling hills and a small lake at sunset", credit: { name: "Jared Lung", href: "https://www.pexels.com/photo/landscape-photography-of-mountains-1557526/", source: "Pexels" } },
+    { image: "about/football-match", alt: "A footballer dribbling past a defender", credit: { name: "Omar Tube", href: "https://www.pexels.com/photo/men-playing-football-on-a-field-18799030/", source: "Pexels" } },
+    { image: "about/landscape-mountains", alt: "Dark mountains around a still lake at dusk", credit: { name: "Gaspar Zaldo", href: "https://www.pexels.com/photo/scenery-with-lake-and-mountains-at-sunset-11163092/", source: "Pexels" } },
+    { image: "about/cat-wall", alt: "A white and tabby cat sitting by potted plants", credit: { name: "Doğan Alpaslan Demir", href: "https://www.pexels.com/photo/sitting-cat-on-wall-17999058/", source: "Pexels" } },
+    { image: "about/landscape-reeds", alt: "Reeds silhouetted against a sunset over a lake", credit: { name: "Nicole Avagliano", href: "https://www.pexels.com/photo/scenic-view-of-lake-during-sunset-2749481/", source: "Pexels" } },
+    { image: "about/football-game", alt: "Players running for the ball during a football match", credit: { name: "Stanley Morales", href: "https://www.pexels.com/photo/men-playing-football-3148452/", source: "Pexels" } },
+    { image: "about/cat-doorway", alt: "A tabby cat sitting in a doorway", credit: { name: "İdil Ceren Çelikler", href: "https://www.pexels.com/photo/a-cat-sitting-outside-of-a-building-13709948/", source: "Pexels" } },
+  ] satisfies AboutPhoto[],
+  /** Copy from Sadath, verbatim. Paragraphs support inline links: [text](href). */
   paragraphs: [
-    // TODO: the hero now leads with the fractional practice while Experience lists OneTrust as current; confirm how to present both.
-    "I’m a founding designer for startups. I run an independent [fractional design](/fractional/) practice, design at OneTrust, and co-run [Outline](/studio/) with Nihal Abdul Bari, a small studio that helps founders turn what they built with AI into products people trust.",
-    // Years: Jul 2017 (Impetors) to Dec 2026, per the resume.
-    "I’ve been designing since 2017: visual design at Impetors and Uplittle, product at Tridz, then three and a half years at Aquera, where I built and led the Nile design system. What I do best is take something tangled, like permissions, integrations or an enterprise workflow, and make it feel obvious.",
-    // TODO: Sadath to confirm this is how they'd describe their approach.
-    "I design the system before the screen. Tokens, patterns and plain words come first, and the interface follows. Accessibility isn’t a pass at the end: Nile shipped to WCAG 2.2 AA.",
-    "I’m a designer who builds. I hand-code my own sites and ship my own products: Tenurio, Footyl, Toolstash, OneCV and Lightnote. AI has changed how I work. I can get a working prototype in front of people in hours, which leaves more time for the part that still needs judgement: deciding what to keep.",
-    "I’m based in Bengaluru, and through Outline’s studios in Dubai and Bengaluru I work with teams all over the world. Outside work I mentor designers on ADPList, where I’m a top 1% mentor, and I play a lot of football.",
+    // TODO(Sadath): Experience lists Aquera as ending Apr 2026 and OneTrust as current. Confirm this line.
+    "I lead design at [Aquera](https://www.aquera.com/), and partner with startups as a fractional designer.",
+    // TODO(Sadath): the resume starts in Jul 2017 (about 9.5 years); confirm "10+".
+    "I’ve spent 10+ years designing for startups. Bringing clarity to chaos is where I do my best work.",
+    "My approach is shaped by experience design: simple on the surface, considered underneath.",
+    "I’m a designer who builds. AI has changed how I work, but the creative judgement is still the part I love and what I do best.",
+    "I am based in India and working with teams globally.",
   ],
-  todo: ["Confirm the approach paragraph.", "Lightnote: what it is and its link."],
 };

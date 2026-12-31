@@ -39,8 +39,10 @@ export function HandText({
       viewBox={`0 0 ${w} ${h}`}
       width={w}
       height={h}
-      role="img"
-      aria-label={label ?? text}
+      // An empty label means the parent already names it (e.g. a link), so hide the drawing.
+      role={label === "" ? undefined : "img"}
+      aria-hidden={label === "" || undefined}
+      aria-label={label === "" ? undefined : (label ?? text)}
       className={`overflow-visible ${className}`}
       onMouseEnter={() => setRun((r) => r + 1)}
     >
