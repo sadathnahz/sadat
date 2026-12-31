@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, Geist, Geist_Mono } from "next/font/google";
+import { Caveat, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Dock } from "@/components/Dock";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -9,7 +10,18 @@ import { themeScript } from "@/components/theme";
 import { person, seo } from "@/content/site";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+// Primary typeface: Allo by Josh Puckett (SIL OFL 1.1), self-hosted from app/fonts/allo.
+// Static "Text" cuts; the site only uses 400 and 500.
+const allo = localFont({
+  variable: "--font-allo",
+  display: "swap",
+  src: [
+    { path: "./fonts/allo/Allo-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/allo/Allo-Medium.woff2", weight: "500", style: "normal" },
+  ],
+  fallback: ["ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
+  adjustFontFallback: "Arial",
+});
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 // Handwritten accent (wordmark + sign-off). PLACEHOLDER until Sadath's real signature SVG exists.
 const hand = Caveat({ variable: "--font-hand", subsets: ["latin"], weight: ["500"] });
@@ -36,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme={person.defaultTheme === "light" ? "light" : "dark"}
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${hand.variable}`}
+      className={`${allo.variable} ${geistMono.variable} ${hand.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

@@ -56,7 +56,7 @@
   --color-accent: var(--accent);
   --color-wire: var(--wire);
   --color-wire-strong: var(--wire-strong);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-allo), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-hand: var(--font-hand), cursive;
   --ease-quiet: var(--ease);
@@ -76,8 +76,9 @@ body {
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.6;
-  letter-spacing: -0.005em;
-  font-feature-settings: "ss01", "cv11";
+  /* Allo is spaced for text at this size; extra tracking would also disable its ligatures. */
+  letter-spacing: 0;
+  font-feature-settings: "kern", "liga", "calt";
   -webkit-font-smoothing: antialiased;
   transition: background-color var(--t-state) var(--ease), color var(--t-state) var(--ease);
 }

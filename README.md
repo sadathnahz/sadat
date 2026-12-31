@@ -8,7 +8,7 @@ The story follows benlau.design's structure (hook → selected work → case stu
 
 - Next.js 16 (App Router) + TypeScript, static export (`output: "export"`)
 - Tailwind CSS v4, Motion (Framer Motion)
-- Geist / Geist Mono, plus Caveat as a placeholder handwritten accent
+- [Allo](https://allo.joshpuckett.me) by Josh Puckett (SIL OFL 1.1, self-hosted in `app/fonts/allo/`) for all UI and body text; Geist Mono for small labels; Caveat as a placeholder handwritten accent
 
 ## Run
 
