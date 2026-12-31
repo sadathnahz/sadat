@@ -21,6 +21,7 @@ Everything below is marked in `content/site.ts` (search `TODO`). Nothing unconfi
 - [ ] **Copy check:** the three Fractional paragraphs are written from your background; tweak anything that doesn't sound like you.
 - [ ] **Positioning:** the hero leads with the independent fractional practice, while Experience and About still list OneTrust as current. Confirm how to present both.
 - [ ] **Testimonials:** Kind words has 9: three Outline client quotes (byoutline.co) plus six public ADPList mentee reviews, verbatim. The carousel auto-advances every 6s. The Hyper (Zach Sherman) quote was removed everywhere at your request; /fractional now shows Harini Raa (FleetPanda).
+- [ ] **Testimonial drafts awaiting approval:** see `TESTIMONIAL_DRAFTS.md` for four drafts plus ready-to-send messages. They're in `content/site.ts` with `approved: false` and don't render.
 - [ ] **Missing testimonials, please paste the exact text with name, role and company.** These four aren't on sadath.xyz, byoutline.co (including the case-study pages), Dribbble or ADPList (all 34 public reviews checked). LinkedIn is blocked, so they're probably LinkedIn recommendations:
   - Ahimanikya Satapathy, Aquera
   - Rizwan, Manafa

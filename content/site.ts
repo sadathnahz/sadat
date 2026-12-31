@@ -45,11 +45,16 @@ export type Quote = {
   title: string;
   /** Company wordmark under /public (black on transparent; inverted in dark mode). */
   logo?: string;
-  /** Leave empty until the quote is confirmed; a labelled placeholder renders instead. */
+  /** Verbatim quote. Quotes without text never render. */
   text?: string;
   todo?: string;
   /** Where the quote was published, e.g. an ADPList mentee review. */
   source?: { label: string; href: string };
+  /**
+   * Only approved quotes render. Drafts (written for the person to approve or edit, see
+   * TESTIMONIAL_DRAFTS.md) stay `false` until they sign off on the exact text and title.
+   */
+  approved: boolean;
 };
 
 export type Link = { label: string; href: string };
@@ -310,7 +315,7 @@ export const projects: Project[] = [
         "TODO: how the engagement ran. Sprint or retainer, who was in the room, what was designed and what was shipped in code.",
       outcome: "TODO: what changed after launch, ideally with a number.",
       metrics: [{ label: "Outcome metric" }, { label: "Timeline" }],
-      quote: { name: "Siddharth Deswal", title: "Founder, Enfra", text: "Looks incredible.", logo: "/logos/clients/enfra.svg" },
+      quote: { name: "Siddharth Deswal", title: "Founder, Enfra", text: "Looks incredible.", logo: "/logos/clients/enfra.svg", approved: true },
       media: [
         { kind: "browser", caption: "Hero: AI agents for non-technical teams", image: "enfra/cover" },
         { kind: "browser", caption: "How it works: pick the skills your agent needs", image: "enfra/how-it-works" },
@@ -851,51 +856,87 @@ export const clients = [
  * Text is verbatim, typos included, with the credit exactly as the source shows it.
  * - Outline's clients: from byoutline.co.
  * - Mentees: public reviews on Sadath's ADPList profile (adplist.org/mentors/sadath-n).
+ * - Drafts: `approved: false` entries are suggested wording awaiting the person's sign-off
+ *   (TESTIMONIAL_DRAFTS.md). They're filtered out below and never render. When someone
+ *   approves, paste their final text and title and flip `approved` to true.
  */
 const ADPLIST = { label: "ADPList", href: "https://adplist.org/mentors/sadath-n" };
 
-export const testimonials: Quote[] = [
-
-  { name: "Harini Raa", title: "Fleetpanda", text: "Extremely fast and great quality output.", logo: "/logos/clients/fleetpanda.svg" },
-  { name: "Siddharth Deswal", title: "Founder, Enfra", text: "Looks incredible.", logo: "/logos/clients/enfra.svg" },
-  { name: "Muthulakshmi", title: "100ms", text: "Genuinely a marvel!", logo: "/logos/clients/100ms.svg" },
+const allTestimonials: Quote[] = [
+  { name: "Harini Raa", title: "Fleetpanda", text: "Extremely fast and great quality output.", logo: "/logos/clients/fleetpanda.svg", approved: true },
+  { name: "Siddharth Deswal", title: "Founder, Enfra", text: "Looks incredible.", logo: "/logos/clients/enfra.svg", approved: true },
+  { name: "Muthulakshmi", title: "100ms", text: "Genuinely a marvel!", logo: "/logos/clients/100ms.svg", approved: true },
   {
     name: "EJ Lin",
     title: "Product designer, Human Computer Interaction Lab",
     text: "I had a great session! The mentor provided clear, actionable feedback on my resume that helped me see areas for improvement I hadn't noticed. He is kind, professional, and really knowledgeable. I walked away feeling much more confident. Highly recommended!",
     source: ADPLIST,
+    approved: true,
   },
   {
     name: "Vaishali",
     title: "Product designer, 10kdesigners",
     text: "Received thoughtful and in-depth career guidance that was incredibly insightful. He demonstrated deep understanding of the industry and helped me chart a clearer path to improve my application journey and career growth.",
     source: ADPLIST,
+    approved: true,
   },
   {
     name: "Tamanna Sareen",
     title: "Brand Strategist, Breaver Studios",
     text: "Sadath was kind, clear and insightful. He helped me with key problems and provided immediate solutions to my long standing questions. It was a pleasure interacting with him. Highly recommend!",
     source: ADPLIST,
+    approved: true,
   },
   {
     name: "Vivek Krishna",
     title: "Associate UX Designer, Terralogic software solutions",
     text: "I’m incredibly grateful for the insights Sadath provided. He helped me identify and understand my struggles, offering practical advice to overcome them. His constructive and encouraging guidance boosted my confidence and gave me a clearer path forward. Highly recommend connecting with him.",
     source: ADPLIST,
+    approved: true,
   },
   {
     name: "Soma Raj Laxmi",
     title: "Product Designer II, UST Global",
     text: "Sadath helped me review my portfolio and one of my case studies, providing detailed, thoughtful feedback that helped me refine the case study significantly.",
     source: ADPLIST,
+    approved: true,
   },
   {
     name: "Siddhant Deshpande",
     title: "UX Designer, Level Supermind",
     text: "Sadath is a great mentor with knowledge in UX design. His advice is clear, practical, and very helpful for solving design problems. I highly recommend learning from him",
     source: ADPLIST,
+    approved: true,
+  },
+  // ── Drafts awaiting approval (do not render) ──
+  {
+    name: "Ahimanikya Satapathy",
+    title: "TODO: role, Aquera",
+    text: "Sadath built Nile from the ground up and made it the way our teams actually ship. Working side by side with engineering, Sadath brought real clarity to the hardest parts of our identity and integration flows: setup, sync and permissions.",
+    approved: false,
+  },
+  {
+    name: "Rizwan",
+    title: "TODO: role, Manafa",
+    text: "Sadath designed our landing page Arabic-first, treating right-to-left as the starting point rather than a mirrored English layout. The result feels clear and trustworthy to the people we’re building for.",
+    approved: false,
+  },
+  {
+    name: "Abid",
+    title: "TODO: role, ZestMoney",
+    text: "Sadath gave our landing page a simple way to explain pay-later without losing the energy of the brand. Feedback turned around quickly, and the designs were easy for our developers to build.",
+    approved: false,
+  },
+  {
+    name: "[name at Kinn]",
+    title: "TODO: role, Kinn",
+    text: "Sadath turned a busy day at our animal hospital into one clear dashboard, with appointments, patients and insights at a glance. Before designing anything, Sadath took the time to understand how our staff really work.",
+    approved: false,
   },
 ];
+
+/** What the site shows: approved quotes only. */
+export const testimonials: Quote[] = /* @__PURE__ */ allTestimonials.filter((q) => q.approved && q.text);
 
 // ─── Fractional (/fractional) ────────────────────────────────────────────────
 // The primary offer. /studio (Outline) stays as the team option.
@@ -909,7 +950,7 @@ export const fractional = {
     "I’ve also taken my own products from zero to one, like Tenurio and OneCV. I know what it takes to get from a blank page to something live, and what to cut so you get there.",
     "Working fractionally, you get senior design ownership a few days a week, without a full-time hire. I join your Slack and your product calls, and I ship every week: flows, screens your engineers can build from, and a system that grows with the product.",
   ],
-  /** Ticket rows. Values starting with "TODO:" render as labelled placeholders. */
+  /** Ticket rows. Unconfirmed values are tracked in TODO.md. */
   ticket: [
     { label: "Engagement", value: "3 months or longer" }, // TODO(Sadath): confirm.
     { label: "Best for", value: "AI, B2B SaaS, 0→1" },
