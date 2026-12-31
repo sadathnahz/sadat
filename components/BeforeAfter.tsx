@@ -10,10 +10,10 @@ export function BeforeAfter({ before, after }: { before: Media; after: Media }) 
   return (
     <figure>
       <div className="relative select-none overflow-hidden rounded-[var(--radius)]">
-        <MediaStage media={after} ratio="16 / 11" showLabel={false} />
+        <MediaStage media={after} ratio="16 / 11" />
         <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
           <div className="h-full w-full grayscale" style={{ filter: "grayscale(1) contrast(.9)" }}>
-            <MediaStage media={before} ratio="16 / 11" showLabel={false} className="h-full" />
+            <MediaStage media={before} ratio="16 / 11" className="h-full" />
           </div>
         </div>
         <div className="pointer-events-none absolute inset-y-0 w-px bg-ink/60" style={{ left: `${pos}%` }}>
@@ -34,10 +34,7 @@ export function BeforeAfter({ before, after }: { before: Media; after: Media }) 
         />
       </div>
       <figcaption className="mt-2.5 flex items-center gap-2 text-[13px] text-ink-3">
-        <span className="rounded-full border border-dashed border-wire-strong px-2 py-0.5 font-mono text-[10.5px] uppercase tracking-wider">
-          Placeholder
-        </span>
-        {before.caption} / {after.caption} — {after.todo}
+        {before.caption} / {after.caption}
       </figcaption>
     </figure>
   );

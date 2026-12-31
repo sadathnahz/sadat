@@ -41,7 +41,7 @@ export type Media = {
 
 export type Quote = {
   name: string;
-  /** Role and company exactly as credited, e.g. "Co-founder, Hyper". */
+  /** Role and company exactly as credited, e.g. "Founder, Enfra". */
   title: string;
   /** Company wordmark under /public (black on transparent; inverted in dark mode). */
   logo?: string;
@@ -855,12 +855,7 @@ export const clients = [
 const ADPLIST = { label: "ADPList", href: "https://adplist.org/mentors/sadath-n" };
 
 export const testimonials: Quote[] = [
-  {
-    name: "Zach Sherman",
-    title: "Co-founder, Hyper",
-    text: "I'm impressed with how quickly you jumped in and built it out.",
-    logo: "/logos/clients/hyper.svg",
-  },
+
   { name: "Harini Raa", title: "Fleetpanda", text: "Extremely fast and great quality output.", logo: "/logos/clients/fleetpanda.svg" },
   { name: "Siddharth Deswal", title: "Founder, Enfra", text: "Looks incredible.", logo: "/logos/clients/enfra.svg" },
   { name: "Muthulakshmi", title: "100ms", text: "Genuinely a marvel!", logo: "/logos/clients/100ms.svg" },
@@ -916,12 +911,12 @@ export const fractional = {
   ],
   /** Ticket rows. Values starting with "TODO:" render as labelled placeholders. */
   ticket: [
-    { label: "Engagement", value: "TODO: e.g. 3 months or longer" },
+    { label: "Engagement", value: "3 months or longer" }, // TODO(Sadath): confirm.
     { label: "Best for", value: "AI, B2B SaaS, 0→1" },
-    { label: "Capacity", value: "TODO: e.g. 1 spot open", live: true },
+    { label: "Capacity", value: "1 spot open", live: true }, // TODO(Sadath): keep current.
     { label: "Scope", value: "Shaped around your roadmap" },
   ],
-  /** Index into `testimonials`. */
+  /** Index into `testimonials` (0 = Harini Raa, FleetPanda). */
   quote: 0,
 };
 
@@ -941,7 +936,7 @@ export const studio = {
     { label: "Best for", value: "AI, B2B SaaS, fintech" },
     { label: "Turnaround", value: "Most requests in 48 hours" },
     { label: "From", value: "$4,000 per sprint · $5,000 / month" }, // TODO: confirm pricing should be shown.
-    { label: "Capacity", value: "TODO: e.g. 1 spot open in Q1", live: true },
+    { label: "Capacity", value: "1 spot open", live: true }, // TODO(Sadath): keep current.
   ],
   services: [
     "AI prototype → production",

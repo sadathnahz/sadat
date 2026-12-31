@@ -11,14 +11,13 @@ function parseRatio(ratio: string) {
 
 /**
  * A media stage. Renders an optimised image (`media.image`, AVIF + WebP srcsets) or a raw `src`,
- * otherwise a quiet wireframe composition with a clearly-marked "Placeholder" label.
+ * otherwise a quiet wireframe composition (no visible label; screen readers hear "Placeholder image").
  * Images close to the stage's aspect ratio fill it; others sit centred on the grey stage.
  */
 export function MediaStage({
   media,
   ratio = "4 / 3",
   className = "",
-  showLabel = true,
   priority = false,
   sizes = "(min-width: 640px) 520px, 82vw",
   fit,
@@ -26,7 +25,6 @@ export function MediaStage({
   media: Media;
   ratio?: string;
   className?: string;
-  showLabel?: boolean;
   priority?: boolean;
   sizes?: string;
   /** Overrides `media.fit`: "cover" always fills and crops the stage. */
@@ -82,14 +80,6 @@ export function MediaStage({
             <Wire kind={media.kind} />
           </div>
           <span className="sr-only">Placeholder image: {alt}</span>
-          {showLabel && (
-            <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2 text-[11px] leading-tight text-ink-3">
-              <span className="rounded-full border border-dashed border-wire-strong px-2 py-0.5 font-mono uppercase tracking-wider">
-                Placeholder
-              </span>
-              <span className="truncate">{media.todo ?? media.caption}</span>
-            </div>
-          )}
         </>
       )}
     </div>

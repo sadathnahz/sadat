@@ -49,25 +49,15 @@ export default function FractionalPage() {
         <div className="reveal stamp rounded-[18px] shadow-[0_18px_40px_-28px_rgb(0_0_0/0.35)]" style={r(3)}>
           <dl className="px-4 py-3">
             {fractional.ticket.map((row, k) => {
-              const todo = row.value.startsWith("TODO");
               return (
                 <div
                   key={row.label}
                   className={`flex items-center justify-between gap-6 py-4 ${k < fractional.ticket.length - 1 ? "border-b border-[color-mix(in_srgb,var(--ink)_10%,transparent)]" : ""}`}
                 >
                   <dt className="text-[14px] text-ink-2">{row.label}</dt>
-                  <dd className={`flex items-center gap-2 text-right text-[15px] ${todo ? "text-ink-3" : "font-medium text-ink"}`}>
+                  <dd className={`flex items-center gap-2 text-right text-[15px] font-medium text-ink`}>
                     {"live" in row && row.live && <span className="pulse relative h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden />}
-                    {todo ? (
-                      <>
-                        <span className="rounded-full border border-dashed border-wire-strong px-1.5 py-px font-mono text-[10px] uppercase tracking-wider">
-                          TBC
-                        </span>
-                        {row.value.replace(/^TODO:\s*(e\.g\.\s*)?/, "")}
-                      </>
-                    ) : (
-                      row.value
-                    )}
+                    {row.value}
                   </dd>
                 </div>
               );

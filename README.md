@@ -28,7 +28,7 @@ npm run lint
 - **Effects:** synthesised Web Audio UI sounds (`components/sound.ts`, no audio files) on any element with `data-sound`, plus a canvas snow layer (`components/Effects.tsx`). Both have header toggles (beside the status pill), saved in localStorage. Defaults live in `effects` in `content/site.ts`. Snow has depth layers, gusts and cursor push, and settles into a bank on the dock (`[data-snow-ledge]`); it never runs under prefers-reduced-motion.
 - **Signature:** `components/Signature.tsx` draws a casual, upright monoline cursive "Sadath" stroke by stroke (header, hero sign-off, About, and on hovering the name in the hero).
 - **Case studies:** add a `caseStudy` block to a project and it gets a page at `/work/<slug>/`. Projects without one open in the full-screen viewer.
-- **Quotes:** `testimonials` in `content/site.ts` (Outline clients plus ADPList mentee reviews, verbatim). A quote without `text` renders as a placeholder.
+- **Quotes:** `testimonials` in `content/site.ts` (Outline clients plus ADPList mentee reviews, verbatim). The carousel auto-advances (pauses on hover/focus, off under reduced motion). A quote without `text` is hidden.
 - **Resume:** the dock's Resume button opens `person.resumePdf` (`/sadath-n-resume.pdf`, the 2025 resume from sadath.xyz) in a new tab. Replace the file in `public/` to update it.
 - **Theme:** `person.defaultTheme` (`"dark" | "light" | "system"`). Visitors' choice is saved in `localStorage`.
 - Search for `TODO` to find everything that still needs input; see [`TODO.md`](TODO.md).

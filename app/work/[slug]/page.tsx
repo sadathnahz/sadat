@@ -33,6 +33,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const cs = project?.caseStudy;
   if (!project || !cs) notFound();
   const more = caseStudies.filter((p) => p.slug !== slug);
+  // Only confirmed numbers and real images are shown; the rest is tracked in TODO.md.
+  const metrics = cs.metrics.filter((m) => m.value);
+  const media = cs.media.filter((m) => m.image || m.src);
 
   return (
     <article className="mx-auto mt-12 grid max-w-[1180px] gap-x-16 gap-y-12 px-6 sm:mt-16 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)]">
@@ -65,10 +68,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </ul>
 
         <dl className="reveal mt-8 grid grid-cols-2 gap-6 text-[13px]" style={r(4)}>
-          <div>
-            <dt className="text-ink-3">Time</dt>
-            <dd className="mt-1">{cs.time}</dd>
-          </div>
+          {!cs.time.startsWith("TODO") && (
+            <div>
+              <dt className="text-ink-3">Time</dt>
+              <dd className="mt-1">{cs.time}</dd>
+            </div>
+          )}
           <div>
             <dt className="text-ink-3">Role</dt>
             <dd className="mt-1">{cs.role}</dd>
@@ -100,25 +105,21 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <Beat title="How we worked" body={cs.approach} i={6} />
           <Beat title="Outcome" body={cs.outcome} i={7} />
         </div>
-        <ul className="reveal mt-4 grid grid-cols-3 gap-2" style={r(7)} aria-label="Outcome metrics">
-          {cs.metrics.map((m) => (
-            <li
-              key={m.label}
-              className={`rounded-lg p-3 ${m.value ? "bg-surface" : "border border-dashed border-wire-strong"}`}
-            >
-              <p className={`text-[17px] font-medium ${m.value ? "text-ink" : "text-ink-3"}`}>{m.value ?? "—"}</p>
-              <p className="mt-0.5 text-[11.5px] leading-tight text-ink-3">
-                {m.label}
-                {!m.value && <span className="sr-only"> (placeholder)</span>}
-              </p>
-            </li>
-          ))}
-        </ul>
+        {metrics.length > 0 && (
+          <ul className="reveal mt-4 grid grid-cols-3 gap-2" style={r(7)} aria-label="Outcome metrics">
+            {metrics.map((m) => (
+              <li key={m.label} className="rounded-lg bg-surface p-3">
+                <p className="text-[17px] font-medium text-ink">{m.value}</p>
+                <p className="mt-0.5 text-[11.5px] leading-tight text-ink-3">{m.label}</p>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       {/* Evidence */}
       <div className="reveal space-y-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:pt-[52px]" style={r(5)}>
-        <CaseMedia media={cs.media} project={project.name} />
+        <CaseMedia media={media} project={project.name} />
         {cs.beforeAfter && <BeforeAfter before={cs.beforeAfter.before} after={cs.beforeAfter.after} />}
       </div>
 
@@ -160,19 +161,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   );
 }
 
+/** One story beat. Unwritten beats (still "TODO" in the data) are left out, not shown as placeholders. */
 function Beat({ title, body, i }: { title: string; body: string; i: number }) {
-  const isTodo = body.startsWith("TODO");
+  if (body.startsWith("TODO")) return null;
   return (
     <section className="reveal" style={r(i)}>
       <h2 className="mb-1.5 text-[13px] text-ink-3">{title}</h2>
-      {isTodo ? (
-        <p className="rounded-lg border border-dashed border-wire-strong p-3 text-[13px] text-ink-3">
-          <span className="mr-2 font-mono text-[10.5px] uppercase tracking-wider">Placeholder</span>
-          {body.replace(/^TODO:\s*/, "")}
-        </p>
-      ) : (
-        <p>{body}</p>
-      )}
+      <p>{body}</p>
     </section>
   );
 }

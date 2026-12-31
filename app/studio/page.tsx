@@ -57,22 +57,12 @@ export default function StudioPage() {
         {/* Ticket-style spec card */}
         <dl className="ticket reveal mt-10 grid gap-px overflow-hidden rounded-[var(--radius)] bg-line sm:grid-cols-2" style={r(7)}>
           {studio.spec.map((s) => {
-            const todo = s.value.startsWith("TODO");
             return (
               <div key={s.label} className="bg-surface px-6 py-4 last:sm:col-span-2">
                 <dt className="text-[12px] text-ink-3">{s.label}</dt>
-                <dd className={`mt-0.5 flex items-center gap-2 ${todo ? "text-ink-3" : "text-ink"}`}>
+                <dd className={`mt-0.5 flex items-center gap-2 text-ink`}>
                   {"live" in s && s.live && <span className="pulse relative h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />}
-                  {todo ? (
-                    <>
-                      <span className="rounded-full border border-dashed border-wire-strong px-2 py-0.5 font-mono text-[10.5px] uppercase tracking-wider">
-                        Placeholder
-                      </span>
-                      {s.value.replace(/^TODO:\s*/, "")}
-                    </>
-                  ) : (
-                    s.value
-                  )}
+                  {s.value}
                 </dd>
               </div>
             );

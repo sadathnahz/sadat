@@ -35,16 +35,7 @@ export function ProductList() {
               <ProductIcon icon={p.icon} name={p.name} />
               <span className="min-w-0">
               <span className="text-ink">{p.name}</span>{" "}
-              {todo ? (
-                <span className="text-ink-3">
-                  <span className="mr-1 rounded-full border border-dashed border-wire-strong px-1.5 py-px font-mono text-[10px] uppercase tracking-wider">
-                    Placeholder
-                  </span>
-                  Description to come
-                </span>
-              ) : (
-                <span className="text-ink-3">{p.line}</span>
-              )}
+              {!todo && <span className="text-ink-3">{p.line}</span>}
               </span>
             </span>
             <span className="flex shrink-0 items-center gap-1 text-[12px] text-ink-3">

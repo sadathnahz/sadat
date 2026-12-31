@@ -78,7 +78,7 @@ export function Cursor() {
     <div aria-hidden className="group/cursor hidden [@media(hover:hover)_and_(pointer:fine)]:block">
       <div ref={ring} className={`${layer} z-[70]`}>
         <div
-          className={`-ml-4 -mt-4 h-8 w-8 rounded-full border border-white opacity-0 scale-50 transition-[transform,opacity] duration-200 ease-[cubic-bezier(.2,.7,.2,1)] group-data-[state=hover]/cursor:scale-100 group-data-[state=hover]/cursor:opacity-90 group-data-[state=hidden]/cursor:!opacity-0 group-data-[down]/cursor:scale-90`}
+          className={`-ml-2.5 -mt-2.5 h-5 w-5 rounded-full border border-white opacity-0 scale-75 transition-[transform,opacity] duration-200 ease-[cubic-bezier(.2,.7,.2,1)] group-data-[state=hover]/cursor:scale-100 group-data-[state=hover]/cursor:opacity-90 group-data-[state=hidden]/cursor:!opacity-0 group-data-[down]/cursor:scale-90`}
         />
       </div>
       <div ref={dot} className={`${layer} z-[71]`}>

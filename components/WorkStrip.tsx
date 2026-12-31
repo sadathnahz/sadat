@@ -132,7 +132,7 @@ export function WorkStrip({
                   .map((p) => (
                     <div key={p.slug} className="overflow-hidden rounded-[calc(var(--radius)-6px)]">
                       <div className="h-full transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.03]">
-                        <MediaStage media={p.cover} fit="cover" showLabel={false} sizes="260px" className="h-full w-full !rounded-none" />
+                        <MediaStage media={p.cover} fit="cover" sizes="260px" className="h-full w-full !rounded-none" />
                       </div>
                     </div>
                   ))}

@@ -1,9 +1,9 @@
 import type { Quote } from "@/content/site";
 
-/** A testimonial. Without `text` it renders a clearly-marked placeholder. */
+/** A testimonial. Quotes without `text` (still to be collected, see TODO.md) render nothing. */
 export function QuoteCard({ quote, plain = false }: { quote: Quote; plain?: boolean }) {
-  const pending = quote.name.startsWith("TODO");
-  const name = quote.name.replace(/^TODO:\s*/, "");
+  if (!quote.text || quote.name.startsWith("TODO")) return null;
+  const name = quote.name;
   const initials = name
     .split(" ")
     .map((w) => w[0])
@@ -13,19 +13,10 @@ export function QuoteCard({ quote, plain = false }: { quote: Quote; plain?: bool
   return (
     <figure
       className={
-        plain ? "" : `rounded-[var(--radius)] p-5 ${quote.text ? "bg-surface" : "border border-dashed border-wire-strong"}`
+        plain ? "" : "rounded-[var(--radius)] bg-surface p-5"
       }
     >
-      {quote.text ? (
-        <blockquote className="text-[15px] leading-relaxed text-ink">“{quote.text}”</blockquote>
-      ) : (
-        <blockquote className="text-[13px] text-ink-3">
-          <span className="mr-2 rounded-full border border-dashed border-wire-strong px-2 py-0.5 font-mono text-[10.5px] uppercase tracking-wider">
-            Placeholder
-          </span>
-          Quote to come{quote.todo ? ` — ${quote.todo}` : ""}
-        </blockquote>
-      )}
+      <blockquote className="text-[15px] leading-relaxed text-ink">“{quote.text}”</blockquote>
       <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[13px]">
         <span className="flex items-center gap-2.5">
           {!quote.logo && (
@@ -34,9 +25,7 @@ export function QuoteCard({ quote, plain = false }: { quote: Quote; plain?: bool
             </span>
           )}
           <span>
-            <span className={pending ? "text-ink-2" : "text-ink"}>
-              {pending ? name.charAt(0).toUpperCase() + name.slice(1) + " (TBC)" : name}
-            </span>{" "}
+            <span className="text-ink">{name}</span>{" "}
             <span className="text-ink-3">· {quote.title}</span>
           </span>
         </span>
