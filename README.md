@@ -1,3 +1,55 @@
 # sadat
 
-Personal portfolio of Sadath N, Senior Product Designer and co-founder of Outline.
+Personal portfolio of **Sadath N**: Senior Product Designer at Aquera (Nile UI) and co-founder of [Outline](https://www.byoutline.co).
+
+The story follows benlau.design's structure (hook → selected work → case studies told as Challenge / How we worked / Outcome → studio → about, with every page ending in an ask). The visual system follows beyza.io's patterns: a narrow column, small quiet type, a left dot nav, a full-bleed media strip, a full-screen viewer, a floating dock, light/dark themes and a blur-in on load. All copy is original.
+
+## Stack
+
+- Next.js 16 (App Router) + TypeScript, static export (`output: "export"`)
+- Tailwind CSS v4, Motion (Framer Motion)
+- Geist / Geist Mono, plus Caveat as a placeholder handwritten accent
+
+## Run
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # static site in ./out
+npm run lint
+```
+
+## Edit content
+
+**All copy and project data lives in [`content/site.ts`](content/site.ts).** Components only handle layout and behaviour.
+
+- **Images:** media without a `src` renders as a labelled wireframe placeholder. Add files under `public/work/<slug>/` (WebP/AVIF) and set `src`.
+- **Case studies:** add a `caseStudy` block to a project and it gets a page at `/work/<slug>/`. Projects without one open in the full-screen viewer.
+- **Quotes:** testimonials render as placeholders until `text` is filled in.
+- **Resume:** set `person.resumePdf` to show the download button in the resume dialog.
+- **Theme:** `person.defaultTheme` (`"dark" | "light" | "system"`). Visitors' choice is saved in `localStorage`.
+- Search for `TODO` to find everything that still needs input; see [`TODO.md`](TODO.md).
+
+## Routes
+
+| Route | What |
+|---|---|
+| `/` | Home: intro hook, selected work strip, things I'm building, experience, Outline proof, contact |
+| `/work/` | Project index (case studies, studio work, products) with hover previews |
+| `/work/[slug]/` | Case study template: `nile-ui`, `tenurio`, `enfra`, `contractor-management` |
+| `/studio/` | Outline: how to work together (spec card, services, quotes) |
+| `/about/` | Photo arc and the longer story |
+
+## Deploy
+
+It's a static export, so it deploys to any static host. On **Vercel**, import the repo and the defaults work. On other hosts, upload `out/`.
+
+## Accessibility and motion
+
+- Keyboard focus rings, skip link and focus-trapped dialogs (Esc closes them).
+- Arrow keys work in the viewer.
+- `prefers-reduced-motion` disables the reveals, traces and springs.
+- The load reveal is pure CSS, so content never waits on JS.
+- Lighthouse (mobile, throttled, gzip): home 91 / 100 / 100 / 100, case study 95 / 100 / 100 / 100.
+
+Deliberately left out of v1: cursor trail, UI sounds, seasonal layer.

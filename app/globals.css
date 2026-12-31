@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+/* Dark mode follows the data-theme attribute set by the theme script / toggle. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ── Tokens ────────────────────────────────────────────────────────────────── */
+:root {
+  --bg: #f8f8f7;
+  --surface: #efefed;
+  --raised: #e5e5e2;
+  --line: rgb(0 0 0 / 0.08);
+  --ink: #1c1c1f;
+  --ink-2: #5d5d65;
+  --ink-3: #6e6e76;
+  --accent: #1fb866;
+  --dock: rgb(250 250 249 / 0.82);
+  --wire: #dcdcd8;
+  --wire-strong: #c9c9c4;
+
+  --col: 600px;
+  --gap-section: 88px;
+  --radius: 12px;
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-hover: 160ms;
+  --t-state: 240ms;
+  --t-enter: 720ms;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0b0b0c;
+  --surface: #151517;
+  --raised: #202023;
+  --line: rgb(255 255 255 / 0.08);
+  --ink: #ececee;
+  --ink-2: #a3a3ab;
+  --ink-3: #85858e;
+  --accent: #2ecc71;
+  --dock: rgb(20 20 22 / 0.82);
+  --wire: #26262a;
+  --wire-strong: #34343a;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-wire: var(--wire);
+  --color-wire-strong: var(--wire-strong);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-hand: var(--font-hand), cursive;
+  --ease-quiet: var(--ease);
+  --ease-out-soft: var(--ease-out);
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────────── */
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 96px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--t-state) var(--ease), color var(--t-state) var(--ease);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+/* Keyboard-only focus rings */
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--t-hover) var(--ease);
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Content column */
+.col {
+  width: 100%;
+  max-width: calc(var(--col) + 48px);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* ── Load sequence: staggered blur-in (pure CSS so content never waits on JS) ── */
+@keyframes blur-in {
+  /* Starts faintly visible (not 0) so the hero still counts as painted for LCP. */
+  from {
+    opacity: 0.2;
+    filter: blur(8px);
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+.reveal {
+  animation: blur-in var(--t-enter) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 60ms);
+}
+
+/* Availability pulse */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  animation: pulse-ring 1.8s var(--ease-out) infinite;
+}
+
+/* Hand-drawn strokes (wordmark, circled phrase, sign-off) */
+.draw {
+  stroke-dasharray: var(--len, 600);
+  stroke-dashoffset: var(--len, 600);
+}
+.draw.is-drawn {
+  animation: draw var(--dur, 1400ms) var(--ease) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.ink-fill {
+  fill-opacity: 0;
+}
+.ink-fill.is-drawn {
+  animation: ink 500ms var(--ease) forwards;
+  animation-delay: calc(var(--delay, 0ms) + var(--dur, 1400ms) - 300ms);
+}
+@keyframes ink {
+  to {
+    fill-opacity: 1;
+  }
+}
+
+/* Work strip: native horizontal scrolling with snap, aligned to the column */
+.strip {
+  --edge: max(24px, calc((100vw - var(--col)) / 2));
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--edge);
+  padding-inline: var(--edge);
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.strip::-webkit-scrollbar {
+  display: none;
+}
+.strip > * {
+  scroll-snap-align: start;
+}
+
+/* Placeholder stage texture */
+.stage-dots {
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* Ticket edge (studio spec card) */
+.ticket {
+  --notch: 9px;
+  mask:
+    radial-gradient(circle var(--notch) at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+
+/* ── Reduced motion: keep everything, drop the movement ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+  .pulse::after {
+    display: none;
+  }
+}
