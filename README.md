@@ -1,6 +1,6 @@
 # sadat
 
-Personal portfolio of **Sadath N**: Senior Product Designer at Aquera (Nile UI) and co-founder of [Outline](https://www.byoutline.co).
+Personal portfolio of **Sadath N**: product designer in India, founding/fractional designer for startups, and co-founder of [Outline](https://www.byoutline.co).
 
 The story follows benlau.design's structure (hook → selected work → case studies told as Challenge / How we worked / Outcome → studio → about, with every page ending in an ask). The visual system follows beyza.io's patterns: a narrow column, small quiet type, a left dot nav, a full-bleed media strip, a full-screen viewer, a floating dock, light/dark themes and a blur-in on load. All copy is original.
 
@@ -24,11 +24,11 @@ npm run lint
 **All copy and project data lives in [`content/site.ts`](content/site.ts).** Components only handle layout and behaviour.
 
 - **Images:** put source PNG/JPGs in a folder as `<slug>/<name>.png`, run `node scripts/optimize-images.mjs <folder>` (writes AVIF + WebP at 640/1280/1920 into `public/work/` and updates `content/work-images.json`), then set `image: "<slug>/<name>"` on the media in `content/site.ts`. Media with neither `image` nor `src` renders as a labelled wireframe placeholder.
-- **Logos:** `public/logos/`, drawn as a CSS mask in `currentColor` so they follow the theme. Use a single-colour SVG or a transparent PNG.
+- **Logos:** Experience rows use full-colour square tiles in `public/logos/*-tile.png` (120px; sources in `CREDITS.md`). Client logos in `public/logos/clients/` are single-colour SVGs, inverted in dark mode.
 - **Effects:** synthesised Web Audio UI sounds (`components/sound.ts`, no audio files) on any element with `data-sound`, plus a canvas snow layer (`components/Effects.tsx`). Both have dock toggles saved in localStorage. Defaults live in `effects` in `content/site.ts`. Snow has depth layers, gusts and cursor push, and settles into a bank on the dock (`[data-snow-ledge]`); it never runs under prefers-reduced-motion.
-- **Signature:** `components/Signature.tsx` draws the monoline "Sadath" stroke by stroke (header, hero sign-off, and on hovering the name in the hero).
+- **Signature:** `components/Signature.tsx` draws a script "Sadath" signature stroke by stroke (header, hero sign-off, About, and on hovering the name in the hero).
 - **Case studies:** add a `caseStudy` block to a project and it gets a page at `/work/<slug>/`. Projects without one open in the full-screen viewer.
-- **Quotes:** testimonials render as placeholders until `text` is filled in.
+- **Quotes:** `testimonials` in `content/site.ts` (Outline clients plus ADPList mentee reviews, verbatim). A quote without `text` renders as a placeholder.
 - **Resume:** set `person.resumePdf` to show the download button in the resume dialog.
 - **Theme:** `person.defaultTheme` (`"dark" | "light" | "system"`). Visitors' choice is saved in `localStorage`.
 - Search for `TODO` to find everything that still needs input; see [`TODO.md`](TODO.md).
@@ -37,11 +37,12 @@ npm run lint
 
 | Route | What |
 |---|---|
-| `/` | Home: intro hook, selected work strip, things I'm building, experience, Outline proof, contact |
+| `/` | Home: intro hook, selected work strip, things I'm building, experience, contact |
+| `/fractional/` | The fractional design offer |
 | `/work/` | Project index (case studies, studio work, products) with hover previews |
 | `/work/[slug]/` | Case study template: `nile-ui`, `tenurio`, `enfra`, `contractor-management` |
 | `/studio/` | Outline: how to work together (spec card, services, quotes) |
-| `/about/` | Photo arc and the longer story |
+| `/about/` | Auto-scrolling photo strip and the longer story |
 
 ## Deploy
 
