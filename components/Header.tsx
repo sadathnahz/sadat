@@ -7,6 +7,7 @@ import { Signature } from "./Signature";
 import { StatusPill } from "./StatusPill";
 import { EffectToggles } from "./EffectToggles";
 import { MobileMenu } from "./MobileMenu";
+import { frameClass } from "./frame";
 
 const links = [
   { href: "/work/", label: "Work" },
@@ -17,11 +18,9 @@ const links = [
 
 export function Header() {
   const path = usePathname();
-  // Case studies use a wider two-column layout; match the header to it.
-  const wide = /^\/(work\/[^/]+|fractional)/.test(path ?? "");
   return (
     <header
-      className={`reveal relative z-30 flex items-center justify-between pt-8 sm:pt-12 ${wide ? "mx-auto max-w-[1180px] px-6" : "col"}`}
+      className={`reveal relative z-30 flex items-center justify-between pt-8 sm:pt-12 ${frameClass(path)}`}
       style={{ ["--i" as string]: 0 }}
     >
       <Link href="/" aria-label={`${person.name}, home`} className="-ml-1 rounded-md text-ink">
