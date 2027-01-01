@@ -41,7 +41,7 @@ Everything below is marked in `content/site.ts` (search `TODO`). Nothing unconfi
 - [ ] **Capsule Workflow** (was "Workflow Builder"): the screens are branded "Capsule", but sadath.xyz and the Medium case study call it Workflow Builder, and the site still credits it to Aquera. Is Capsule a client, or the product name in the mockups? Fix `meta`/`org` if it isn't Aquera.
 - [ ] **Outcome metrics** for Tenurio, Enfra and Contractor Management are hidden until supplied. Nile uses the resume figures (80% adoption, 50% fewer inconsistencies, 30% faster builds).
 - [ ] **Dribbble shots without context** (org "Other"): 100ms, Meeting Scheduler, Deductive AI, ZestMoney, Upzy, Gadgets Reborn, Kinn, Manafa, Prop, Neurophaai, Bsset, Asset. Who was each for, and what year?
-- [ ] **Asset Tracking, Manafa, ZestMoney** (on the home strip): each has one image, its sadath.xyz cover. None is on Dribbble. Send more screens if you want a gallery in the viewer, plus client, year and context (they show as "Other" / no year).
+- [ ] **Asset Tracking, Manafa, ZestMoney** (Manafa and ZestMoney are on the home strip; Asset Tracking is on /work): each has one image, its sadath.xyz cover. None is on Dribbble. Send more screens if you want a gallery in the viewer, plus client, year and context (they show as "Other" / no year).
 - [ ] **Go Fractional:** the Dribbble image is a blank video still, so it's skipped. Supply a still if you want it shown.
 
 ## Assets

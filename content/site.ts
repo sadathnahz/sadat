@@ -689,7 +689,6 @@ export const homeWorkOrder = [
   "zestmoney",
   "tamanna",
   "petavue",
-  "asset",
 ];
 export const homeProjects = homeWorkOrder.map((slug) => {
   const p = projects.find((x) => x.slug === slug);
