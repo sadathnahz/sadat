@@ -37,9 +37,11 @@ Everything below is marked in `content/site.ts` (search `TODO`). Nothing unconfi
 - [ ] **Tenurio:** role is "Co-founder" (from your X bio). Confirm your design/build scope and timeline. Screens now come from tenurio.com and Outline's Tenurio shot.
 - [ ] **Enfra:** the new cover shows the current site ("AI agents that find you customers"), but the descriptor still says "AI agents for non-technical teams". Update it?
 - [ ] **Enfra:** challenge, approach and outcome are hidden until written. The descriptor ("AI agents for non-technical teams") comes from the pitch deck.
-- [ ] **Outcome metrics** for Tenurio and Enfra are hidden until supplied. Nile uses the resume figures (80% adoption, 50% fewer inconsistencies, 30% faster builds).
+- [ ] **Contractor Management:** time, outcome and the lifecycle diagram are hidden until supplied. It's a case study on /work but not on the home strip.
+- [ ] **Capsule Workflow** (was "Workflow Builder"): the screens are branded "Capsule", but sadath.xyz and the Medium case study call it Workflow Builder, and the site still credits it to Aquera. Is Capsule a client, or the product name in the mockups? Fix `meta`/`org` if it isn't Aquera.
+- [ ] **Outcome metrics** for Tenurio, Enfra and Contractor Management are hidden until supplied. Nile uses the resume figures (80% adoption, 50% fewer inconsistencies, 30% faster builds).
 - [ ] **Dribbble shots without context** (org "Other"): 100ms, Meeting Scheduler, Deductive AI, ZestMoney, Upzy, Gadgets Reborn, Kinn, Manafa, Prop, Neurophaai, Bsset, Asset. Who was each for, and what year?
-- [ ] **Asset Tracking, Manafa, ZestMoney** (now on the home strip): each has one image, its sadath.xyz cover. None is on Dribbble. Send more screens if you want a gallery in the viewer, plus client, year and context (they show as "Other" / no year).
+- [ ] **Asset Tracking, Manafa, ZestMoney** (on the home strip): each has one image, its sadath.xyz cover. None is on Dribbble. Send more screens if you want a gallery in the viewer, plus client, year and context (they show as "Other" / no year).
 - [ ] **Go Fractional:** the Dribbble image is a blank video still, so it's skipped. Supply a still if you want it shown.
 
 ## Assets
@@ -49,7 +51,7 @@ Everything below is marked in `content/site.ts` (search `TODO`). Nothing unconfi
 - [ ] **Production domain:** share URLs and the sitemap assume `https://sadath.xyz` (`person.siteUrl`). Confirm the domain, or change it there, before sharing links.
 
 ## NDAs and permissions
-- [ ] Is Aquera OK with public Nile UI and Workflow Builder screens? (Nile screens are captured from the public docs at nile.aqueralabs.com. Contractor Management was removed from the site.)
+- [ ] Is Aquera OK with public Nile UI, Capsule Workflow (Workflow Builder) and Contractor Management screens? (Nile screens are captured from the public docs at nile.aqueralabs.com.)
 - [ ] Outline client work (Enfra, Neokred, FleetPanda, Petavue, Tamanna): how should credit be shared with Nihal?
 
 ## Decisions

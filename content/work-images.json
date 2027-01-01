@@ -106,6 +106,24 @@
       1530
     ]
   },
+  "contractor-management/cover": {
+    "w": 1528,
+    "h": 858,
+    "widths": [
+      640,
+      1280,
+      1528
+    ]
+  },
+  "contractor-management/dashboard": {
+    "w": 1528,
+    "h": 940,
+    "widths": [
+      640,
+      1280,
+      1528
+    ]
+  },
   "deductive-ai/cover": {
     "w": 1200,
     "h": 675,
