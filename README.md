@@ -49,7 +49,7 @@ npm run lint
 | `/` | Home: intro hook, selected work strip, things I'm building, experience, contact |
 | `/fractional/` | The fractional design offer |
 | `/work/` | Project index (case studies, studio work, products) with hover previews |
-| `/work/[slug]/` | Case study template: `nile-ui`, `tenurio`, `enfra`, `contractor-management` |
+| `/work/[slug]/` | Case study template: `nile-ui`, `tenurio`, `enfra` |
 | `/studio/` | Outline: how to work together (spec card, services, quotes) |
 | `/about/` | Auto-scrolling photo strip and the longer story |
 

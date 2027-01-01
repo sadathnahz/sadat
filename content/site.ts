@@ -332,42 +332,6 @@ export const projects: Project[] = [
       todo: ["Challenge, approach and outcome are still TODO — the pitch deck may cover them."],
     },
   },
-  {
-    slug: "contractor-management",
-    name: "Contractor Management",
-    descriptor: "An enterprise identity workflow",
-    meta: "Product design · Aquera",
-    org: "Aquera",
-    year: "TODO",
-    tags: ["Enterprise", "Identity", "Workflow"],
-    cover: { kind: "dashboard", caption: "Contractor overview dashboard", image: "contractor-management/cover" },
-    viewer: [
-      "Contractors don’t fit the employee lifecycle that HR systems are built around. This workflow gave them a proper start, sponsor and end inside Aquera.",
-      "Designed with Nile components.",
-    ],
-    href: { label: "View on Dribbble", href: "https://dribbble.com/sadathn" },
-    caseStudy: {
-      title: "Bringing contractors into an identity product built for employees",
-      links: [{ label: "View on Dribbble", href: "https://dribbble.com/sadathn" }],
-      time: "TODO",
-      role: "Product designer", // TODO: confirm.
-      team: [{ name: "Sadath", initials: "SN" }],
-      teamExtra: 1, // TODO
-      challenge:
-        "HR systems are built around employees. Contractors start and end on their own schedules, answer to a sponsor rather than a manager, and still need the right access on day one, and none on the day after they leave.",
-      approach:
-        "I mapped the contractor lifecycle end to end, then designed it on Nile: inviting contractors, assigning sponsors, tracking requests and projects, and handling reviews, with clear states for what happens to access at each step.",
-      outcome: "TODO: what shipped and what it changed for customers.",
-      metrics: [{ label: "Outcome metric" }, { label: "Customers using it" }],
-      media: [
-        { kind: "dashboard", caption: "Overview: invites, pending actions, contractors and partners", image: "contractor-management/cover" },
-        { kind: "dashboard", caption: "Contract workers, projects and recent activity", image: "contractor-management/dashboard" },
-        { kind: "flow", caption: "Lifecycle: invite, sponsor, end date", todo: "Lifecycle diagram" },
-      ],
-      todo: ["Confirm NDA / what Aquera allows.", "Dates and outcome."],
-    },
-  },
-
   // ── Visual-only entries (open in the full-screen viewer) ──
   {
     slug: "workflow-builder",
@@ -653,8 +617,8 @@ export const projects: Project[] = [
   },
   {
     slug: "asset",
-    name: "Asset",
-    descriptor: "Asset tracking dashboard",
+    name: "Asset Tracking",
+    descriptor: "From staging to inventory",
     meta: "Product UI",
     org: "Other", // TODO: client/context (same design language as the Aquera work?).
     year: "TODO",
@@ -684,10 +648,12 @@ export const homeWorkOrder = [
   "tenurio",
   "enfra",
   "workflow-builder",
-  "contractor-management",
+  "asset",
   "petavue",
   "onecv",
   "lightnote",
+  "manafa",
+  "zestmoney",
   "tamanna",
 ];
 export const homeProjects = homeWorkOrder.map((slug) => {
