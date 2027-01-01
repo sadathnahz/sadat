@@ -37,6 +37,8 @@ export type Media = {
   fit?: "cover" | "contain";
   /** What the real asset should be. Shown on the placeholder. */
   todo?: string;
+  /** A YouTube video shown in the viewer (lazy; `image` is its self-hosted poster). */
+  video?: { youtube: string; title: string };
 };
 
 export type Quote = {
@@ -95,6 +97,8 @@ export type Project = {
   cover: Media;
   /** Extra images shown after the cover in the full-screen viewer. */
   gallery?: Media[];
+  /** A video slide shown first in the viewer (before the cover); the card gets a ▶ badge. */
+  video?: Media;
   /** Two short paragraphs for the full-screen viewer. */
   viewer: string[];
   /** External link for visual-only entries (Dribbble, Medium, live site). */
@@ -486,6 +490,9 @@ export const projects: Project[] = [
     gallery: [
       { kind: "browser", caption: "Before and after: duties rewritten as measurable wins", image: "onecv/before-after" },
       { kind: "browser", caption: "One permanent link, version history and view analytics", image: "onecv/features" },
+      // Live app screens (app.onecv.co). Everything past sign-in needs an account, so these are its public pages.
+      { kind: "browser", caption: "In the app: even the 404 is written as a resume, in OneCV’s own layout", image: "onecv/app-resume-404" },
+      { kind: "phone", caption: "The same resume layout on mobile", image: "onecv/app-resume-404-mobile" },
     ],
     viewer: [
       "OneCV helps job seekers keep tailored resume versions behind one permanent link, and shows when recruiters open it.",
@@ -503,6 +510,13 @@ export const projects: Project[] = [
     tags: ["Chrome extension", "Productivity"],
     featured: true,
     cover: { kind: "dashboard", caption: "All your notes in one calm dashboard", image: "lightnote/cover" },
+    video: {
+      kind: "browser",
+      caption: "Lightnote in action",
+      alt: "Lightnote video: write on the web, with sticky notes and highlights on any website",
+      image: "lightnote/video-poster",
+      video: { youtube: "ngA9c2QrJbI", title: "Lightnote – Sticky Notes & Highlights on Any Website (Free Chrome Extension)" },
+    },
     gallery: [
       { kind: "browser", caption: "Notes and highlights that come back when you revisit a page", image: "lightnote/shot-1" },
       { kind: "browser", caption: "Highlight text, then add a note", image: "lightnote/shot-2" },

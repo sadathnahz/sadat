@@ -332,6 +332,24 @@ html[data-boot="out"]:not([data-boot-fly]) .boot-sig {
   opacity: 0;
   transition: opacity 400ms ease;
 }
+/* Loader ink: amber → rose → violet → sky. Deeper stops on light so the thin stroke keeps contrast.
+   The header signature stays solid; the loader crossfades into it as it lands. */
+:root {
+  --sig-1: #d9731f;
+  --sig-2: #d4406f;
+  --sig-3: #7352d9;
+  --sig-4: #1f86c9;
+}
+[data-theme="dark"] {
+  --sig-1: #ffa35c;
+  --sig-2: #ff6b9a;
+  --sig-3: #a18cff;
+  --sig-4: #62c6ff;
+}
+.boot-stop-1 { stop-color: var(--sig-1); }
+.boot-stop-2 { stop-color: var(--sig-2); }
+.boot-stop-3 { stop-color: var(--sig-3); }
+.boot-stop-4 { stop-color: var(--sig-4); }
 .boot-draw {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;

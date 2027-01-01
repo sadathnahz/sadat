@@ -1,11 +1,12 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Media, Project } from "@/content/site";
 import { MediaStage } from "./Placeholder";
 import { useDialog } from "./useDialog";
+import { VideoStage } from "./VideoStage";
 import { ArrowUpRight, ChevronLeft, ChevronRight, CloseIcon } from "./icons";
 
 export type ViewerItem = {
@@ -18,7 +19,7 @@ export type ViewerItem = {
 };
 
 /**
- * Flattens projects into viewer slides: each project's cover, then its gallery.
+ * Flattens projects into viewer slides: each project's video (if any), cover, then gallery.
  * Returns the slides plus the index where each project starts.
  */
 export function toViewerItems(projects: Project[]) {
@@ -26,7 +27,7 @@ export function toViewerItems(projects: Project[]) {
   const start: Record<string, number> = {};
   for (const p of projects) {
     start[p.slug] = items.length;
-    const shots = [p.cover, ...(p.gallery ?? [])];
+    const shots = [...(p.video ? [p.video] : []), p.cover, ...(p.gallery ?? [])];
     const year = p.year && !p.year.startsWith("TODO") ? ` · ${p.year}` : "";
     shots.forEach((media, k) =>
       items.push({
@@ -62,6 +63,8 @@ export function ProjectViewer({
 function Viewer({ items, start, onClose }: { items: ViewerItem[]; start: number; onClose: () => void }) {
   const [[i, dir], setState] = useState<[number, number]>([start, 0]);
   const ref = useDialog(true, onClose);
+  // False once the viewer starts its exit animation, so a playing video stops right away.
+  const viewerPresent = useIsPresent();
   const n = items.length;
   const go = (d: number) => setState(([cur]) => [(cur + d + n) % n, d]);
   const item = items[i];
@@ -118,7 +121,7 @@ function Viewer({ items, start, onClose }: { items: ViewerItem[]; start: number;
             className="w-full max-w-[880px] cursor-grab active:cursor-grabbing"
             style={{ maxHeight: "100%" }}
           >
-            <MediaStage media={item.media} ratio="16 / 10" className="max-h-[62vh] w-full" priority sizes="(min-width: 960px) 880px, 92vw" />
+            <SlideMedia media={item.media} viewerPresent={viewerPresent} />
           </motion.div>
         </AnimatePresence>
 
@@ -206,4 +209,11 @@ function NavButton({ side, onClick }: { side: "left" | "right"; onClick: () => v
       {side === "left" ? <ChevronLeft /> : <ChevronRight />}
     </button>
   );
+}
+
+/** A slide's stage. Videos stop as soon as their slide (or the whole viewer) starts to leave. */
+function SlideMedia({ media, viewerPresent }: { media: Media; viewerPresent: boolean }) {
+  const slidePresent = useIsPresent();
+  if (media.video) return <VideoStage media={media} active={slidePresent && viewerPresent} />;
+  return <MediaStage media={media} ratio="16 / 10" className="max-h-[62vh] w-full" priority sizes="(min-width: 960px) 880px, 92vw" />;
 }

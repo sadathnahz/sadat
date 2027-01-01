@@ -1,7 +1,8 @@
 import { SIGNATURE_TRANSFORM, SIGNATURE_VIEW, signatureTimeline } from "./signature-paths";
 
 /**
- * First-visit loader: the "Sadath" signature writes itself stroke by stroke in the middle of a
+ * First-visit loader: the "Sadath" signature writes itself stroke by stroke (in a warm-to-cool
+ * gradient ink) in the middle of a
  * plain theme-coloured screen, then glides and shrinks into the header signature's spot while
  * the background fades away to reveal the hero. Shown at most once per browser session.
  *
@@ -39,9 +40,19 @@ export function BootLoader() {
         height={height}
         aria-hidden
       >
+        {/* Warm-to-cool ink along the signature's width: as the pen moves left to right the colour
+            sweeps with it. Stop colours are theme tokens (--sig-1…4 in globals.css). */}
+        <defs>
+          <linearGradient id="boot-ink" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2={SIGNATURE_VIEW.w - 8} y2="0">
+            <stop offset="0" className="boot-stop-1" />
+            <stop offset="0.38" className="boot-stop-2" />
+            <stop offset="0.7" className="boot-stop-3" />
+            <stop offset="1" className="boot-stop-4" />
+          </linearGradient>
+        </defs>
         <g
           fill="none"
-          stroke="currentColor"
+          stroke="url(#boot-ink)"
           strokeWidth={2.5}
           strokeLinecap="round"
           strokeLinejoin="round"

@@ -32,6 +32,9 @@ Everything below is marked in `content/site.ts` (search `TODO`). Nothing unconfi
 - [ ] **Signature:** the header, sign-off and hover animation use a script "Sadath" signature drawn for this site (a casual, upright monoline cursive). Swap in your real signature path if you have one (`components/Signature.tsx`).
 - [ ] **Toolstash:** the icon now comes from its Product Hunt page. toolstash.co no longer resolves, so the row links to Product Hunt. Restore the link when the site is back. It's now marked "Discontinued" (home and /work); remove `discontinued: true` if it comes back.
 - [ ] **OneCV launch year** (shows 2026).
+- [ ] **OneCV product screens:** everything in app.onecv.co past sign-in (dashboard, resume editor, analytics) needs an account, and I didn't find a public demo or shared-CV page. So the gallery adds the only public app screen (the resume-styled 404, desktop and mobile) and keeps the marketing crops. Send dashboard/editor screenshots or a public share link you're happy to show, and they'll replace the crops.
+- [ ] **OneCV "builder" link:** onecv.co links to onecv.app, which now shows a Lovable "Website Takedown Notice". Fix or remove that link on onecv.co.
+- [ ] **Lightnote video:** the YouTube video (Outline Studio channel) is the first slide in Lightnote's viewer. The poster is YouTube's own thumbnail, self-hosted.
 - [ ] **About, first line:** "I lead design at Aquera…" is used exactly as you wrote it, but Experience says Aquera ended Apr 2026 and OneTrust is current. Confirm which is right.
 - [ ] **About, "10+ years":** the resume starts in Jul 2017 (about 9.5 years). Keep "10+"?
 - [ ] **Tenurio:** role is "Co-founder" (from your X bio). Confirm your design/build scope and timeline. Screens now come from tenurio.com and Outline's Tenurio shot.
