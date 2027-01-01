@@ -121,7 +121,7 @@ export const person = {
   company: "OneTrust",
   location: "Bengaluru, India",
   email: "sadathn6@gmail.com", // Public on sadath.xyz and the 2025 resume.
-  bookingUrl: "https://cal.com/sadath/chat-with-sadath",
+  bookingUrl: "https://cal.com/sadath/sync",
   siteUrl: "https://sadath.xyz", // TODO: confirm the production domain.
   /** Header status pill. Set `show: false` to hide it. */
   status: {
