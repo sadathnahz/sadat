@@ -54,9 +54,8 @@ It's a static export, so it deploys to any static host. On **Vercel**, import th
 - Arrow keys work in the viewer.
 - `prefers-reduced-motion` disables the reveals, traces and springs.
 - The load reveal is pure CSS, so content never waits on JS.
-- Lighthouse (mobile, throttled, gzip): home 91 / 100 / 100 / 100, case study 95 / 100 / 100 / 100. (Measured before the loader, cursor and About strip were added.)
+- Lighthouse (mobile, throttled, gzip): home 91 / 100 / 100 / 100, case study 95 / 100 / 100 / 100. (Measured before the cursor and About strip were added.)
 - **Experience rows** open on mouse hover or keyboard focus; a click or tap pins them (`aria-expanded`).
-- **First-visit loader** (`components/BootLoader.tsx`): an SVG football that bounces with squash and stretch, spins and casts a shadow that grows as it lands. Once per browser session, at least 1.4s (longer if fonts/DOM take longer, capped at 3.5s), then it fades and lifts into the hero. Driven by an inline script, so it never shows on client-side navigation or without JS. Under reduced motion it shows a still ball for 0.7s. `<html aria-busy>` while it shows. To replay it: open a private window, or run `sessionStorage.removeItem("booted")` in the console and reload.
 - **Dot cursor** (`components/Cursor.tsx`): only on fine, hovering pointers. It never takes pointer events, hands back the native cursor over text fields, and tracks exactly under reduced motion.
 - **About photo strip**: a CSS marquee that pauses on hover or focus and becomes a static, scrollable row under reduced motion.
 
