@@ -1,29 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import { SIGNATURE_TRANSFORM, SIGNATURE_VIEW, signatureTimeline } from "./signature-paths";
 
 /**
  * Sadath's name as a casual, upright, monoline cursive, written stroke by stroke:
  * the S, then "adath" in one connected line, then the t-bar. No flourish.
- * Original artwork drawn for this site. TODO: swap for Sadath's real signature path if they have one.
+ * Paths live in ./signature-paths (shared with the first-load loader).
  *
  * Under prefers-reduced-motion the global CSS collapses the animation, so it simply appears.
+ * `home` marks the header signature: the first-load loader flies into its position, so on
+ * that page load it starts already drawn (see html[data-sig="static"] in globals.css).
  */
-const VIEW = { w: 150, h: 70 };
-const STROKES = [
-  // S, written on its own.
-  { d: "M31 17C25 11 12 13 13 23C14 31 30 33 30 45C30 55 17 59 11 52", dur: 520 },
-  // "adath" in one connected line; the d and h ascenders are narrow loops.
-  {
-    d: "M51 40C45 34 36 38 36 47C36 56 46 57 51 47C51.5 44 52 41 52 39C51 46 50 55 55 56C58 56 60 44 68 39C63 35 56 40 56 48C56 56 66 57 70 47C72 36 74 14 72 12C70 14 70 36 71 50C71 55 73 57 77 55C79 48 82 39 89 39C84 35 76 40 76 48C76 56 86 57 90 47C90 52 90 56 95 56C98 54 100 40 101 20C101 36 100 50 103 55C105 57 108 56 111 53C115 44 120 20 117 13C114 9 110 18 112 30C113 40 112 50 112 56C114 46 118 39 124 39C130 39 131 46 131 52C131 56 134 57 139 54",
-    dur: 1700,
-  },
-  // t-bar.
-  { d: "M94 29C100 28.5 106 28.5 112 28", dur: 200 },
-];
-const GAP = 90;
-/** Start time of each stroke, relative to the first. */
-const STARTS = STROKES.map((_, i) => STROKES.slice(0, i).reduce((t, s) => t + s.dur + GAP, 0));
+const VIEW = SIGNATURE_VIEW;
+const { strokes: STROKES, starts: STARTS } = signatureTimeline();
 
 export function Signature({
   height = 30,
@@ -33,6 +23,7 @@ export function Signature({
   strokeWidth = 2.5,
   className = "",
   label = "Sadath",
+  home = false,
 }: {
   height?: number;
   /** Delay before the first drawing, in ms. */
@@ -43,6 +34,8 @@ export function Signature({
   strokeWidth?: number;
   className?: string;
   label?: string;
+  /** The header signature: the loader's landing spot. */
+  home?: boolean;
 }) {
   const [run, setRun] = useState(0);
   const width = Math.round((height * VIEW.w) / VIEW.h);
@@ -57,16 +50,18 @@ export function Signature({
       role="img"
       aria-label={label}
       className={`overflow-visible ${className}`}
+      data-signature-home={home || undefined}
       onMouseEnter={replayOnHover ? () => setRun((r) => r + 1) : undefined}
     >
       <g
         key={`${run}-${play}`}
+        data-first={first || undefined}
         fill="none"
         stroke="currentColor"
         strokeWidth={strokeWidth}
         strokeLinecap="round"
         strokeLinejoin="round"
-        transform="skewX(-4) translate(4 0)"
+        transform={SIGNATURE_TRANSFORM}
       >
         {STROKES.map((s, i) => {
           const style = {

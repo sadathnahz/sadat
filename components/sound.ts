@@ -7,7 +7,8 @@
  *                                                   ├──► destination
  *   ambience ──► amb gain (fade) ──► duck gain ─────┘
  *
- * - UI sounds: short enveloped oscillators, kept quiet so they read as texture.
+ * - UI sounds: short enveloped oscillators, kept quiet so they read as texture. Always on,
+ *   but silent until the browser allows audio (the visitor's first click, tap or key).
  * - Ambience: a soft snowfall/wind bed made from looping filtered noise with slow swells.
  *   It sits well below the UI sounds, and every UI sound briefly ducks it so hovers and
  *   clicks always stay clearly audible on top.
@@ -16,8 +17,18 @@ let ctx: AudioContext | null = null;
 let uiIn: AudioNode | null = null;
 let duck: GainNode | null = null;
 
+type UA = { userActivation?: { isActive: boolean; hasBeenActive: boolean } };
+const activation = () => (typeof navigator === "undefined" ? undefined : (navigator as Navigator & UA).userActivation);
+/** Inside a user gesture right now (or no way to tell, in older browsers). */
+const inGesture = () => activation()?.isActive ?? true;
+
+/**
+ * The audio context, or null while the browser still blocks audio. Sounds requested before
+ * the first gesture are dropped rather than queued, so nothing bursts out when audio unlocks.
+ */
 function audio() {
   if (typeof window === "undefined") return null;
+  if (!ctx && !inGesture()) return null;
   if (!ctx) {
     const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AC) return null;
@@ -33,7 +44,9 @@ function audio() {
     duck.gain.value = 1;
     duck.connect(ctx.destination);
   }
-  if (ctx.state === "suspended") void ctx.resume();
+  if (ctx.state === "running") return ctx;
+  if (!inGesture()) return null;
+  void ctx.resume();
   return ctx;
 }
 
@@ -226,7 +239,5 @@ export function ambience(on: boolean) {
   }
 }
 
-/** True once the visitor has interacted with the page, so audio is allowed to start. */
-export const audioUnlocked = () =>
-  ctx?.state === "running" ||
-  Boolean((navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive);
+/** True once the audio context is running (a gesture has unlocked it). */
+export const audioUnlocked = () => ctx?.state === "running";

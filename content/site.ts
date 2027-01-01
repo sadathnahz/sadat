@@ -37,6 +37,8 @@ export type Media = {
   fit?: "cover" | "contain";
   /** What the real asset should be. Shown on the placeholder. */
   todo?: string;
+  /** A YouTube video shown in the viewer (lazy; `image` is its self-hosted poster). */
+  video?: { youtube: string; title: string };
 };
 
 export type Quote = {
@@ -82,6 +84,8 @@ export type CaseStudy = {
 export type Project = {
   slug: string;
   name: string;
+  /** Retired product: shown dimmed with a "Discontinued" badge in lists. */
+  discontinued?: boolean;
   /** 3–5 words, shown next to the name in lists. */
   descriptor: string;
   /** Card subtitle, e.g. "Design system · Aquera". */
@@ -93,6 +97,8 @@ export type Project = {
   cover: Media;
   /** Extra images shown after the cover in the full-screen viewer. */
   gallery?: Media[];
+  /** A video slide shown first in the viewer (before the cover); the card gets a ▶ badge. */
+  video?: Media;
   /** Two short paragraphs for the full-screen viewer. */
   viewer: string[];
   /** External link for visual-only entries (Dribbble, Medium, live site). */
@@ -115,12 +121,14 @@ export const person = {
   company: "OneTrust",
   location: "Bengaluru, India",
   email: "sadathn6@gmail.com", // Public on sadath.xyz and the 2025 resume.
-  bookingUrl: "https://cal.com/sadath/chat-with-sadath",
+  bookingUrl: "https://cal.com/sadath/sync",
   siteUrl: "https://sadath.xyz", // TODO: confirm the production domain.
   /** Header status pill. Set `show: false` to hide it. */
   status: {
     show: true,
     label: "Open to work",
+    /** Used on very narrow phones (under 360px) so the header pill fits beside the signature. */
+    short: "Open",
   },
   /** Path under /public. Leave empty to hide the PDF button in the resume dialog. */
   // The 2025 resume from sadath.xyz, self-hosted. TODO: it still lists Aquera as current; swap in an updated PDF.
@@ -132,8 +140,11 @@ export const person = {
 
 /** Ambient effects. Visitors' choices are saved in localStorage and override these defaults. */
 export const effects = {
-  /** Subtle synthesised UI sounds. Off until the visitor turns them on. */
-  soundDefault: false,
+  /**
+   * Snowfall/wind ambience, toggled by the header speaker icon. Off by default; it starts the
+   * moment the visitor turns it on. (Hover/click UI sounds are always on, with no setting.)
+   */
+  ambienceDefault: false,
   /** Falling snow (seasonal). Never runs under prefers-reduced-motion. */
   snowDefault: true,
 };
@@ -364,14 +375,14 @@ export const projects: Project[] = [
   // ── Visual-only entries (open in the full-screen viewer) ──
   {
     slug: "workflow-builder",
-    name: "Workflow Builder",
+    name: "Capsule Workflow", // The screens are branded "Capsule"; sadath.xyz calls it "Workflow Builder". TODO: confirm client.
     descriptor: "Automating onboarding and offboarding",
     meta: "Product design · Aquera",
     org: "Aquera",
     year: "TODO",
     tags: ["Enterprise", "Automation"],
     featured: true,
-    cover: { kind: "flow", caption: "Workflow Builder: an employee onboarding automation", image: "workflow-builder/cover" },
+    cover: { kind: "flow", caption: "Capsule Workflow: an employee onboarding automation", image: "workflow-builder/cover" },
     gallery: [{ kind: "flow", caption: "Triggers, conditions and actions on the canvas", image: "workflow-builder/canvas" }],
     viewer: [
       "A visual builder for automating employee onboarding and offboarding across HR and identity systems.",
@@ -456,6 +467,7 @@ export const projects: Project[] = [
   {
     slug: "toolstash",
     name: "Toolstash",
+    discontinued: true,
     descriptor: "A directory of tools for designers",
     meta: "Own product",
     org: "Personal",
@@ -478,6 +490,9 @@ export const projects: Project[] = [
     gallery: [
       { kind: "browser", caption: "Before and after: duties rewritten as measurable wins", image: "onecv/before-after" },
       { kind: "browser", caption: "One permanent link, version history and view analytics", image: "onecv/features" },
+      // Live app screens (app.onecv.co). Everything past sign-in needs an account, so these are its public pages.
+      { kind: "browser", caption: "In the app: even the 404 is written as a resume, in OneCV’s own layout", image: "onecv/app-resume-404" },
+      { kind: "phone", caption: "The same resume layout on mobile", image: "onecv/app-resume-404-mobile" },
     ],
     viewer: [
       "OneCV helps job seekers keep tailored resume versions behind one permanent link, and shows when recruiters open it.",
@@ -495,6 +510,13 @@ export const projects: Project[] = [
     tags: ["Chrome extension", "Productivity"],
     featured: true,
     cover: { kind: "dashboard", caption: "All your notes in one calm dashboard", image: "lightnote/cover" },
+    video: {
+      kind: "browser",
+      caption: "Lightnote in action",
+      alt: "Lightnote video: write on the web, with sticky notes and highlights on any website",
+      image: "lightnote/video-poster",
+      video: { youtube: "ngA9c2QrJbI", title: "Lightnote – Sticky Notes & Highlights on Any Website (Free Chrome Extension)" },
+    },
     gallery: [
       { kind: "browser", caption: "Notes and highlights that come back when you revisit a page", image: "lightnote/shot-1" },
       { kind: "browser", caption: "Highlight text, then add a note", image: "lightnote/shot-2" },
@@ -570,12 +592,13 @@ export const projects: Project[] = [
     slug: "upzy",
     name: "Upzy",
     descriptor: "Local business growth over WhatsApp",
-    meta: "Website",
-    org: "Other", // TODO: client/context.
+    meta: "Website · Outline",
+    org: "Outline", // Listed in byoutline.co's work.
     year: "TODO",
     tags: ["AI", "Website"],
     cover: { kind: "browser", caption: "Upzy landing page", image: "upzy/cover" },
-    viewer: ["Landing page for a service that grows local businesses on Google, managed over WhatsApp."],
+    gallery: [{ kind: "browser", caption: "Who Upzy is for: small businesses, clinics, salons and service pros", image: "upzy/audience" }],
+    viewer: ["Landing page for a service that grows local businesses on Google, managed over WhatsApp.", "Made at Outline."],
   },
   {
     slug: "gadgets-reborn",
@@ -645,8 +668,8 @@ export const projects: Project[] = [
   },
   {
     slug: "asset",
-    name: "Asset",
-    descriptor: "Asset tracking dashboard",
+    name: "Asset Tracking",
+    descriptor: "From staging to inventory",
     meta: "Product UI",
     org: "Other", // TODO: client/context (same design language as the Aquera work?).
     year: "TODO",
@@ -673,14 +696,16 @@ export const featuredProjects = projects.filter((p) => p.caseStudy || p.featured
 
 /** The home "Selected work" strip, in this order. Everything else lives behind "See more work" (/work). */
 export const homeWorkOrder = [
-  "tenurio",
   "enfra",
-  "workflow-builder",
-  "contractor-management",
-  "petavue",
-  "onecv",
+  "workflow-builder", // shown as "Capsule Workflow"
   "lightnote",
+  "manafa",
+  "tenurio",
+  "zestmoney",
   "tamanna",
+  "petavue",
+  "bsset",
+  "upzy",
 ];
 export const homeProjects = homeWorkOrder.map((slug) => {
   const p = projects.find((x) => x.slug === slug);
@@ -693,7 +718,15 @@ export const getProject = (slug: string) => projects.find((p) => p.slug === slug
 
 // ─── Things I'm building ─────────────────────────────────────────────────────
 
-export const products: { name: string; line: string; href?: string; note: string; icon?: string }[] = [
+export const products: {
+  name: string;
+  line: string;
+  href?: string;
+  note: string;
+  icon?: string;
+  /** Retired: shown dimmed with a "Discontinued" badge. */
+  discontinued?: boolean;
+}[] = [
   {
     name: "Tenurio",
     line: "Contractor access that ends when the contract does",
@@ -727,8 +760,9 @@ export const products: { name: string; line: string; href?: string; note: string
     line: "A curated shelf of tools for designers",
     // toolstash.co no longer resolves, so this links to the Product Hunt page. TODO: restore when the site is back.
     href: "https://www.producthunt.com/products/toolstash",
-    note: "Since 2024",
+    note: "2024",
     icon: "/products/toolstash",
+    discontinued: true,
   },
 ];
 

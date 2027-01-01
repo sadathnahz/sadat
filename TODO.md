@@ -30,28 +30,35 @@ Everything below is marked in `content/site.ts` (search `TODO`). Nothing unconfi
 
 ## Content gaps
 - [ ] **Signature:** the header, sign-off and hover animation use a script "Sadath" signature drawn for this site (a casual, upright monoline cursive). Swap in your real signature path if you have one (`components/Signature.tsx`).
-- [ ] **Toolstash:** the icon now comes from its Product Hunt page. toolstash.co no longer resolves, so the row links to Product Hunt. Restore the link when the site is back.
+- [ ] **Toolstash:** the icon now comes from its Product Hunt page. toolstash.co no longer resolves, so the row links to Product Hunt. Restore the link when the site is back. It's now marked "Discontinued" (home and /work); remove `discontinued: true` if it comes back.
 - [ ] **OneCV launch year** (shows 2026).
+- [ ] **OneCV product screens:** everything in app.onecv.co past sign-in (dashboard, resume editor, analytics) needs an account, and I didn't find a public demo or shared-CV page. So the gallery adds the only public app screen (the resume-styled 404, desktop and mobile) and keeps the marketing crops. Send dashboard/editor screenshots or a public share link you're happy to show, and they'll replace the crops.
+- [ ] **OneCV "builder" link:** onecv.co links to onecv.app, which now shows a Lovable "Website Takedown Notice". Fix or remove that link on onecv.co.
+- [ ] **Lightnote video:** the YouTube video (Outline Studio channel) is the first slide in Lightnote's viewer. The poster is YouTube's own thumbnail, self-hosted.
 - [ ] **About, first line:** "I lead design at Aquera…" is used exactly as you wrote it, but Experience says Aquera ended Apr 2026 and OneTrust is current. Confirm which is right.
 - [ ] **About, "10+ years":** the resume starts in Jul 2017 (about 9.5 years). Keep "10+"?
 - [ ] **Tenurio:** role is "Co-founder" (from your X bio). Confirm your design/build scope and timeline. Screens now come from tenurio.com and Outline's Tenurio shot.
 - [ ] **Enfra:** the new cover shows the current site ("AI agents that find you customers"), but the descriptor still says "AI agents for non-technical teams". Update it?
 - [ ] **Enfra:** challenge, approach and outcome are hidden until written. The descriptor ("AI agents for non-technical teams") comes from the pitch deck.
-- [ ] **Contractor Management:** time, outcome and the lifecycle diagram are hidden until supplied.
+- [ ] **Contractor Management:** time, outcome and the lifecycle diagram are hidden until supplied. It's a case study on /work but not on the home strip.
+- [ ] **Capsule Workflow** (was "Workflow Builder"): the screens are branded "Capsule", but sadath.xyz and the Medium case study call it Workflow Builder, and the site still credits it to Aquera. Is Capsule a client, or the product name in the mockups? Fix `meta`/`org` if it isn't Aquera.
 - [ ] **Outcome metrics** for Tenurio, Enfra and Contractor Management are hidden until supplied. Nile uses the resume figures (80% adoption, 50% fewer inconsistencies, 30% faster builds).
-- [ ] **Dribbble shots without context** (org "Other"): 100ms, Meeting Scheduler, Deductive AI, ZestMoney, Upzy, Gadgets Reborn, Kinn, Manafa, Prop, Neurophaai, Bsset, Asset. Who was each for, and what year?
+- [ ] **Dribbble shots without context** (org "Other"): 100ms, Meeting Scheduler, Deductive AI, ZestMoney, Gadgets Reborn, Kinn, Manafa, Prop, Neurophaai, Bsset, Asset. Who was each for, and what year?
+- [ ] **Asset Tracking, Manafa, ZestMoney** (Manafa and ZestMoney are on the home strip; Asset Tracking is on /work): each has one image, its sadath.xyz cover. None is on Dribbble. Send more screens if you want a gallery in the viewer, plus client, year and context (they show as "Other" / no year).
+- [ ] **Bsset** (home strip): one image, its sadath.xyz cover (not on Dribbble or byoutline.co). Client, year and more screens? **Upzy** (home strip) now has a second screen from byoutline.co and is credited to Outline; year still missing.
 - [ ] **Go Fractional:** the Dribbble image is a blank video still, so it's skipped. Supply a still if you want it shown.
 
 ## Assets
 - [ ] **About photo strip:** 10 free Pexels photos (landscapes, cats, football) stand in for your own. Swap in your photos (see `CREDITS.md` and `about.photos` in `content/site.ts`). The headshot is 200px, so it's only used at avatar sizes and as the favicon.
 - [ ] **Resume PDF:** the dock serves the 2025 resume (`public/sadath-n-resume.pdf`), kept as is by your choice. It still lists Aquera as current; swap in an updated file when you have one.
-- [ ] OG image. (Favicon is done: built from your profile photo by `scripts/make-favicons.mjs`.)
+- [x] Share image: your "Link thumbnail" (1200×630) is the Open Graph and Twitter card for every page. (Favicon is done too: built from your profile photo by `scripts/make-favicons.mjs`.)
+- [ ] **Production domain:** share URLs and the sitemap assume `https://sadath.xyz` (`person.siteUrl`). Confirm the domain, or change it there, before sharing links.
 
 ## NDAs and permissions
-- [ ] Is Aquera OK with public Nile UI, Workflow Builder and Contractor Management screens? (Nile screens are captured from the public docs at nile.aqueralabs.com.)
-- [ ] Outline client work (Enfra, Neokred, FleetPanda, Petavue, Tamanna): how should credit be shared with Nihal?
+- [ ] Is Aquera OK with public Nile UI, Capsule Workflow (Workflow Builder) and Contractor Management screens? (Nile screens are captured from the public docs at nile.aqueralabs.com.)
+- [ ] Outline client work (Enfra, Neokred, FleetPanda, Petavue, Tamanna, Upzy): how should credit be shared with Nihal?
 
 ## Decisions
-- [ ] **Effects defaults:** sound is off and snow is on (`effects` in `content/site.ts`). Snow is seasonal, so turn it off after winter. With sound on, snow also plays a soft wind/snowfall ambience; its level is `AMB_LEVEL` in `components/sound.ts`.
+- [ ] **Effects defaults:** UI sounds are always on; the snowfall ambience is off by default and snow is on (`effects` in `content/site.ts`). Snow is seasonal, so turn it off after winter. The ambience level is `AMB_LEVEL` in `components/sound.ts`.
 - [ ] **Studio pricing:** show the public Outline prices? Capacity shows "1 spot open" (unconfirmed, no label).
 - [ ] **Default theme:** currently dark.

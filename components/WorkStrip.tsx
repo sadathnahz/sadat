@@ -81,14 +81,23 @@ export function WorkStrip({
         {projects.map((p, k) => {
           const card = (
             <>
-              <div className="overflow-hidden">
+              <div className="relative overflow-hidden">
                 <div className="transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.015]">
                   <MediaStage media={p.cover} fit="contain" priority={k < 2} sizes="(min-width: 640px) 520px, 82vw" className="!rounded-none" />
                 </div>
+                {p.video && (
+                  <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-black/65 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm" aria-hidden>
+                    <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M7 4.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5Z" />
+                    </svg>
+                    Video
+                  </span>
+                )}
               </div>
               <span className="sr-only">
                 {p.name}: {p.descriptor}
                 {p.caseStudy ? " (case study)" : ""}
+                {p.video ? " (includes a video)" : ""}
               </span>
             </>
           );

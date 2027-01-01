@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { isSoundOn, useEffectPref, usePrefersReducedMotion } from "./prefs";
+import { useEffectPref, usePrefersReducedMotion } from "./prefs";
 import { ambience, audioUnlocked, sfx } from "./sound";
 
 /**
  * Mounts the ambient layers once for the whole site:
- * - delegated UI sounds for every interactive element (hover tick, press tap)
- * - the snowfall ambience (while snow and sound are both on)
+ * - delegated UI sounds for every interactive element (hover tick, press tap), always on
+ * - the snowfall ambience (the header speaker switch)
  * - the snow canvas
  */
 export function Effects() {
@@ -36,7 +36,7 @@ function useUISounds() {
     let lastAt = 0;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
     const onOver = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse" || !fine.matches || !isSoundOn()) return;
+      if (e.pointerType !== "mouse" || !fine.matches) return;
       const el = soundTarget(e.target);
       if (el === last) return;
       last = el;
@@ -47,7 +47,6 @@ function useUISounds() {
       sfx.hover();
     };
     const onClick = (e: MouseEvent) => {
-      if (!isSoundOn()) return;
       const el = soundTarget(e.target);
       if (el && el.getAttribute("data-sound") !== "toggle") sfx.click();
     };
@@ -61,16 +60,14 @@ function useUISounds() {
 }
 
 /**
- * Soft snowfall ambience: plays while snow and sound are both on (and motion is allowed,
- * since the snow itself is off under reduced motion). Browsers block audio until the visitor
- * interacts, so if sound was already on from a previous visit it waits for the first
- * click/tap/key. It fades out when the tab is hidden and back in when it returns.
+ * Snowfall ambience, driven by the "ambience" preference (the header speaker switch), off by
+ * default. It doesn't depend on the visual snow or on reduced motion (it's sound, not motion),
+ * so turning it on is always audible. The switch itself starts it inside the click; this hook
+ * covers returning visitors who left it on, waiting for their first click/tap/key because
+ * browsers block audio until then. It fades out while the tab is hidden.
  */
 function useAmbience() {
-  const sound = useEffectPref("sound");
-  const snow = useEffectPref("snow");
-  const reduce = usePrefersReducedMotion();
-  const want = sound && snow && !reduce;
+  const want = useEffectPref("ambience");
 
   useEffect(() => {
     if (!want) {

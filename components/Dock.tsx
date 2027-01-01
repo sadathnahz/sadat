@@ -10,7 +10,6 @@ import {
 } from "motion/react";
 import { useRef, useSyncExternalStore } from "react";
 import { person, socials } from "@/content/site";
-import { useEffectPref } from "./prefs";
 import { sfx } from "./sound";
 import { THEME_KEY } from "./theme";
 import {
@@ -39,10 +38,9 @@ export function Dock() {
   const theme = useSyncExternalStore(subscribeTheme, getTheme, getServerTheme);
   const mouseX = useMotionValue(Infinity);
   const reduce = useReducedMotion();
-  const sound = useEffectPref("sound");
 
   const toggleTheme = () => {
-    if (sound) sfx.toggle(theme !== "dark");
+    sfx.toggle(theme !== "dark");
     const next = theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
     try {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { person, socials } from "@/content/site";
+import { person } from "@/content/site";
 import { CalendarIcon, CheckIcon, CopyIcon } from "./icons";
 
 const chip =
@@ -34,18 +34,13 @@ export function CopyEmail({ className = "", size = "sm" }: { className?: string;
   );
 }
 
+// Home hero contact row: email and booking only. X and LinkedIn live in the dock (About also links X).
 export function ContactChips() {
   return (
     <div className="flex flex-wrap gap-1.5">
       <CopyEmail />
-      <a className={chip} href={person.bookingUrl} target="_blank" rel="noreferrer">
+      <a className={chip} href={person.bookingUrl} data-booking aria-haspopup="dialog" target="_blank" rel="noreferrer">
         <CalendarIcon /> Book a call
-      </a>
-      <a className={chip} href={socials.x.href} target="_blank" rel="noreferrer">
-        X
-      </a>
-      <a className={chip} href={socials.linkedin.href} target="_blank" rel="noreferrer">
-        LinkedIn
       </a>
     </div>
   );
