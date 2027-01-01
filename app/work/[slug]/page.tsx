@@ -132,6 +132,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <div className="mt-3 flex flex-wrap gap-2">
             <a
               href={person.bookingUrl}
+              data-booking
+              aria-haspopup="dialog"
               target="_blank"
               rel="noreferrer"
               className="inline-flex h-8 items-center rounded-full bg-ink px-3.5 text-[13px] font-medium text-bg hover:opacity-85"

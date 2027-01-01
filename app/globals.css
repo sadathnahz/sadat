@@ -362,3 +362,66 @@ html.dot-cursor * {
 html.dot-cursor :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"]), textarea, select, [contenteditable]:not([contenteditable="false"])) {
   cursor: auto !important;
 }
+
+/* ─── Booking dialog (components/BookingModal.tsx) ─────────────────────────── */
+dialog.booking {
+  opacity: 0;
+  transform: translateY(12px) scale(0.985);
+  transition:
+    opacity 0.22s var(--ease-out),
+    transform 0.3s var(--ease-out),
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+dialog.booking[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  dialog.booking[open] {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+}
+dialog.booking::backdrop {
+  cursor: auto;
+  background: rgb(0 0 0 / 0);
+  backdrop-filter: blur(0);
+  transition:
+    background 0.25s,
+    backdrop-filter 0.25s,
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+dialog.booking[open]::backdrop {
+  background: rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(10px);
+}
+@starting-style {
+  dialog.booking[open]::backdrop {
+    background: rgb(0 0 0 / 0);
+    backdrop-filter: blur(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.booking,
+  dialog.booking[open] {
+    transform: none;
+  }
+  @starting-style {
+    dialog.booking[open] {
+      transform: none;
+    }
+  }
+}
+/* The dot cursor lives below the dialog's top layer, so hand back the native cursor while it's open. */
+html.dot-cursor:has(dialog.booking[open]),
+html.dot-cursor:has(dialog.booking[open]) * {
+  cursor: auto !important;
+}
+html.dot-cursor:has(dialog.booking[open]) :is(a[href], button) {
+  cursor: pointer !important;
+}
+html:has(dialog.booking[open]) .group\/cursor {
+  visibility: hidden;
+}

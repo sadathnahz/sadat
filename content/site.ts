@@ -578,12 +578,13 @@ export const projects: Project[] = [
     slug: "upzy",
     name: "Upzy",
     descriptor: "Local business growth over WhatsApp",
-    meta: "Website",
-    org: "Other", // TODO: client/context.
+    meta: "Website · Outline",
+    org: "Outline", // Listed in byoutline.co's work.
     year: "TODO",
     tags: ["AI", "Website"],
     cover: { kind: "browser", caption: "Upzy landing page", image: "upzy/cover" },
-    viewer: ["Landing page for a service that grows local businesses on Google, managed over WhatsApp."],
+    gallery: [{ kind: "browser", caption: "Who Upzy is for: small businesses, clinics, salons and service pros", image: "upzy/audience" }],
+    viewer: ["Landing page for a service that grows local businesses on Google, managed over WhatsApp.", "Made at Outline."],
   },
   {
     slug: "gadgets-reborn",
@@ -689,6 +690,8 @@ export const homeWorkOrder = [
   "zestmoney",
   "tamanna",
   "petavue",
+  "bsset",
+  "upzy",
 ];
 export const homeProjects = homeWorkOrder.map((slug) => {
   const p = projects.find((x) => x.slug === slug);

@@ -7,6 +7,7 @@ import { Effects } from "@/components/Effects";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { BootLoader, bootScript } from "@/components/BootLoader";
+import { BookingModal } from "@/components/BookingModal";
 import { Providers } from "@/components/Providers";
 import { themeScript } from "@/components/theme";
 import { person, seo } from "@/content/site";
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <Effects />
           <Dock />
+          <BookingModal />
           <Cursor />
         </Providers>
       </body>

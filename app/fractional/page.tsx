@@ -34,6 +34,8 @@ export default function FractionalPage() {
           <CopyEmail size="lg" />
           <a
             href={person.bookingUrl}
+            data-booking
+            aria-haspopup="dialog"
             target="_blank"
             rel="noreferrer"
             data-sound

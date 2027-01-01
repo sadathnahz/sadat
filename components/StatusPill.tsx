@@ -2,8 +2,8 @@ import { person } from "@/content/site";
 import { ArrowUpRight } from "./icons";
 
 /**
- * "Open to work" pill. On hover or focus the label slides away to "Let's talk"; it links to
- * Sadath's booking page. Both labels share one grid cell so the pill keeps a steady width.
+ * "Open to work" pill. On hover or focus the label slides away to "Let's talk"; it opens
+ * the booking dialog (BookingModal). Both labels share one grid cell so the pill keeps a steady width.
  */
 export function StatusPill({ className = "" }: { className?: string }) {
   if (!person.status.show) return null;
@@ -11,6 +11,8 @@ export function StatusPill({ className = "" }: { className?: string }) {
   return (
     <a
       href={person.bookingUrl}
+      data-booking
+      aria-haspopup="dialog"
       target="_blank"
       rel="noreferrer"
       data-sound

@@ -39,7 +39,7 @@ export function ContactChips() {
   return (
     <div className="flex flex-wrap gap-1.5">
       <CopyEmail />
-      <a className={chip} href={person.bookingUrl} target="_blank" rel="noreferrer">
+      <a className={chip} href={person.bookingUrl} data-booking aria-haspopup="dialog" target="_blank" rel="noreferrer">
         <CalendarIcon /> Book a call
       </a>
     </div>

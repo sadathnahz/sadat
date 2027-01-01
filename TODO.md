@@ -40,8 +40,9 @@ Everything below is marked in `content/site.ts` (search `TODO`). Nothing unconfi
 - [ ] **Contractor Management:** time, outcome and the lifecycle diagram are hidden until supplied. It's a case study on /work but not on the home strip.
 - [ ] **Capsule Workflow** (was "Workflow Builder"): the screens are branded "Capsule", but sadath.xyz and the Medium case study call it Workflow Builder, and the site still credits it to Aquera. Is Capsule a client, or the product name in the mockups? Fix `meta`/`org` if it isn't Aquera.
 - [ ] **Outcome metrics** for Tenurio, Enfra and Contractor Management are hidden until supplied. Nile uses the resume figures (80% adoption, 50% fewer inconsistencies, 30% faster builds).
-- [ ] **Dribbble shots without context** (org "Other"): 100ms, Meeting Scheduler, Deductive AI, ZestMoney, Upzy, Gadgets Reborn, Kinn, Manafa, Prop, Neurophaai, Bsset, Asset. Who was each for, and what year?
+- [ ] **Dribbble shots without context** (org "Other"): 100ms, Meeting Scheduler, Deductive AI, ZestMoney, Gadgets Reborn, Kinn, Manafa, Prop, Neurophaai, Bsset, Asset. Who was each for, and what year?
 - [ ] **Asset Tracking, Manafa, ZestMoney** (Manafa and ZestMoney are on the home strip; Asset Tracking is on /work): each has one image, its sadath.xyz cover. None is on Dribbble. Send more screens if you want a gallery in the viewer, plus client, year and context (they show as "Other" / no year).
+- [ ] **Bsset** (home strip): one image, its sadath.xyz cover (not on Dribbble or byoutline.co). Client, year and more screens? **Upzy** (home strip) now has a second screen from byoutline.co and is credited to Outline; year still missing.
 - [ ] **Go Fractional:** the Dribbble image is a blank video still, so it's skipped. Supply a still if you want it shown.
 
 ## Assets
@@ -52,7 +53,7 @@ Everything below is marked in `content/site.ts` (search `TODO`). Nothing unconfi
 
 ## NDAs and permissions
 - [ ] Is Aquera OK with public Nile UI, Capsule Workflow (Workflow Builder) and Contractor Management screens? (Nile screens are captured from the public docs at nile.aqueralabs.com.)
-- [ ] Outline client work (Enfra, Neokred, FleetPanda, Petavue, Tamanna): how should credit be shared with Nihal?
+- [ ] Outline client work (Enfra, Neokred, FleetPanda, Petavue, Tamanna, Upzy): how should credit be shared with Nihal?
 
 ## Decisions
 - [ ] **Effects defaults:** UI sounds are always on; the snowfall ambience is off by default and snow is on (`effects` in `content/site.ts`). Snow is seasonal, so turn it off after winter. The ambience level is `AMB_LEVEL` in `components/sound.ts`.
