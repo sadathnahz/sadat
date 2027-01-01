@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/meta";
 import { CopyEmail } from "@/components/Chips";
 import { fractional, person, testimonials } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Fractional",
   description: "Founding product design, part-time: Sadath's fractional design practice for early and mid-stage teams.",
-  alternates: { canonical: "/fractional/" },
-};
+  path: "/fractional/",
+});
 
 const r = (i: number) => ({ ["--i" as string]: i });
 

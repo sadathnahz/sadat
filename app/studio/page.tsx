@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/meta";
 import Link from "next/link";
 import { Contact } from "@/components/Contact";
 import { ArrowUpRight } from "@/components/icons";
 import { QuoteRotator } from "@/components/QuoteRotator";
 import { clients, projects, studio, testimonials } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Studio",
   description: "Outline: a small senior design and build studio for founders shipping with AI.",
-  alternates: { canonical: "/studio/" },
-};
+  path: "/studio/",
+});
 
 const r = (i: number) => ({ ["--i" as string]: i });
 

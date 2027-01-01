@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/meta";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BeforeAfter } from "@/components/BeforeAfter";
@@ -18,11 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = getProject(slug);
   if (!p?.caseStudy) return {};
-  return {
-    title: p.name,
-    description: p.caseStudy.title,
-    alternates: { canonical: `/work/${p.slug}/` },
-  };
+  return pageMetadata({ title: p.name, description: p.caseStudy.title, path: `/work/${p.slug}/` });
 }
 
 const r = (i: number) => ({ ["--i" as string]: i });
