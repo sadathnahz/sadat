@@ -132,8 +132,11 @@ export const person = {
 
 /** Ambient effects. Visitors' choices are saved in localStorage and override these defaults. */
 export const effects = {
-  /** Subtle synthesised UI sounds. Off until the visitor turns them on. */
-  soundDefault: false,
+  /**
+   * Snowfall/wind ambience, toggled by the header speaker icon. Off by default; it starts the
+   * moment the visitor turns it on. (Hover/click UI sounds are always on, with no setting.)
+   */
+  ambienceDefault: false,
   /** Falling snow (seasonal). Never runs under prefers-reduced-motion. */
   snowDefault: true,
 };

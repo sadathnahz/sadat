@@ -4,15 +4,37 @@ import { useSyncExternalStore } from "react";
 import { effects } from "@/content/site";
 
 /**
- * Visitor preferences for ambient effects (sound, snow), persisted in localStorage.
+ * Visitor preferences for ambient effects, persisted in localStorage (`fx-<key>`).
+ * - ambience: the snowfall/wind sound bed (the header speaker icon). UI hover/click sounds are
+ *   always on and have no setting.
+ * - snow: the falling snow canvas.
  * Defaults come from `effects` in content/site.ts.
  */
-type Key = "sound" | "snow";
-const defaults: Record<Key, boolean> = { sound: effects.soundDefault, snow: effects.snowDefault };
+type Key = "ambience" | "snow";
+const defaults: Record<Key, boolean> = { ambience: effects.ambienceDefault, snow: effects.snowDefault };
+
+/**
+ * One-time migration from the old model, where a single `fx-sound` switch muted everything
+ * (and played the ambience with snow). Nobody stays muted now, since UI sounds are always on;
+ * visitors who had sound on keep hearing the ambience, everyone else starts with it off.
+ */
+function migrate() {
+  try {
+    const old = localStorage.getItem("fx-sound");
+    if (old === null) return;
+    if (localStorage.getItem("fx-ambience") === null && old === "on") localStorage.setItem("fx-ambience", "on");
+    localStorage.removeItem("fx-sound");
+  } catch {}
+}
+let migrated = false;
 const state: Partial<Record<Key, boolean>> = {};
 const listeners = new Set<() => void>();
 
 function read(key: Key): boolean {
+  if (!migrated) {
+    migrated = true;
+    migrate();
+  }
   if (state[key] === undefined) {
     let stored: string | null = null;
     try {
@@ -44,7 +66,6 @@ export function useEffectPref(key: Key) {
   );
 }
 
-export const isSoundOn = () => read("sound");
 
 const RM = "(prefers-reduced-motion: reduce)";
 /** Hydration-safe reduced-motion flag (false on the server and during hydration). */

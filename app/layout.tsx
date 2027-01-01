@@ -6,6 +6,7 @@ import { Dock } from "@/components/Dock";
 import { Effects } from "@/components/Effects";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { BootLoader, bootScript } from "@/components/BootLoader";
 import { Providers } from "@/components/Providers";
 import { themeScript } from "@/components/theme";
 import { person, seo } from "@/content/site";
@@ -53,8 +54,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
       <body className="min-h-dvh">
+        <BootLoader />
         <a
           href="#main"
           className="sr-only z-50 rounded-md bg-ink px-3 py-2 text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

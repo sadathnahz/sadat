@@ -52,6 +52,6 @@ Everything below is marked in `content/site.ts` (search `TODO`). Nothing unconfi
 - [ ] Outline client work (Enfra, Neokred, FleetPanda, Petavue, Tamanna): how should credit be shared with Nihal?
 
 ## Decisions
-- [ ] **Effects defaults:** sound is off and snow is on (`effects` in `content/site.ts`). Snow is seasonal, so turn it off after winter. With sound on, snow also plays a soft wind/snowfall ambience; its level is `AMB_LEVEL` in `components/sound.ts`.
+- [ ] **Effects defaults:** UI sounds are always on; the snowfall ambience is off by default and snow is on (`effects` in `content/site.ts`). Snow is seasonal, so turn it off after winter. The ambience level is `AMB_LEVEL` in `components/sound.ts`.
 - [ ] **Studio pricing:** show the public Outline prices? Capacity shows "1 spot open" (unconfirmed, no label).
 - [ ] **Default theme:** currently dark.

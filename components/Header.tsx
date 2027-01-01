@@ -24,7 +24,7 @@ export function Header() {
       style={{ ["--i" as string]: 0 }}
     >
       <Link href="/" aria-label={`${person.name}, home`} className="-ml-1 rounded-md text-ink">
-        <Signature height={34} delay={150} label={person.name} />
+        <Signature height={34} delay={150} label={person.name} home />
       </Link>
       <div className="flex items-center gap-1 sm:gap-3">
         <nav aria-label="Pages" className="flex items-center text-[13px]">
