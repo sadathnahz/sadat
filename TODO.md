@@ -52,7 +52,7 @@ Everything below is marked in `content/site.ts` (search `TODO`). Nothing unconfi
 - [ ] **About photo strip:** 10 free Pexels photos (landscapes, cats, football) stand in for your own. Swap in your photos (see `CREDITS.md` and `about.photos` in `content/site.ts`). The headshot is 200px, so it's only used at avatar sizes and as the favicon.
 - [ ] **Resume PDF:** the dock serves the 2025 resume (`public/sadath-n-resume.pdf`), kept as is by your choice. It still lists Aquera as current; swap in an updated file when you have one.
 - [x] Share image: your "Link thumbnail" (1200×630) is the Open Graph and Twitter card for every page. (Favicon is done too: built from your profile photo by `scripts/make-favicons.mjs`.)
-- [ ] **Production domain:** share URLs and the sitemap assume `https://sadath.xyz` (`person.siteUrl`). Confirm the domain, or change it there, before sharing links.
+- [ ] **Production domain:** sadath.xyz is served by Netlify (site `sadathn`). Canonical links and the sitemap use `person.siteUrl` (`https://sadath.xyz`); share images follow the host's URL. Every Vercel URL (projects sadat, sadath, sadath_n) is behind Vercel Deployment Protection, so don't share those links: bots get a Vercel login page and no preview.
 
 ## NDAs and permissions
 - [ ] Is Aquera OK with public Nile UI, Capsule Workflow (Workflow Builder) and Contractor Management screens? (Nile screens are captured from the public docs at nile.aqueralabs.com.)

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/meta";
 import { Contact } from "@/components/Contact";
 import { WorkIndex } from "@/components/WorkIndex";
 import { home } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Work",
   description: "Case studies, studio work and products by Sadath.",
-  alternates: { canonical: "/work/" },
-};
+  path: "/work/",
+});
 
 export default function WorkPage() {
   return (
