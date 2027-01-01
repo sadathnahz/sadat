@@ -30,7 +30,7 @@ Everything below is marked in `content/site.ts` (search `TODO`). Nothing unconfi
 
 ## Content gaps
 - [ ] **Signature:** the header, sign-off and hover animation use a script "Sadath" signature drawn for this site (a casual, upright monoline cursive). Swap in your real signature path if you have one (`components/Signature.tsx`).
-- [ ] **Toolstash:** the icon now comes from its Product Hunt page. toolstash.co no longer resolves, so the row links to Product Hunt. Restore the link when the site is back.
+- [ ] **Toolstash:** the icon now comes from its Product Hunt page. toolstash.co no longer resolves, so the row links to Product Hunt. Restore the link when the site is back. It's now marked "Discontinued" (home and /work); remove `discontinued: true` if it comes back.
 - [ ] **OneCV launch year** (shows 2026).
 - [ ] **About, first line:** "I lead design at Aquera…" is used exactly as you wrote it, but Experience says Aquera ended Apr 2026 and OneTrust is current. Confirm which is right.
 - [ ] **About, "10+ years":** the resume starts in Jul 2017 (about 9.5 years). Keep "10+"?
@@ -45,7 +45,8 @@ Everything below is marked in `content/site.ts` (search `TODO`). Nothing unconfi
 ## Assets
 - [ ] **About photo strip:** 10 free Pexels photos (landscapes, cats, football) stand in for your own. Swap in your photos (see `CREDITS.md` and `about.photos` in `content/site.ts`). The headshot is 200px, so it's only used at avatar sizes and as the favicon.
 - [ ] **Resume PDF:** the dock serves the 2025 resume (`public/sadath-n-resume.pdf`), kept as is by your choice. It still lists Aquera as current; swap in an updated file when you have one.
-- [ ] OG image. (Favicon is done: built from your profile photo by `scripts/make-favicons.mjs`.)
+- [x] Share image: your "Link thumbnail" (1200×630) is the Open Graph and Twitter card for every page. (Favicon is done too: built from your profile photo by `scripts/make-favicons.mjs`.)
+- [ ] **Production domain:** share URLs and the sitemap assume `https://sadath.xyz` (`person.siteUrl`). Confirm the domain, or change it there, before sharing links.
 
 ## NDAs and permissions
 - [ ] Is Aquera OK with public Nile UI, Workflow Builder and Contractor Management screens? (Nile screens are captured from the public docs at nile.aqueralabs.com.)

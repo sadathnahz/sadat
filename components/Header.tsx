@@ -6,6 +6,7 @@ import { person } from "@/content/site";
 import { Signature } from "./Signature";
 import { StatusPill } from "./StatusPill";
 import { EffectToggles } from "./EffectToggles";
+import { MobileMenu } from "./MobileMenu";
 
 const links = [
   { href: "/work/", label: "Work" },
@@ -26,8 +27,9 @@ export function Header() {
       <Link href="/" aria-label={`${person.name}, home`} className="-ml-1 rounded-md text-ink">
         <Signature height={34} delay={150} label={person.name} home />
       </Link>
-      <div className="flex items-center gap-1 sm:gap-3">
-        <nav aria-label="Pages" className="flex items-center text-[13px]">
+      <div className="flex items-center gap-3">
+        {/* Inline page links from sm up; on mobile they live in the burger menu. */}
+        <nav aria-label="Pages" className="hidden items-center text-[13px] sm:flex">
           {links.map((l) => {
             const active = path === l.href || (l.href !== "/" && path?.startsWith(l.href));
             return (
@@ -42,9 +44,10 @@ export function Header() {
             );
           })}
         </nav>
-        <div className="flex items-center gap-2">
-          <StatusPill className="hidden sm:inline-flex" />
-          <EffectToggles className="hidden sm:flex" />
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <StatusPill className="inline-flex" />
+          <EffectToggles className="flex" />
+          <MobileMenu links={links} path={path} className="sm:hidden" />
         </div>
       </div>
     </header>

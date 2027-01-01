@@ -1,4 +1,5 @@
 import { products } from "@/content/site";
+import { StatusBadge } from "./Badge";
 import { ArrowUpRight } from "./icons";
 
 /** A product's own app icon (full colour), or a monogram until one exists. */
@@ -34,7 +35,8 @@ export function ProductList() {
             <span className="flex min-w-0 items-center gap-3">
               <ProductIcon icon={p.icon} name={p.name} />
               <span className="min-w-0">
-              <span className="text-ink">{p.name}</span>{" "}
+              <span className="text-ink">{p.name}</span>
+              {p.discontinued && <StatusBadge>Discontinued</StatusBadge>}{" "}
               {!todo && <span className="text-ink-3">{p.line}</span>}
               </span>
             </span>
@@ -46,7 +48,7 @@ export function ProductList() {
             </span>
           </>
         );
-        const cls = "group flex items-center justify-between gap-4 rounded-lg px-2 py-1.5";
+        const cls = `group flex items-center justify-between gap-4 rounded-lg px-2 py-1.5 ${p.discontinued ? "opacity-60 transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100" : ""}`;
         return (
           <li key={p.name}>
             {p.href ? (

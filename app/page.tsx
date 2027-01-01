@@ -5,7 +5,6 @@ import { ExperienceList, ProductList } from "@/components/Lists";
 import { Avatar } from "@/components/Avatar";
 import { HeroIdentity, Signature } from "@/components/Signature";
 import { SideNav } from "@/components/SideNav";
-import { StatusPill } from "@/components/StatusPill";
 import { WorkStrip } from "@/components/WorkStrip";
 import { home, homeProjects, moreProjects } from "@/content/site";
 
@@ -47,9 +46,6 @@ export default function Home() {
         </div>
         <div className="reveal mt-5" style={r(5)}>
           <ContactChips />
-        </div>
-        <div className="reveal mt-4 sm:hidden" style={r(5)}>
-          <StatusPill className="inline-flex" />
         </div>
       </section>
 

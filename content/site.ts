@@ -82,6 +82,8 @@ export type CaseStudy = {
 export type Project = {
   slug: string;
   name: string;
+  /** Retired product: shown dimmed with a "Discontinued" badge in lists. */
+  discontinued?: boolean;
   /** 3–5 words, shown next to the name in lists. */
   descriptor: string;
   /** Card subtitle, e.g. "Design system · Aquera". */
@@ -121,6 +123,8 @@ export const person = {
   status: {
     show: true,
     label: "Open to work",
+    /** Used on very narrow phones (under 360px) so the header pill fits beside the signature. */
+    short: "Open",
   },
   /** Path under /public. Leave empty to hide the PDF button in the resume dialog. */
   // The 2025 resume from sadath.xyz, self-hosted. TODO: it still lists Aquera as current; swap in an updated PDF.
@@ -459,6 +463,7 @@ export const projects: Project[] = [
   {
     slug: "toolstash",
     name: "Toolstash",
+    discontinued: true,
     descriptor: "A directory of tools for designers",
     meta: "Own product",
     org: "Personal",
@@ -696,7 +701,15 @@ export const getProject = (slug: string) => projects.find((p) => p.slug === slug
 
 // ─── Things I'm building ─────────────────────────────────────────────────────
 
-export const products: { name: string; line: string; href?: string; note: string; icon?: string }[] = [
+export const products: {
+  name: string;
+  line: string;
+  href?: string;
+  note: string;
+  icon?: string;
+  /** Retired: shown dimmed with a "Discontinued" badge. */
+  discontinued?: boolean;
+}[] = [
   {
     name: "Tenurio",
     line: "Contractor access that ends when the contract does",
@@ -730,8 +743,9 @@ export const products: { name: string; line: string; href?: string; note: string
     line: "A curated shelf of tools for designers",
     // toolstash.co no longer resolves, so this links to the Product Hunt page. TODO: restore when the site is back.
     href: "https://www.producthunt.com/products/toolstash",
-    note: "Since 2024",
+    note: "2024",
     icon: "/products/toolstash",
+    discontinued: true,
   },
 ];
 

@@ -28,7 +28,13 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 // Handwritten accent (wordmark + sign-off). PLACEHOLDER until Sadath's real signature SVG exists.
 const hand = Caveat({ variable: "--font-hand", subsets: ["latin"], weight: ["500"] });
 
+/**
+ * Share images come from the file convention: app/opengraph-image.jpg and app/twitter-image.jpg
+ * (1200×630, with .alt.txt). Next adds og:image / twitter:image with width, height, type and alt
+ * to every page, as absolute URLs built from `metadataBase`.
+ */
 export const metadata: Metadata = {
+  // TODO(Sadath): confirm the production domain (person.siteUrl); share-image URLs use it.
   metadataBase: new URL(person.siteUrl),
   title: { default: seo.title, template: `%s · ${person.name}` },
   description: seo.description,
