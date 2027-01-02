@@ -1,6 +1,6 @@
 /**
- * The "Sadath" signature strokes, shared by the live <Signature> (client) and the first-load
- * loader (server-rendered markup). Original artwork drawn for this site.
+ * The "Sadath" signature strokes for <Signature> (header, hero sign-off, hover-to-write).
+ * Original artwork drawn for this site.
  * TODO: swap for Sadath's real signature path if they have one.
  */
 export const SIGNATURE_VIEW = { w: 150, h: 70 };

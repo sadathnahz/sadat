@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/meta";
 import Link from "next/link";
 import { Avatar } from "@/components/Avatar";
 import { Contact } from "@/components/Contact";
@@ -6,11 +7,11 @@ import { PhotoMarquee } from "@/components/PhotoMarquee";
 import { Signature } from "@/components/Signature";
 import { about, person, socials } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description: "Sadath N: product designer in India. Leads design at Aquera and partners with startups as a fractional designer.",
-  alternates: { canonical: "/about/" },
-};
+  path: "/about/",
+});
 
 /** Renders `[text](href)` inside a paragraph as a link; internal paths use <Link>. */
 function Rich({ text }: { text: string }) {

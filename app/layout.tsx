@@ -11,6 +11,7 @@ import { BookingModal } from "@/components/BookingModal";
 import { Providers } from "@/components/Providers";
 import { themeScript } from "@/components/theme";
 import { person, seo } from "@/content/site";
+import { pageMetadata, siteOrigin } from "@/lib/meta";
 import "./globals.css";
 
 // Primary typeface: Allo by Josh Puckett (SIL OFL 1.1), self-hosted from app/fonts/allo.
@@ -30,18 +31,13 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 const hand = Caveat({ variable: "--font-hand", subsets: ["latin"], weight: ["500"] });
 
 /**
- * Share images come from the file convention: app/opengraph-image.jpg and app/twitter-image.jpg
- * (1200×630, with .alt.txt). Next adds og:image / twitter:image with width, height, type and alt
- * to every page, as absolute URLs built from `metadataBase`.
+ * Share metadata (og:*, twitter:*, canonical) comes from lib/meta.ts. `metadataBase` is the origin
+ * this build is actually served from (Netlify/Vercel env), falling back to person.siteUrl.
  */
 export const metadata: Metadata = {
-  // TODO(Sadath): confirm the production domain (person.siteUrl); share-image URLs use it.
-  metadataBase: new URL(person.siteUrl),
+  metadataBase: new URL(siteOrigin()),
+  ...pageMetadata({ description: seo.description, path: "/" }),
   title: { default: seo.title, template: `%s · ${person.name}` },
-  description: seo.description,
-  openGraph: { title: seo.title, description: seo.description, url: "/", siteName: person.name, type: "website" },
-  twitter: { card: "summary_large_image", creator: "@Sadathn_" },
-  alternates: { canonical: "/" },
 };
 
 export const viewport: Viewport = {

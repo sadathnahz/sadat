@@ -184,11 +184,10 @@ body {
   }
 }
 
-/* Work strip: native horizontal scrolling with snap, aligned to the column */
+/* Work strip: an infinite, auto-drifting loop (components/WorkStrip.tsx), aligned to the column.
+   No scroll snap: it would fight the continuous drift and the wheel momentum. */
 .strip {
   --edge: max(24px, calc((100vw - var(--col)) / 2));
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--edge);
   padding-inline: var(--edge);
   scrollbar-width: none;
   overscroll-behavior-x: contain;
@@ -203,9 +202,6 @@ body {
 }
 .strip::-webkit-scrollbar {
   display: none;
-}
-.strip > * {
-  scroll-snap-align: start;
 }
 
 /* Placeholder stage texture */
@@ -283,7 +279,7 @@ body {
   }
 }
 
-/* ── First-visit signature loader (see components/BootLoader.tsx) ── */
+/* ── First-visit loader: Outline's page loader (see components/BootLoader.tsx) ── */
 .boot {
   display: none;
 }
@@ -291,16 +287,22 @@ html[data-boot] .boot {
   position: fixed;
   inset: 0;
   z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   background-color: var(--bg);
-  color: var(--ink);
-  transition: background-color 560ms var(--ease-out) 80ms;
+  transition: opacity 360ms cubic-bezier(0.23, 1, 0.32, 1);
+  /* Failsafe: gone after 8s even if the script never ends it. */
+  animation: boot-failsafe 1ms linear 8s forwards;
 }
 html[data-boot="out"] .boot {
-  background-color: transparent;
+  opacity: 0;
   pointer-events: none;
+}
+@keyframes boot-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 html[data-boot=""] body {
   overflow: hidden;
@@ -310,65 +312,113 @@ html[data-boot=""] .reveal,
 html[data-boot=""] .draw {
   animation-play-state: paused;
 }
-/* The loader's signature lands on the header one, so that one starts already drawn. */
-html[data-sig="static"] [data-signature-home] g[data-first] .draw {
-  animation: none;
-  stroke-dashoffset: 0;
-}
-.boot-sig {
-  overflow: visible;
-  transform-origin: 50% 50%;
-  transition:
-    transform 680ms cubic-bezier(0.65, 0, 0.25, 1),
-    opacity 240ms ease 480ms;
-}
-/* Exit: glide and shrink into the header signature, then hand over to it. */
-html[data-boot="out"][data-boot-fly] .boot-sig {
-  transform: translate(var(--bx, 0), var(--by, 0)) scale(var(--bs, 0.35));
+/* The mark appears only if loading takes a moment (420ms), so fast loads never flash it. */
+.boot-mark {
+  width: 48px;
+  height: auto;
   opacity: 0;
+  animation: boot-mark-in 260ms cubic-bezier(0.23, 1, 0.32, 1) 420ms forwards;
 }
-/* No header target (e.g. it's hidden): just fade with the background. */
-html[data-boot="out"]:not([data-boot-fly]) .boot-sig {
-  opacity: 0;
-  transition: opacity 400ms ease;
+html[data-boot="out"] .boot-mark {
+  animation-play-state: paused;
 }
-/* Loader ink: amber → rose → violet → sky. Deeper stops on light so the thin stroke keeps contrast.
-   The header signature stays solid; the loader crossfades into it as it lands. */
-:root {
-  --sig-1: #d9731f;
-  --sig-2: #d4406f;
-  --sig-3: #7352d9;
-  --sig-4: #1f86c9;
-}
-[data-theme="dark"] {
-  --sig-1: #ffa35c;
-  --sig-2: #ff6b9a;
-  --sig-3: #a18cff;
-  --sig-4: #62c6ff;
-}
-.boot-stop-1 { stop-color: var(--sig-1); }
-.boot-stop-2 { stop-color: var(--sig-2); }
-.boot-stop-3 { stop-color: var(--sig-3); }
-.boot-stop-4 { stop-color: var(--sig-4); }
-.boot-draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: boot-draw var(--dur, 800ms) cubic-bezier(0.5, 0.1, 0.45, 0.95) var(--delay, 0ms) forwards;
-}
-@keyframes boot-draw {
+@keyframes boot-mark-in {
   to {
-    stroke-dashoffset: 0;
+    opacity: 1;
   }
 }
-/* Reduced motion: the global rule makes the drawing instant (finished signature); keep a
-   short, plain fade rather than a 1ms cut. */
+/* Four arcs, dim until their loading step is done; they light clockwise. */
+.boot-mark path {
+  fill: var(--ink);
+  opacity: 0.2;
+  transition: opacity 340ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+html[data-boot-lit="1"] .boot-mark path:nth-child(-n + 1),
+html[data-boot-lit="2"] .boot-mark path:nth-child(-n + 2),
+html[data-boot-lit="3"] .boot-mark path:nth-child(-n + 3),
+html[data-boot-lit="4"] .boot-mark path {
+  opacity: 1;
+}
+/* Reduced motion: the finished mark straight away, then a short plain fade. */
 @media (prefers-reduced-motion: reduce) {
-  html[data-boot] .boot {
-    transition: background-color 320ms ease !important;
+  html[data-boot] .boot-mark {
+    animation: none !important;
+    opacity: 1;
   }
-  html[data-boot="out"] .boot-sig {
-    transition: opacity 320ms ease !important;
-    opacity: 0;
+  .boot-mark path {
+    transition: none !important;
+  }
+  html[data-boot] .boot {
+    transition: opacity 240ms ease !important;
+    /* The global reduced-motion rule zeroes delays; keep the failsafe at 8s. */
+    animation-delay: 8s !important;
+  }
+}
+
+/* ── Hero headline glitch (see HeroIdentity in components/Signature.tsx) ──
+   Two colour-shifted copies of the headline flick through horizontal slices with a small
+   sideways jitter (steps, so it reads as digital), then vanish. The real text never moves. */
+.glitch {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  --g: 1;
+}
+.glitch-soft {
+  --g: 0.55;
+}
+.glitch > span {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  mix-blend-mode: screen;
+  /* Longhands: a name-less \`animation\` shorthand gets minified to \`none\`. */
+  animation-duration: 480ms;
+  animation-timing-function: steps(1, end);
+  animation-fill-mode: forwards;
+}
+.glitch-soft > span {
+  animation-duration: 220ms;
+}
+.glitch > .glitch-a {
+  color: #ff3d6e;
+  animation-name: glitch-a;
+}
+.glitch > .glitch-b {
+  color: #2ad4ff;
+  animation-name: glitch-b;
+}
+[data-theme="light"] .glitch > span {
+  mix-blend-mode: multiply;
+}
+[data-theme="light"] .glitch > .glitch-a {
+  color: #ff5c86;
+}
+[data-theme="light"] .glitch > .glitch-b {
+  color: #33c8f5;
+}
+@keyframes glitch-a {
+  0% { opacity: 0.9; transform: translate(calc(-2px * var(--g)), 0); clip-path: inset(8% 0 58% 0); }
+  14% { transform: translate(calc(2.5px * var(--g)), -1px); clip-path: inset(62% 0 6% 0); }
+  28% { transform: translate(calc(-1px * var(--g)), 1px); clip-path: inset(30% 0 42% 0); }
+  42% { transform: translate(calc(3px * var(--g)), 0); clip-path: inset(0 0 72% 0); }
+  58% { opacity: 0.75; transform: translate(calc(-2px * var(--g)), 0); clip-path: inset(70% 0 0 0); }
+  76% { opacity: 0.5; transform: translate(calc(1px * var(--g)), 0); clip-path: inset(22% 0 24% 0); }
+  100% { opacity: 0; transform: none; clip-path: inset(0); }
+}
+@keyframes glitch-b {
+  0% { opacity: 0.9; transform: translate(calc(2px * var(--g)), 0); clip-path: inset(50% 0 20% 0); }
+  14% { transform: translate(calc(-2.5px * var(--g)), 1px); clip-path: inset(12% 0 64% 0); }
+  28% { transform: translate(calc(1.5px * var(--g)), 0); clip-path: inset(58% 0 12% 0); }
+  42% { transform: translate(calc(-3px * var(--g)), -1px); clip-path: inset(38% 0 36% 0); }
+  58% { opacity: 0.75; transform: translate(calc(2px * var(--g)), 0); clip-path: inset(0 0 66% 0); }
+  76% { opacity: 0.5; transform: translate(calc(-1px * var(--g)), 0); clip-path: inset(64% 0 8% 0); }
+  100% { opacity: 0; transform: none; clip-path: inset(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glitch {
+    display: none;
   }
 }
 

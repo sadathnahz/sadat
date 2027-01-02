@@ -24,7 +24,7 @@ export function Header() {
       style={{ ["--i" as string]: 0 }}
     >
       <Link href="/" aria-label={`${person.name}, home`} className="-ml-1 rounded-md text-ink">
-        <Signature height={34} delay={150} label={person.name} home />
+        <Signature height={34} delay={150} label={person.name} />
       </Link>
       <div className="flex items-center gap-3">
         {/* Inline page links from sm up; on mobile they live in the burger menu. */}
