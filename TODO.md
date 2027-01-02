@@ -46,6 +46,8 @@ Everything below is marked in `content/site.ts` (search `TODO`). Nothing unconfi
 - [ ] **Dribbble shots without context** (org "Other"): 100ms, Meeting Scheduler, Deductive AI, ZestMoney, Gadgets Reborn, Kinn, Manafa, Prop, Neurophaai, Bsset, Asset. Who was each for, and what year?
 - [ ] **Asset Tracking, Manafa, ZestMoney** (Manafa and ZestMoney are on the home strip; Asset Tracking is on /work): each has one image, its sadath.xyz cover. None is on Dribbble. Send more screens if you want a gallery in the viewer, plus client, year and context (they show as "Other" / no year).
 - [ ] **Bsset** (home strip): one image, its sadath.xyz cover (not on Dribbble or byoutline.co). Client, year and more screens? **Upzy** (home strip) now has a second screen from byoutline.co and is credited to Outline; year still missing.
+- [ ] **Outline (byoutline.co)** is on the home strip, after Enfra (your order starts with Enfra). The cover is your screenshot; the gallery adds the "You shipped it fast" and services sections, captured fresh. I left out the "Two ways to work" pricing section (see Studio pricing below) and the testimonials row (it includes the Hyper quote you removed). Year isn't shown until you confirm it.
+- [ ] **Location mismatch:** the share description now says "Based in Dubai, UAE", but the site still says India in these places: About ("I am based in India and working with teams globally." and the "Product Designer, India" line under your name), `person.location` ("Bengaluru, India", not shown on the page), and the /about meta description ("product designer in India"). Which is right?
 - [ ] **Go Fractional:** the Dribbble image is a blank video still, so it's skipped. Supply a still if you want it shown.
 
 ## Assets
@@ -59,6 +61,6 @@ Everything below is marked in `content/site.ts` (search `TODO`). Nothing unconfi
 - [ ] Outline client work (Enfra, Neokred, FleetPanda, Petavue, Tamanna, Upzy): how should credit be shared with Nihal?
 
 ## Decisions
-- [ ] **Effects defaults:** UI sounds are always on; the snowfall ambience is off by default and snow is on (`effects` in `content/site.ts`). Snow is seasonal, so turn it off after winter. The ambience level is `AMB_LEVEL` in `components/sound.ts`.
+- [ ] **Effects defaults:** UI sounds ("Soft") are on by default and snow is on (`effects` in `content/site.ts`). The snowfall ambience sound is gone. Snow is seasonal, so turn it off after winter. Sound levels are the `gain` values in `components/sound.ts`.
 - [ ] **Studio pricing:** show the public Outline prices? Capacity shows "1 spot open" (unconfirmed, no label).
 - [ ] **Default theme:** currently dark.

@@ -1,31 +1,29 @@
 "use client";
 
+import { readEffect } from "./prefs";
+
 /**
- * Synthesised sound (Web Audio, no audio files).
+ * UI sounds, character "Soft": warm, rounded and quiet. Synthesised with Web Audio (no files).
  *
- *   UI tones ──► lowpass ──► ui gain ──────────────┐
- *                                                   ├──► destination
- *   ambience ──► amb gain (fade) ──► duck gain ─────┘
+ *   tone (sine / triangle, soft attack, exponential decay)
+ *     └─► voice low-pass (per tone, rounds off the edge)
+ *           └─► bus low-pass 1.6 kHz ─► master gain ─► destination
  *
- * - UI sounds: short enveloped oscillators, kept quiet so they read as texture. Always on,
- *   but silent until the browser allows audio (the visitor's first click, tap or key).
- * - Ambience: a soft snowfall/wind bed made from looping filtered noise with slow swells.
- *   It sits well below the UI sounds, and every UI sound briefly ducks it so hovers and
- *   clicks always stay clearly audible on top.
+ * - Pitches sit low (about 400–900 Hz) and every tone has a few milliseconds of attack, so
+ *   nothing clicks or ticks; a short exponential tail makes each sound feel like a soft tap.
+ * - On by default; the header speaker icon turns them off (`fx-sounds`, see prefs.ts).
+ * - Silent until the browser allows audio (the visitor's first click, tap or key). Sounds
+ *   requested before that are dropped rather than queued, so nothing bursts out on unlock.
  */
 let ctx: AudioContext | null = null;
-let uiIn: AudioNode | null = null;
-let duck: GainNode | null = null;
+let bus: AudioNode | null = null;
 
 type UA = { userActivation?: { isActive: boolean; hasBeenActive: boolean } };
 const activation = () => (typeof navigator === "undefined" ? undefined : (navigator as Navigator & UA).userActivation);
 /** Inside a user gesture right now (or no way to tell, in older browsers). */
 const inGesture = () => activation()?.isActive ?? true;
 
-/**
- * The audio context, or null while the browser still blocks audio. Sounds requested before
- * the first gesture are dropped rather than queued, so nothing bursts out when audio unlocks.
- */
+/** The audio context, or null while the browser still blocks audio. */
 function audio() {
   if (typeof window === "undefined") return null;
   if (!ctx && !inGesture()) return null;
@@ -33,16 +31,14 @@ function audio() {
     const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AC) return null;
     ctx = new AC();
-    const filter = ctx.createBiquadFilter();
-    filter.type = "lowpass";
-    filter.frequency.value = 5200;
-    const ui = ctx.createGain();
-    ui.gain.value = 0.6;
-    filter.connect(ui).connect(ctx.destination);
-    uiIn = filter;
-    duck = ctx.createGain();
-    duck.gain.value = 1;
-    duck.connect(ctx.destination);
+    const lp = ctx.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.value = 1600;
+    lp.Q.value = 0.5;
+    const master = ctx.createGain();
+    master.gain.value = 0.5;
+    lp.connect(master).connect(ctx.destination);
+    bus = lp;
   }
   if (ctx.state === "running") return ctx;
   if (!inGesture()) return null;
@@ -50,194 +46,66 @@ function audio() {
   return ctx;
 }
 
-/** Dip the ambience for a moment so a UI sound sits clearly on top of it. */
-function duckAmbience(depth = 0.25) {
-  if (!ctx || !duck || !amb) return;
-  const t = ctx.currentTime;
-  duck.gain.cancelScheduledValues(t);
-  duck.gain.setValueAtTime(duck.gain.value, t);
-  duck.gain.linearRampToValueAtTime(depth, t + 0.02); // fast dip
-  duck.gain.setTargetAtTime(1, t + 0.14, 0.18); // gentle recovery (~0.6s)
-}
+type Tone = {
+  freq: number;
+  /** Glide to this pitch over the tone (a gentle drop reads as "soft"). */
+  to?: number;
+  /** Total length in seconds, attack included. */
+  dur: number;
+  /** Peak level (linear). Everything here is well under 0.05. */
+  gain: number;
+  type?: OscillatorType;
+  /** Attack time in seconds: long enough that the onset never clicks. */
+  attack?: number;
+  delay?: number;
+  /** Per-voice low-pass cutoff. */
+  cutoff?: number;
+};
 
-type Tone = { freq: number; to?: number; dur: number; gain: number; type?: OscillatorType; delay?: number };
-
-function tone({ freq, to, dur, gain, type = "sine", delay = 0 }: Tone) {
+function tone({ freq, to, dur, gain, type = "sine", attack = 0.008, delay = 0, cutoff = 2200 }: Tone) {
   const c = audio();
-  if (!c || !uiIn) return;
+  if (!c || !bus) return;
   const t = c.currentTime + delay;
   const osc = c.createOscillator();
+  const lp = c.createBiquadFilter();
   const env = c.createGain();
   osc.type = type;
   osc.frequency.setValueAtTime(freq, t);
   if (to) osc.frequency.exponentialRampToValueAtTime(to, t + dur);
-  env.gain.setValueAtTime(0.0001, t);
-  env.gain.exponentialRampToValueAtTime(gain, t + 0.004);
-  env.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  osc.connect(env).connect(uiIn);
+  lp.type = "lowpass";
+  lp.frequency.value = cutoff;
+  lp.Q.value = 0.3;
+  env.gain.setValueAtTime(0, t);
+  env.gain.linearRampToValueAtTime(gain, t + attack); // soft onset
+  env.gain.exponentialRampToValueAtTime(0.0001, t + dur); // short exponential tail
+  osc.connect(lp).connect(env).connect(bus);
   osc.start(t);
-  osc.stop(t + dur + 0.03);
+  osc.stop(t + dur + 0.05);
 }
+
+/** Sounds play only while the speaker switch is on (default on). */
+const enabled = () => readEffect("sounds");
 
 export const sfx = {
-  /** Hover: a faint, high tick. */
+  /** Hover: a barely-there sine breath, just under the threshold of attention. */
   hover: () => {
-    duckAmbience(0.35);
-    tone({ freq: 2400, to: 2000, dur: 0.03, gain: 0.012 });
+    if (!enabled()) return;
+    tone({ freq: 640, to: 600, dur: 0.07, gain: 0.0055, attack: 0.012, cutoff: 1400 });
   },
-  /** Press: a soft, woody tap. */
+  /** Press: a warm, soft tap. A rounded triangle body with a faint sine an octave up. */
   click: () => {
-    duckAmbience();
-    tone({ freq: 760, to: 480, dur: 0.07, gain: 0.045, type: "triangle" });
-    tone({ freq: 1900, dur: 0.02, gain: 0.01 });
+    if (!enabled()) return;
+    tone({ freq: 520, to: 420, dur: 0.11, gain: 0.03, type: "triangle", attack: 0.005, cutoff: 1500 });
+    tone({ freq: 840, to: 780, dur: 0.06, gain: 0.006, attack: 0.004, cutoff: 1800 });
   },
-  /** Toggle: two quick notes, rising for on, falling for off. */
-  toggle: (on: boolean) => {
-    duckAmbience();
-    const [a, b] = on ? [660, 990] : [880, 590];
-    tone({ freq: a, dur: 0.08, gain: 0.04, type: "triangle" });
-    tone({ freq: b, dur: 0.11, gain: 0.04, type: "triangle", delay: 0.06 });
+  /**
+   * Toggle: two soft sine notes, a rising fifth for on and a falling one for off.
+   * `force` plays even while sounds are off (so switching sounds off is still confirmed).
+   */
+  toggle: (on: boolean, force = false) => {
+    if (!force && !enabled()) return;
+    const [a, b] = on ? [494, 740] : [740, 494];
+    tone({ freq: a, dur: 0.12, gain: 0.022, attack: 0.008 });
+    tone({ freq: b, dur: 0.18, gain: 0.022, attack: 0.01, delay: 0.07 });
   },
 };
-
-// ─── Ambience ────────────────────────────────────────────────────────────────
-
-const AMB_LEVEL = 0.03; // master level of the bed: quiet, well under the UI sounds
-const FADE_IN = 4; // seconds
-const FADE_OUT = 1.8;
-
-type Ambience = { gain: GainNode; stop: (when: number) => void };
-let amb: Ambience | null = null;
-let stopTimer: ReturnType<typeof setTimeout> | undefined;
-
-/**
- * Noise that loops without a click: the buffer's tail is crossfaded into its head,
- * so the loop point is inaudible. `brown` integrates white noise for a softer, darker hush.
- */
-function noiseBuffer(c: AudioContext, seconds: number, brown: boolean) {
-  const rate = c.sampleRate;
-  const len = Math.floor(seconds * rate);
-  const xf = Math.floor(0.5 * rate);
-  const raw = new Float32Array(len + xf);
-  let last = 0;
-  for (let i = 0; i < raw.length; i++) {
-    const w = Math.random() * 2 - 1;
-    if (brown) {
-      last = (last + 0.02 * w) / 1.02;
-      raw[i] = last * 3.5;
-    } else {
-      raw[i] = w * 0.5;
-    }
-  }
-  const buf = c.createBuffer(1, len, rate);
-  const data = buf.getChannelData(0);
-  for (let i = 0; i < len; i++) data[i] = raw[i];
-  // Equal-power crossfade of the extra tail into the start.
-  for (let i = 0; i < xf; i++) {
-    const k = i / xf;
-    data[i] = raw[i] * Math.sin((k * Math.PI) / 2) + raw[len + i] * Math.cos((k * Math.PI) / 2);
-  }
-  return buf;
-}
-
-/** A slow sine LFO driving `param` around its current value by ±depth. */
-function lfo(c: AudioContext, param: AudioParam, hz: number, depth: number) {
-  const o = c.createOscillator();
-  o.frequency.value = hz;
-  const g = c.createGain();
-  g.gain.value = depth;
-  o.connect(g).connect(param);
-  return o;
-}
-
-function buildAmbience(c: AudioContext): Ambience {
-  const out = c.createGain();
-  out.gain.value = 0;
-  out.connect(duck!);
-  const sources: AudioScheduledSourceNode[] = [];
-
-  // 1) Hush: deep brown noise, low-passed, swelling very slowly. The body of the snowfall.
-  const hush = c.createBufferSource();
-  hush.buffer = noiseBuffer(c, 9, true);
-  hush.loop = true;
-  const hushLp = c.createBiquadFilter();
-  hushLp.type = "lowpass";
-  hushLp.frequency.value = 400;
-  hushLp.Q.value = 0.3;
-  const hushGain = c.createGain();
-  hushGain.gain.value = 0.7;
-  hush.connect(hushLp).connect(hushGain).connect(out);
-  sources.push(hush, lfo(c, hushGain.gain, 0.03, 0.15), lfo(c, hushLp.frequency, 0.02, 90));
-
-  // 2) Wind: airy noise through a gently sweeping band-pass, faded in and out by its own swell.
-  const wind = c.createBufferSource();
-  wind.buffer = noiseBuffer(c, 7, false);
-  wind.loop = true;
-  const bp = c.createBiquadFilter();
-  bp.type = "bandpass";
-  bp.frequency.value = 600;
-  bp.Q.value = 0.7;
-  const windGain = c.createGain();
-  windGain.gain.value = 0.06;
-  wind.connect(bp).connect(windGain).connect(out);
-  sources.push(wind, lfo(c, bp.frequency, 0.04, 160), lfo(c, windGain.gain, 0.035, 0.035));
-
-  // 3) Air: a whisper of high, soft hiss for the "falling flakes" texture.
-  const air = c.createBufferSource();
-  air.buffer = noiseBuffer(c, 5, false);
-  air.loop = true;
-  const hp = c.createBiquadFilter();
-  hp.type = "highpass";
-  hp.frequency.value = 4200;
-  const airLp = c.createBiquadFilter();
-  airLp.type = "lowpass";
-  airLp.frequency.value = 6000;
-  const airGain = c.createGain();
-  airGain.gain.value = 0.012;
-  air.connect(hp).connect(airLp).connect(airGain).connect(out);
-  sources.push(air, lfo(c, airGain.gain, 0.05, 0.005));
-
-  const t = c.currentTime;
-  sources.forEach((s) => s.start(t));
-  return {
-    gain: out,
-    stop: (when) => {
-      sources.forEach((s) => s.stop(when));
-      setTimeout(() => out.disconnect(), Math.max(0, (when - c.currentTime) * 1000) + 100);
-    },
-  };
-}
-
-/**
- * Fade the snowfall ambience in or out. Call `ambience(true)` only from (or after) a user
- * gesture, since browsers keep audio suspended until then.
- */
-export function ambience(on: boolean) {
-  if (on) {
-    const c = audio();
-    if (!c || !duck) return;
-    clearTimeout(stopTimer);
-    if (!amb) amb = buildAmbience(c);
-    const g = amb.gain.gain;
-    const t = c.currentTime;
-    g.cancelScheduledValues(t);
-    g.setValueAtTime(g.value, t);
-    g.linearRampToValueAtTime(AMB_LEVEL, t + FADE_IN);
-  } else {
-    if (!ctx || !amb) return;
-    const cur = amb;
-    const g = cur.gain.gain;
-    const t = ctx.currentTime;
-    g.cancelScheduledValues(t);
-    g.setValueAtTime(g.value, t);
-    g.linearRampToValueAtTime(0, t + FADE_OUT);
-    clearTimeout(stopTimer);
-    stopTimer = setTimeout(() => {
-      if (amb === cur) amb = null;
-      cur.stop(ctx!.currentTime + 0.05);
-    }, FADE_OUT * 1000 + 50);
-  }
-}
-
-/** True once the audio context is running (a gesture has unlocked it). */
-export const audioUnlocked = () => ctx?.state === "running";

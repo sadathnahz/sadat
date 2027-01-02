@@ -184,11 +184,10 @@ body {
   }
 }
 
-/* Work strip: native horizontal scrolling with snap, aligned to the column */
+/* Work strip: an infinite, auto-drifting loop (components/WorkStrip.tsx), aligned to the column.
+   No scroll snap: it would fight the continuous drift and the wheel momentum. */
 .strip {
   --edge: max(24px, calc((100vw - var(--col)) / 2));
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--edge);
   padding-inline: var(--edge);
   scrollbar-width: none;
   overscroll-behavior-x: contain;
@@ -203,9 +202,6 @@ body {
 }
 .strip::-webkit-scrollbar {
   display: none;
-}
-.strip > * {
-  scroll-snap-align: start;
 }
 
 /* Placeholder stage texture */

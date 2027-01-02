@@ -140,11 +140,8 @@ export const person = {
 
 /** Ambient effects. Visitors' choices are saved in localStorage and override these defaults. */
 export const effects = {
-  /**
-   * Snowfall/wind ambience, toggled by the header speaker icon. Off by default; it starts the
-   * moment the visitor turns it on. (Hover/click UI sounds are always on, with no setting.)
-   */
-  ambienceDefault: false,
+  /** UI hover/click/toggle sounds ("Soft"), toggled by the header speaker icon. On by default. */
+  soundsDefault: true,
   /** Falling snow (seasonal). Never runs under prefers-reduced-motion. */
   snowDefault: true,
 };
@@ -161,7 +158,7 @@ export const socials = {
 export const seo = {
   title: "Sadath — Founding designer for startups",
   description:
-    "Sadath runs an independent fractional design practice for early and mid-stage teams: shaping what to build and shipping 0→1 products that scale. Previously Aquera's Nile design system; co-founder of Outline.",
+    "Product designer for early-stage startups and small-to-mid-sized B2B businesses. Based in Dubai, UAE.",
 };
 
 // ─── Home ────────────────────────────────────────────────────────────────────
@@ -589,6 +586,25 @@ export const projects: Project[] = [
     viewer: ["Landing page for a buy-now-pay-later brand."],
   },
   {
+    slug: "outline",
+    name: "Outline",
+    descriptor: "Design-first product studio for AI founders",
+    meta: "Studio website · Outline",
+    org: "Outline",
+    year: "TODO", // TODO: launch year of the current byoutline.co.
+    tags: ["Website", "Brand"],
+    cover: { kind: "browser", caption: "byoutline.co: “Our clients raised $100M+. Yours could be next.”", image: "outline/cover" },
+    gallery: [
+      { kind: "browser", caption: "Built it with AI? The redesign-in-your-codebase pitch, with a client dashboard", image: "outline/product" },
+      { kind: "browser", caption: "Design and build: what the studio ships", image: "outline/services" },
+    ],
+    viewer: [
+      "The website for Outline, the design-first product studio I co-founded for founders building with AI.",
+      "Client work up front, a short services list, and a call to book in one click.",
+    ],
+    href: { label: "Visit byoutline.co", href: "https://www.byoutline.co/" },
+  },
+  {
     slug: "upzy",
     name: "Upzy",
     descriptor: "Local business growth over WhatsApp",
@@ -697,6 +713,7 @@ export const featuredProjects = projects.filter((p) => p.caseStudy || p.featured
 /** The home "Selected work" strip, in this order. Everything else lives behind "See more work" (/work). */
 export const homeWorkOrder = [
   "enfra",
+  "outline", // after Enfra: Sadath's order starts with Enfra
   "workflow-builder", // shown as "Capsule Workflow"
   "lightnote",
   "manafa",

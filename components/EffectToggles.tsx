@@ -1,26 +1,25 @@
 "use client";
 
 import { setEffect, useEffectPref, usePrefersReducedMotion } from "./prefs";
-import { ambience as playAmbience, sfx } from "./sound";
+import { sfx } from "./sound";
 import { SnowIcon, SoundOffIcon, SoundOnIcon } from "./icons";
 
 /**
  * Header switches beside the status pill:
- * - speaker: the snowfall ambience only (UI sounds are always on). It works on its own,
- *   with or without the visual snow, so turning it on is always audible.
+ * - speaker: the UI hover/click/toggle sounds, on by default (speaker with waves = on,
+ *   speaker with a cross = off).
  * - snowflake: the falling snow.
  */
 export function EffectToggles({ className = "" }: { className?: string }) {
-  const amb = useEffectPref("ambience");
+  const sounds = useEffectPref("sounds");
   const snow = useEffectPref("snow");
   const reduceMotion = usePrefersReducedMotion();
 
-  const toggleAmbience = () => {
-    const on = !amb;
-    sfx.toggle(on);
-    // Start (or stop) right here, inside the click, so the browser allows audio immediately.
-    playAmbience(on);
-    setEffect("ambience", on);
+  const toggleSounds = () => {
+    const on = !sounds;
+    setEffect("sounds", on);
+    // Confirm both ways: the "off" notes still play once, as the last sound.
+    sfx.toggle(on, true);
   };
   const toggleSnow = () => {
     setEffect("snow", !snow);
@@ -33,14 +32,14 @@ export function EffectToggles({ className = "" }: { className?: string }) {
     <div className={`items-center gap-1.5 ${className}`}>
       <button
         type="button"
-        onClick={toggleAmbience}
-        aria-label={amb ? "Turn off the snowfall sound" : "Play the snowfall sound"}
-        aria-pressed={amb}
-        title={amb ? "Snowfall sound: on" : "Snowfall sound: off"}
+        onClick={toggleSounds}
+        aria-label="Interface sounds"
+        aria-pressed={sounds}
+        title={sounds ? "Sounds on (click to mute)" : "Sounds off (click to turn on)"}
         data-sound="toggle"
-        className={`${btn} ${amb ? "border-wire-strong text-ink" : "text-ink-3 hover:text-ink-2"}`}
+        className={`${btn} ${sounds ? "text-ink" : "text-ink-3 hover:text-ink-2"}`}
       >
-        {amb ? <SoundOnIcon width={14} height={14} /> : <SoundOffIcon width={14} height={14} />}
+        {sounds ? <SoundOnIcon width={14} height={14} /> : <SoundOffIcon width={14} height={14} className="opacity-70" />}
       </button>
       {/* Snow never runs under reduced motion, so its switch is hidden there too. */}
       {!reduceMotion && (

@@ -2,17 +2,16 @@
 
 import { useEffect, useRef } from "react";
 import { useEffectPref, usePrefersReducedMotion } from "./prefs";
-import { ambience, audioUnlocked, sfx } from "./sound";
+import { sfx } from "./sound";
 
 /**
  * Mounts the ambient layers once for the whole site:
- * - delegated UI sounds for every interactive element (hover tick, press tap), always on
- * - the snowfall ambience (the header speaker switch)
+ * - delegated UI sounds for every interactive element (hover, press), switched by the header
+ *   speaker icon
  * - the snow canvas
  */
 export function Effects() {
   useUISounds();
-  useAmbience();
   return <Snow />;
 }
 
@@ -57,41 +56,6 @@ function useUISounds() {
       document.removeEventListener("click", onClick, { capture: true });
     };
   }, []);
-}
-
-/**
- * Snowfall ambience, driven by the "ambience" preference (the header speaker switch), off by
- * default. It doesn't depend on the visual snow or on reduced motion (it's sound, not motion),
- * so turning it on is always audible. The switch itself starts it inside the click; this hook
- * covers returning visitors who left it on, waiting for their first click/tap/key because
- * browsers block audio until then. It fades out while the tab is hidden.
- */
-function useAmbience() {
-  const want = useEffectPref("ambience");
-
-  useEffect(() => {
-    if (!want) {
-      ambience(false);
-      return;
-    }
-    const gestures = ["pointerdown", "keydown", "touchend"] as const;
-    const start = () => {
-      gestures.forEach((g) => window.removeEventListener(g, start, true));
-      if (!document.hidden) ambience(true);
-    };
-    if (audioUnlocked()) start();
-    else gestures.forEach((g) => window.addEventListener(g, start, true));
-    const onVisibility = () => {
-      if (!audioUnlocked()) return;
-      ambience(!document.hidden);
-    };
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      gestures.forEach((g) => window.removeEventListener(g, start, true));
-      document.removeEventListener("visibilitychange", onVisibility);
-      ambience(false);
-    };
-  }, [want]);
 }
 
 type Flake = {
